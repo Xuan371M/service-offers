@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notion Workspace Cleanup &amp; Restructure — Fixed-Scope Service</title>
+<meta name="description" content="A fixed-scope Notion cleanup for small teams: workspace audit, page hierarchy, naming rules, database consolidation, page templates, CSV import bundle and migration checklist. From $200 per workspace.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://xuan371m.github.io/service-offers/notion-workspace-cleanup/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1c24'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' text-anchor='middle' fill='%235fc7b8'%3EF%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fieldnote Services">
+<meta property="og:title" content="Notion Workspace Cleanup &amp; Restructure — Fixed-Scope Service">
+<meta property="og:description" content="A fixed-scope Notion cleanup for small teams: workspace audit, page hierarchy, naming rules, database consolidation, page templates, CSV import bundle and migration checklist. From $200 per workspace.">
+<meta property="og:url" content="https://xuan371m.github.io/service-offers/notion-workspace-cleanup/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Notion Workspace Cleanup &amp; Restructure — Fixed-Scope Service">
+<meta name="twitter:description" content="A fixed-scope Notion cleanup for small teams: workspace audit, page hierarchy, naming rules, database consolidation, page templates, CSV import bundle and migration checklist. From $200 per workspace.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Notion Workspace Cleanup & Restructure — Fixed-Scope Service", "serviceType": "Notion Workspace Cleanup & Restructure", "description": "A fixed-scope Notion cleanup for small teams: workspace audit, page hierarchy, naming rules, database consolidation, page templates, CSV import bundle and migration checklist. From $200 per workspace.", "url": "https://xuan371m.github.io/service-offers/notion-workspace-cleanup/", "areaServed": {"@type": "Country", "name": "Canada"}, "provider": {"@type": "Organization", "name": "Fieldnote Services", "url": "https://xuan371m.github.io/service-offers/", "email": "user.taken.371@gmail.com"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://xuan371m.github.io/service-offers/notion-workspace-cleanup/"}}</script>
+<style>
+  :root {
+    --ink: #20261f;
+    --muted: #586356;
+    --line: #ddd8ca;
+    --paper: #f6f3ea;
+    --card: #fffdf8;
+    --accent: #3f5b3a;
+    --accent-soft: #e5eee0;
+    --accent-dark: #2c4028;
+    --clay: #a85a32;
+    --clay-soft: #f7e9de;
+    --radius: 18px;
+    --max: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.58;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+  a { color: var(--accent-dark); }
+  a:hover { color: var(--clay); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+  header.hero {
+    background:
+      radial-gradient(circle at 85% 12%, rgba(168, 90, 50, .14), transparent 38%),
+      radial-gradient(circle at 8% 88%, rgba(63, 91, 58, .15), transparent 42%),
+      var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 28px 0 54px;
+  }
+  .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 48px; }
+  .brand { font-weight: 800; letter-spacing: .12em; font-size: 13px; text-transform: uppercase; text-decoration: none; color: var(--ink); }
+  .topnav { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+  .topnav a { text-decoration: none; color: var(--muted); }
+  .eyebrow { display: inline-block; background: var(--accent-soft); color: var(--accent-dark); font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; padding: 6px 11px; border-radius: 999px; margin-bottom: 16px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(34px, 6vw, 60px); line-height: 1.06; letter-spacing: -0.02em; margin: 0 0 18px; font-weight: 600; max-width: 900px; }
+  .lede { font-size: clamp(17px, 2.2vw, 21px); color: var(--muted); max-width: 720px; margin: 0 0 26px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: 13px 20px; border-radius: 12px; border: 1px solid var(--accent-dark); }
+  .btn:hover { background: var(--accent-dark); color: #fff; }
+  .btn.ghost { background: transparent; color: var(--accent-dark); border-color: var(--line); }
+  .btn.ghost:hover { background: var(--card); color: var(--accent-dark); }
+  .hero-note { font-size: 13.5px; color: var(--muted); margin-top: 18px; }
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 32px; }
+  .strip .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 15px 15px 13px; }
+  .strip .stat strong { display: block; font-size: 22px; letter-spacing: -0.01em; }
+  .strip .stat span { font-size: 13px; color: var(--muted); }
+  section { padding: 46px 0; }
+  section + section { border-top: 1px solid var(--line); }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(26px, 4vw, 37px); line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 10px; font-weight: 600; }
+  h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.3; }
+  .sub { color: var(--muted); max-width: 680px; margin: 0 0 26px; font-size: 16.5px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .card p:last-child { margin-bottom: 0; }
+  .card .num { display: inline-flex; width: 28px; height: 28px; border-radius: 50%; background: var(--clay-soft); color: var(--clay); font-weight: 800; font-size: 13px; align-items: center; justify-content: center; margin-bottom: 10px; }
+  ul.clean { margin: 0; padding-left: 20px; }
+  ul.clean li { margin-bottom: 7px; }
+  .deliverables { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 8px; }
+  .deliv { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .deliv strong { display: block; margin-bottom: 4px; }
+  .deliv span { color: var(--muted); font-size: 14.5px; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 8px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .step .n { font-family: Georgia, serif; font-size: 26px; color: var(--clay); line-height: 1; margin-bottom: 8px; }
+  .step p { margin: 0; font-size: 14.5px; color: var(--muted); }
+  .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+  .tier { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; display: flex; flex-direction: column; }
+  .tier.featured { border: 2px solid var(--accent); box-shadow: 0 10px 28px rgba(44, 64, 40, .09); }
+  .tier .tag { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--clay); margin-bottom: 4px; }
+  .tier h3 { font-family: Georgia, serif; font-size: 24px; margin-bottom: 2px; }
+  .tier .price { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; margin: 8px 0 2px; }
+  .tier .price small { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+  .tier .meta { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+  .tier ul { list-style: none; padding: 0; margin: 0 0 18px; flex: 1; }
+  .tier li { padding-left: 22px; position: relative; margin-bottom: 8px; font-size: 14.5px; }
+  .tier li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
+  .tier .btn { text-align: center; }
+  .sample-box { background: var(--accent-soft); border: 1px solid #c6d7bf; border-radius: var(--radius); padding: 24px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 22px; align-items: start; }
+  .sample-box h3 { font-family: Georgia, serif; font-size: 23px; }
+  .sample-box .tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 6px; }
+  .sample-box ul { margin: 0; padding-left: 20px; }
+  .sample-box li { margin-bottom: 6px; }
+  .faq { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  summary { cursor: pointer; font-weight: 700; font-size: 16px; }
+  details p { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+  .cta { background: var(--accent-dark); color: #fff; border-radius: 22px; padding: 34px 30px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center; margin-bottom: 46px; }
+  .cta h2 { color: #fff; margin-bottom: 8px; }
+  .cta p { margin: 0; color: #dce8d6; }
+  .cta .btn { background: #fff; color: var(--accent-dark); border-color: #fff; }
+  .cta .btn:hover { background: var(--clay-soft); color: var(--accent-dark); }
+  .cta .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
+  .cta .btn.ghost:hover { background: rgba(255,255,255,.12); color: #fff; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .fine { color: var(--muted); font-size: 13px; line-height: 1.55; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0 36px; color: var(--muted); font-size: 13.5px; }
+  footer .foot { display: flex; flex-wrap: wrap; gap: 14px 22px; justify-content: space-between; align-items: center; }
+  @media (max-width: 860px) {
+    .strip { grid-template-columns: repeat(2, 1fr); }
+    .grid-3, .pricing, .steps { grid-template-columns: 1fr; }
+    .deliverables, .faq { grid-template-columns: 1fr; }
+    .sample-box, .cta { grid-template-columns: 1fr; }
+    .topbar { margin-bottom: 30px; }
+  }
+  @media (max-width: 520px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .wrap { padding: 0 16px; }
+    .hero { padding-bottom: 38px; }
+    section { padding: 34px 0; }
+    .cta { padding: 26px 20px; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="#top">Notion Workspace Cleanup</a>
+      <nav class="topnav" aria-label="Page sections">
+        <a href="#problem">Problem</a>
+        <a href="#deliverables">Deliverables</a>
+        <a href="#process">Process</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div id="top"></div>
+    <span class="eyebrow">Fixed-scope service · From $200 per workspace</span>
+    <h1>Turn a cluttered Notion workspace into one your team can actually find things in.</h1>
+    <p class="lede">A one-time cleanup for small teams already living in Notion: audit what exists, decide what to keep, rebuild the page hierarchy and database schema, and hand over templates, an import bundle and a migration checklist your team can run.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#pricing">See packages &amp; pricing</a>
+      <a class="btn ghost" href="#deliverables">What you receive</a>
+    </div>
+    <p class="hero-note">Delivered as files and instructions. We do not ask for your Notion login. Fixed price, written scope, two revision rounds on Restructure and above.</p>
+    <div class="strip">
+      <div class="stat"><strong>9 → 5</strong><span>databases consolidated in the sample build</span></div>
+      <div class="stat"><strong>4 areas</strong><span>clear top-level sidebar structure</span></div>
+      <div class="stat"><strong>3–7 days</strong><span>business-day turnaround by tier</span></div>
+      <div class="stat"><strong>$200–$750</strong><span>flat fee per workspace</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="problem">
+    <div class="wrap">
+      <h2>A workspace that grew one page at a time</h2>
+      <p class="sub">Most messy Notion workspaces were not badly designed — they just accumulated. If any of these sound familiar, a cleanup will pay for itself in fewer "where is that?" moments.</p>
+      <div class="grid-3">
+        <div class="card"><div class="num">1</div><h3>Duplicate databases</h3><p>Two client lists, three task boards and two project trackers that disagree with each other. Nobody knows which one is current.</p></div>
+        <div class="card"><div class="num">2</div><h3>Sidebar noise</h3><p>Eighteen top-level entries, stale pages from last year sitting next to live ones, and folders with the same name as databases.</p></div>
+        <div class="card"><div class="num">3</div><h3>Inconsistent fields</h3><p>Statuses typed five ways, dates as free text, client names typed instead of linked — so filters and rollups quietly miss rows.</p></div>
+        <div class="card"><div class="num">4</div><h3>No shared templates</h3><p>Everyone writes project briefs and meeting notes from scratch, or copies an old page and forgets to delete last quarter's content.</p></div>
+        <div class="card"><div class="num">5</div><h3>Slow onboarding</h3><p>New hires ask where to start because Home is a welcome banner from two years ago with dead links.</p></div>
+        <div class="card"><div class="num">6</div><h3>Fear of moving things</h3><p>Cleaning up feels risky because there is no backup plan, no migration order and no rollback instructions.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="deliverables">
+    <div class="wrap">
+      <h2>What you receive</h2>
+      <p class="sub">Every package is built around your workspace, not a generic template. Restructure and Full Rebuild include the importable bundle and written walkthrough.</p>
+      <div class="deliverables">
+        <div class="deliv"><strong>Workspace audit &amp; pain points</strong><span>Inventory of the pages and databases you share, duplicate/orphan/naming issues, and a prioritized list of fixes.</span></div>
+        <div class="deliv"><strong>New page hierarchy &amp; naming rules</strong><span>A target sitemap with clearly named areas and pages, plus short naming rules the whole team can follow.</span></div>
+        <div class="deliv"><strong>Database consolidation plan</strong><span>Keep, merge, archive or retire decisions for each database, with exact property tables, select options, relations and rollups.</span></div>
+        <div class="deliv"><strong>Page templates</strong><span>Ready-to-paste Markdown templates with prompts and worked examples for onboarding, project briefs, weekly reviews and launches.</span></div>
+        <div class="deliv"><strong>CSV import bundle</strong><span>One CSV per consolidated database with headers matching the schema and clearly labeled synthetic sample rows to test the import.</span></div>
+        <div class="deliv"><strong>Step-by-step migration checklist</strong><span>An ordered plan with backup, archive, import, relation mapping, verification checks and rollback notes.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">Four steps, one fixed price, no ongoing retainer and no surprise hourly invoices.</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Intake</h3><p>You fill in a short questionnaire and share a list of your pages and databases (or screenshots). No login needed.</p></div>
+        <div class="step"><div class="n">2</div><h3>Proposal</h3><p>You receive a fixed-scope proposal naming the tier, exact deliverables, turnaround and revision rounds. Approve it in writing.</p></div>
+        <div class="step"><div class="n">3</div><h3>Build</h3><p>Your audit, hierarchy, consolidation plan, templates and CSV bundle are produced and checked against a delivery checklist.</p></div>
+        <div class="step"><div class="n">4</div><h3>Handover</h3><p>You get the folder with every file and follow the migration checklist in your own workspace. Revisions included within 14 days.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sample">
+    <div class="wrap">
+      <div class="sample-box">
+        <div>
+          <span class="tag">Sample deliverable</span>
+          <h3>A complete cleanup package for a fictional ceramics studio</h3>
+          <p>See exactly what the files look like before you buy. The sample is a full Restructure-tier package for <strong>Juniper &amp; Loom Ceramics Studio</strong>, a fictional six-person studio — and every name, email, date and row in it is clearly labeled synthetic sample data.</p>
+          <ul>
+            <li>18 sidebar entries and 9 databases audited, with 7 prioritized pain points mapped to fixes</li>
+            <li>9 databases consolidated into 5 with full schema and relation mapping</li>
+            <li>4 ready-to-paste page templates with filled examples</li>
+            <li>5 CSV import files, 18 sample rows, and a Python validator that passes</li>
+            <li>14-step migration checklist with done-when checks and rollback notes</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Why the sample is honest</h3>
+          <p>We do not use invented testimonials or fake client logos. The sample shows the actual deliverable structure and quality using a clearly fictional client, so you can judge the work itself.</p>
+          <p class="fine">Ask for the sample folder when you get in touch: <a href="mailto:user.taken.371@gmail.com?subject=Notion%20cleanup%20sample%20and%20quote">email user.taken.371@gmail.com</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Flat-fee packages</h2>
+      <p class="sub">Prices in USD per workspace. 50% deposit reserves your start date; the balance is due on delivery. Out-of-scope work is quoted in writing before it starts.</p>
+      <div class="pricing">
+        <div class="tier">
+          <div class="tag">For small workspaces</div>
+          <h3>Tidy Up</h3>
+          <div class="price">$200</div>
+          <div class="meta">3 business days · 1 revision round</div>
+          <ul>
+            <li>Workspace audit &amp; prioritized pain points</li>
+            <li>Page hierarchy and naming rules</li>
+            <li>Consolidation plan &amp; schema for up to 3 databases</li>
+            <li>2 page templates</li>
+            <li>10-step migration checklist</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/aFa7sMevLfvL39a53O3ZM0y">Pay $200 now — Tidy Up</a><br><a class="deposit-link" href="https://buy.stripe.com/eVqaEY5ZfgzPfVW67S3ZM0z" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $100</a>
+        </div>
+        <div class="tier featured">
+          <div class="tag">Most popular scope</div>
+          <h3>Restructure</h3>
+          <div class="price">$450</div>
+          <div class="meta">5 business days · 2 revision rounds</div>
+          <ul>
+            <li>Everything in Tidy Up</li>
+            <li>Consolidation plan &amp; schema for up to 6 databases</li>
+            <li>4 page templates</li>
+            <li>CSV import bundle with labeled synthetic sample rows</li>
+            <li>Home / dashboard layout spec</li>
+            <li>Written delivery walkthrough</li>
+          </ul>
+          <a class="btn" href="https://buy.stripe.com/6oU9AUgDT4R7fVWcwg3ZM0A">Pay $450 now — Restructure</a><br><a class="deposit-link" href="https://buy.stripe.com/aFa7sM1IZabrcJKao83ZM0B" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $225</a>
+        </div>
+        <div class="tier">
+          <div class="tag">For bigger or busier teams</div>
+          <h3>Full Rebuild</h3>
+          <div class="price">$750</div>
+          <div class="meta">7 business days · 2 revision rounds</div>
+          <ul>
+            <li>Everything in Restructure</li>
+            <li>Up to 8 databases and up to 6 templates</li>
+            <li>Archive plan for retired pages</li>
+            <li>Team naming-style sheet</li>
+            <li>45-minute handover call</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/4gMcN64Vb0AR6lm2VG3ZM0C">Pay $750 now — Full Rebuild</a><br><a class="deposit-link" href="https://buy.stripe.com/9B6cN64VbgzP6lm8g03ZM0D" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $375</a>
+        </div>
+      </div>
+      <p class="fine" style="margin-top:18px">Add-ons quoted before work starts: extra database schema +$75 · extra template +$40 · extra page-tree area +$50 · data cleanup beyond sample rows +$75/hour. Payment is arranged by email through <span class="btn ghost"><a href="https://buy.stripe.com/aFa7sMevLfvL39a53O3ZM0y">Pay $200 — Tidy Up</a> · <a href="https://buy.stripe.com/6oU9AUgDT4R7fVWcwg3ZM0A">Pay $450 — Restructure</a> · <a href="https://buy.stripe.com/4gMcN64Vb0AR6lm2VG3ZM0C">Pay $750 — Full Rebuild</a></span> once your proposal is approved.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions before you book</h2>
+      <p class="sub">If your question is not here, ask by email and you will get a straight answer, not a sales sequence.</p>
+      <div class="faq">
+        <details open>
+          <summary>Do you need access to my Notion account?</summary>
+          <p>No. This is a design, cleanup and hand-over service. You share a list of pages and databases or screenshots, and you receive files plus a step-by-step checklist to run in your own workspace. We never ask for your Notion login or API token.</p>
+        </details>
+        <details>
+          <summary>Will you delete anything in my workspace?</summary>
+          <p>No. Nothing is deleted by us, and the migration checklist has you move retired pages and databases into an Archive area rather than delete them. Keep the backup export from step 1 for at least 30 days.</p>
+        </details>
+        <details>
+          <summary>Does this work for teams on Notion's Free plan?</summary>
+          <p>The structure and templates are plan-independent. Some Notion features (for example certain view types or guests) depend on your plan, and the deliverables note where a plan limit may change the steps. You do not need to upgrade for this service.</p>
+        </details>
+        <details>
+          <summary>What if I need changes after delivery?</summary>
+          <p>Tidy Up includes 1 revision round; Restructure and Full Rebuild include 2. A round is one consolidated written list sent within 14 days of delivery covering changes within the agreed scope. Corrections of factual errors or scope mismatches are free at any time. Extra rounds are $60 each.</p>
+        </details>
+        <details>
+          <summary>Can you also set up automations or integrations?</summary>
+          <p>No — that is out of scope for this offer. It covers structure, naming, database schema, templates, an import bundle and a migration checklist. If you need API work or automations, that is a separate project and should be quoted separately.</p>
+        </details>
+        <details>
+          <summary>What do you need from me to start?</summary>
+          <p>The completed intake form, a list or screenshots of your current pages and databases, approval of the written proposal and the 50% deposit. The turnaround clock starts the first business day after all of that is in place.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="border-top:0; padding-top:10px">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>Ready for a workspace that makes sense?</h2>
+          <p>Send a short note about your team and what feels messy. You will get a reply with a recommended tier and a fixed-scope proposal, usually within one business day.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn" href="mailto:user.taken.371@gmail.com?subject=Notion%20workspace%20cleanup%20enquiry">Email for a quote</a>
+          <span class="btn ghost"><a href="https://buy.stripe.com/eVqaEY5ZfgzPfVW67S3ZM0z">Pay 50% deposit — Tidy Up $100</a> · <a href="https://buy.stripe.com/aFa7sM1IZabrcJKao83ZM0B">Pay 50% deposit — Restructure $225</a> · <a href="https://buy.stripe.com/9B6cN64VbgzP6lm8g03ZM0D">Pay 50% deposit — Full Rebuild $375</a></span>
+        </div>
+      </div>
+      <p class="fine">Not professional advice: nothing in this service is legal, tax, accounting, financial, HR or medical advice. Databases that organize invoices, receipts, inventory or client records are organizational tools only. No revenue, time-saving, productivity or growth outcome is promised. Notion is a trademark of Notion Labs, Inc.; this service is independent and not affiliated with or endorsed by Notion.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Notion Workspace Cleanup &amp; Restructure · <a href="mailto:user.taken.371@gmail.com">user.taken.371@gmail.com</a></span>
+    <span><a href="#top">Back to top</a></span>
+  </div>
+</footer>
+</body>
+</html>

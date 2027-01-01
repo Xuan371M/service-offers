@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airtable Base Build — Fixed-Scope Base Design for One Workflow</title>
+<meta name="description" content="A fixed-scope Airtable base build for small studios: tables, linked records, rollups, formulas, daily and reporting views, CSV import templates and a step-by-step setup guide. From $250 per base.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://xuan371m.github.io/service-offers/airtable-base-build/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1c24'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' text-anchor='middle' fill='%235fc7b8'%3EF%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fieldnote Services">
+<meta property="og:title" content="Airtable Base Build — Fixed-Scope Base Design for One Workflow">
+<meta property="og:description" content="A fixed-scope Airtable base build for small studios: tables, linked records, rollups, formulas, daily and reporting views, CSV import templates and a step-by-step setup guide. From $250 per base.">
+<meta property="og:url" content="https://xuan371m.github.io/service-offers/airtable-base-build/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Airtable Base Build — Fixed-Scope Base Design for One Workflow">
+<meta name="twitter:description" content="A fixed-scope Airtable base build for small studios: tables, linked records, rollups, formulas, daily and reporting views, CSV import templates and a step-by-step setup guide. From $250 per base.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Airtable Base Build — Fixed-Scope Base Design for One Workflow", "serviceType": "Airtable Base Build", "description": "A fixed-scope Airtable base build for small studios: tables, linked records, rollups, formulas, daily and reporting views, CSV import templates and a step-by-step setup guide. From $250 per base.", "url": "https://xuan371m.github.io/service-offers/airtable-base-build/", "areaServed": {"@type": "Country", "name": "Canada"}, "provider": {"@type": "Organization", "name": "Fieldnote Services", "url": "https://xuan371m.github.io/service-offers/", "email": "user.taken.371@gmail.com"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://xuan371m.github.io/service-offers/airtable-base-build/"}}</script>
+
+<style>
+  :root {
+    --ink: #1f2937;
+    --muted: #5b6472;
+    --line: #e2ddd3;
+    --paper: #f7f4ef;
+    --card: #ffffff;
+    --accent: #0e7490;
+    --accent-soft: #cffafe;
+    --accent-dark: #155e75;
+    --warm: #b4532a;
+    --warm-soft: #fbeee6;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--accent); }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  header.site {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(247, 244, 239, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+  .brand { font-weight: 800; letter-spacing: 0.16em; font-size: 13px; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+  .nav-links a:hover { color: var(--ink); }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff !important;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 13px 22px;
+    border-radius: 12px;
+    border: 1px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .btn:hover { background: var(--accent-dark); }
+  .btn.ghost { background: transparent; color: var(--accent) !important; border-color: var(--accent); }
+  .btn.ghost:hover { background: var(--accent-soft); }
+  .btn.small { padding: 10px 16px; font-size: 14px; }
+  .hero { padding-top: 54px; padding-bottom: 42px; }
+  .eyebrow { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 800; color: var(--warm); margin-bottom: 14px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(34px, 6vw, 54px); line-height: 1.07; letter-spacing: -0.02em; margin: 0 0 18px; font-weight: 600; }
+  .lede { font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); max-width: 700px; margin: 0 0 26px; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+  .hero-note { font-size: 14px; color: var(--muted); margin: 0; }
+  .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 34px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .stat strong { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 26px; font-weight: 600; color: var(--ink); line-height: 1.15; }
+  .stat span { font-size: 13.5px; color: var(--muted); font-weight: 600; }
+  section { padding-top: 46px; padding-bottom: 46px; border-top: 1px solid var(--line); }
+  .section-head { max-width: 720px; margin-bottom: 26px; }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(26px, 4vw, 36px); line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 12px; font-weight: 600; }
+  .section-head p { color: var(--muted); margin: 0; font-size: 17px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.3; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .card ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+  .card li { margin-bottom: 6px; }
+  .pain { border-left: 4px solid var(--warm); }
+  .fix { border-left: 4px solid var(--accent); }
+  .tag { display: inline-block; background: var(--accent-soft); color: var(--accent-dark); font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; margin-bottom: 12px; }
+  .steps { counter-reset: step; display: grid; gap: 14px; }
+  .step { display: grid; grid-template-columns: 44px 1fr; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .step::before { counter-increment: step; content: counter(step); width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .step h3 { margin: 2px 0 4px; font-size: 17px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+  .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; align-items: stretch; }
+  .tier { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; }
+  .tier.featured { border: 2px solid var(--accent); box-shadow: 0 18px 44px rgba(14, 116, 144, 0.14); }
+  .tier h3 { margin: 0 0 4px; font-size: 18px; }
+  .tier .price { font-family: Georgia, "Times New Roman", serif; font-size: 40px; font-weight: 600; line-height: 1.1; margin: 8px 0 2px; }
+  .tier .price small { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .tier .turn { font-size: 13.5px; color: var(--warm); font-weight: 700; margin: 0 0 14px; }
+  .tier ul { margin: 0 0 20px; padding-left: 18px; color: var(--muted); font-size: 14.5px; flex: 1; }
+  .tier li { margin-bottom: 7px; }
+  .tier .btn { width: 100%; }
+  .badge { display: inline-block; background: var(--warm-soft); color: var(--warm); font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; margin-left: 8px; vertical-align: middle; }
+  .faq { display: grid; gap: 12px; }
+  .qa { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .qa h3 { margin: 0 0 6px; font-size: 16.5px; }
+  .qa p { margin: 0; color: var(--muted); font-size: 15px; }
+  .cta-band { background: var(--ink); color: #f7f4ef; border-radius: 22px; padding: 34px 30px; display: flex; gap: 22px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .cta-band h2 { color: #f7f4ef; margin: 0 0 8px; }
+  .cta-band p { margin: 0; color: rgba(247, 244, 239, 0.78); max-width: 560px; font-size: 16px; }
+  .cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cta-band .btn.ghost { color: #f7f4ef !important; border-color: rgba(247, 244, 239, 0.45); }
+  .cta-band .btn.ghost:hover { background: rgba(247, 244, 239, 0.12); }
+  footer.site { padding-top: 30px; padding-bottom: 44px; color: var(--muted); font-size: 13.5px; }
+  footer.site .foot { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 20px; }
+  .fine { font-size: 13px; color: var(--muted); margin-top: 18px; }
+  @media (max-width: 640px) {
+    .hero { padding-top: 36px; padding-bottom: 30px; }
+    section { padding-top: 34px; padding-bottom: 34px; }
+    .cta-band { padding: 26px 22px; }
+    .step { grid-template-columns: 36px 1fr; gap: 12px; padding: 16px; }
+    .step::before { width: 34px; height: 34px; font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top">FIELDNOTE STUDIO SERVICES</a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#problem">Problem</a>
+      <a href="#deliverables">Deliverables</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn small" href="mailto:user.taken.371@gmail.com?subject=Airtable%20base%20build%20enquiry">Get a quote</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero" style="border-top:0;">
+      <div class="eyebrow">Airtable base build · one workflow</div>
+      <h1>One workflow. One clean Airtable base. Ready to import in an afternoon.</h1>
+      <p class="lede">A fixed-scope base design for small studios and solo operators: tables, linked records, rollups, formulas, daily and reporting views, CSV import templates with sample rows, and a step-by-step setup guide. From $250 per base.</p>
+      <div class="hero-cta">
+        <a class="btn" href="mailto:user.taken.371@gmail.com?subject=Airtable%20base%20build%20enquiry">Request a fixed-scope quote</a>
+        <a class="btn ghost" href="#pricing">See packages &amp; pricing</a>
+      </div>
+      <p class="hero-note">Written scope and fixed price before work starts. 50% deposit, 50% on delivery. You build in your own Airtable account — nothing is logged into for you.</p>
+      <div class="stat-row">
+        <div class="stat"><strong>Up to 5</strong><span>linked tables in one workflow</span></div>
+        <div class="stat"><strong>Up to 12</strong><span>views for daily use and reporting</span></div>
+        <div class="stat"><strong>3–7 days</strong><span>turnaround after intake + deposit</span></div>
+        <div class="stat"><strong>From $250</strong><span>flat, fixed-scope packages</span></div>
+      </div>
+    </section>
+
+    <section id="problem">
+      <div class="section-head">
+        <div class="eyebrow">The problem</div>
+        <h2>Your workflow outgrew the spreadsheet, but Airtable still feels like a blank page.</h2>
+        <p>Most small teams do not need another tutorial. They need the structure decided for them — and a clear path to build it.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card pain">
+          <span class="tag">Without a plan</span>
+          <h3>Scattered tables that do not talk to each other</h3>
+          <p>Client names typed three different ways, invoices copied into a second sheet, and no reliable answer to "what is due this week?" or "who still owes us?"</p>
+          <ul>
+            <li>Linked records set up wrong — or not at all</li>
+            <li>Rollups and formulas guessed at until they error</li>
+            <li>Views that show everything, so the team uses none of them</li>
+            <li>Hours lost to rebuilding instead of doing client work</li>
+          </ul>
+        </div>
+        <div class="card fix">
+          <span class="tag">With a base build</span>
+          <h3>A tested blueprint you can import and follow</h3>
+          <p>Every table, field, link, rollup, formula and view is specified before you click. You get CSV templates with sample rows, exact formula text and a setup guide with screenshots-as-text steps.</p>
+          <ul>
+            <li>Schema and relationship map for one workflow</li>
+            <li>Rollup and formula reference with worked sample values</li>
+            <li>Views for daily work and simple reporting</li>
+            <li>Offline validation of CSVs, links and calculations before delivery</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="deliverables">
+      <div class="section-head">
+        <div class="eyebrow">What you get</div>
+        <h2>Everything needed to build the base — and check it is right.</h2>
+        <p>Delivered as Markdown, CSV, JSON and a Python validator. No proprietary formats, no lock-in.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Table &amp; relationship schema</h3>
+          <p>Every table, primary field, field type, select option and both sides of every linked record, documented in <code>schema.md</code> and a machine-readable <code>base-spec.json</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Rollups &amp; formulas reference</h3>
+          <p>Exact Airtable configuration and formula text for each computed field, with worked results on the sample rows so you can spot a mistake immediately.</p>
+        </div>
+        <div class="card">
+          <h3>Views for daily use &amp; reporting</h3>
+          <p>Grid, calendar and kanban views with filters, sorts, groups and summaries — a follow-up list, an editing queue, unpaid invoices and simple reporting.</p>
+        </div>
+        <div class="card">
+          <h3>CSV import templates</h3>
+          <p>One CSV per table in import order, headers matching the schema exactly, and clearly labelled fictional sample rows so linked records resolve on import.</p>
+        </div>
+        <div class="card">
+          <h3>Step-by-step setup guide</h3>
+          <p>Screenshots-as-text wireframes for creating the base, importing CSVs, adding rollups and formulas, building each view, and troubleshooting common import issues.</p>
+        </div>
+        <div class="card">
+          <h3>Offline validation script</h3>
+          <p>Checks schema consistency, CSV headers and types, link integrity, formula and rollup arithmetic, view references and fictional-data markers before handover.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="section-head">
+        <div class="eyebrow">How it works</div>
+        <h2>A small, clear process with no surprises.</h2>
+        <p>Written intake, written scope, written handover. You always know what is included and what it costs.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div><h3>Send the intake form</h3><p>Tell us the workflow, the fields you track today, the views you need and attach 5–10 anonymized rows from your current spreadsheet.</p></div></div>
+        <div class="step"><div><h3>Get a fixed-scope proposal</h3><p>We confirm the tier, exact deliverables, turnaround and price in writing. Approve by reply and pay the 50% deposit through the invoice link.</p></div></div>
+        <div class="step"><div><h3>Build and validation</h3><p>The schema, rollup/formula reference, views guide, CSV templates, setup guide and validator are produced and checked against the delivery checklist.</p></div></div>
+        <div class="step"><div><h3>Delivery and revisions</h3><p>You receive the complete package with a delivery note. Revision rounds are included as listed in your tier, and the Custom Base tier adds a 45-minute handover call.</p></div></div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="section-head">
+        <div class="eyebrow">Pricing</div>
+        <h2>Flat, fixed-scope packages. Pay 50% to start, 50% on delivery.</h2>
+        <p>All prices in USD. Out-of-scope work is quoted in writing before it starts.</p>
+      </div>
+      <div class="pricing">
+        <div class="tier">
+          <h3>Starter</h3>
+          <div class="price">$250<small> per base</small></div>
+          <p class="turn">3 business days</p>
+          <ul>
+            <li>2 tables with one linked record</li>
+            <li>Up to 3 rollups or formulas</li>
+            <li>Up to 4 views</li>
+            <li>CSV import templates with sample rows</li>
+            <li>Schema + setup guide + offline validation</li>
+            <li>1 revision round within 14 days</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/9B68wQ73j6ZfbFG0Ny3ZM0E">Pay $250 now — Starter</a><br><a class="deposit-link" href="https://buy.stripe.com/fZu8wQ3R7abr7pq9k43ZM0F" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $125</a>
+        </div>
+        <div class="tier featured">
+          <h3>Studio <span class="badge">Most common</span></h3>
+          <div class="price">$450<small> per base</small></div>
+          <p class="turn">5 business days</p>
+          <ul>
+            <li>4 tables with linked records</li>
+            <li>Up to 5 rollups and 4 formulas</li>
+            <li>Up to 10 views</li>
+            <li>CSV import templates with sample rows</li>
+            <li>Schema, formula reference, views guide, setup guide</li>
+            <li>Offline validation + 2 revision rounds</li>
+          </ul>
+          <a class="btn" href="https://buy.stripe.com/14A9AU5ZfdnD5hidAk3ZM0G">Pay $450 now — Studio</a><br><a class="deposit-link" href="https://buy.stripe.com/6oU7sMdrH2IZ39a0Ny3ZM0H" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $225</a>
+        </div>
+        <div class="tier">
+          <h3>Custom Base</h3>
+          <div class="price">$900<small> per base</small></div>
+          <p class="turn">7 business days</p>
+          <ul>
+            <li>5 tables with linked records</li>
+            <li>Up to 6 rollups and 6 formulas</li>
+            <li>Up to 12 views for daily use and reporting</li>
+            <li>CSV import templates with sample rows</li>
+            <li>Full schema, formula/rollup reference, views guide, setup guide, written walkthrough</li>
+            <li>45-minute handover call + 2 revision rounds</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/dRmaEY4Vb5Vb6lmfIs3ZM0I">Pay $900 now — Custom Base</a><br><a class="deposit-link" href="https://buy.stripe.com/8x29AU2N33N38tudAk3ZM0J" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $450</a>
+        </div>
+      </div>
+      <p class="fine">Add-ons quoted separately: extra table +$120 · extra view +$30 · extra formula/rollup +$40 · data cleanup beyond sample rows +$75/hour. Not included: Airtable subscription, automations, API integrations, ongoing administration, or legal, tax or accounting advice. Invoice and expense fields are organizational tools only.</p>
+    </section>
+
+    <section id="faq">
+      <div class="section-head">
+        <div class="eyebrow">FAQ</div>
+        <h2>Questions before you send the intake form.</h2>
+      </div>
+      <div class="faq">
+        <div class="qa">
+          <h3>Do you log into my Airtable account to build the base?</h3>
+          <p>No. You receive a complete blueprint, CSV import templates and a step-by-step setup guide, and you build the base in your own workspace. That keeps your account and data under your control. A 45-minute handover call is included with the Custom Base tier if you want to walk through the setup together.</p>
+        </div>
+        <div class="qa">
+          <h3>Is this a template I could buy for $10 instead?</h3>
+          <p>Generic templates give you someone else's fields and views. This service maps one workflow to your own field names, select options, calculations and reporting needs, then validates the CSVs and formulas so the base works with your data. If a generic template already fits, you probably do not need this service.</p>
+        </div>
+        <div class="qa">
+          <h3>What do you need from me to start?</h3>
+          <p>The completed intake form, 5–10 anonymized rows from your current spreadsheet, and the 50% deposit. Please do not send real payment card numbers, passwords or sensitive personal data — fictional or anonymized sample rows are enough for the build.</p>
+        </div>
+        <div class="qa">
+          <h3>What if I need changes after delivery?</h3>
+          <p>Starter includes 1 revision round and Studio and Custom Base include 2 rounds within 14 days of delivery, covering adjustments to the agreed scope such as renaming fields, reordering views or changing select options. New tables, views, formulas or automations are quoted as add-ons before work starts.</p>
+        </div>
+        <div class="qa">
+          <h3>Can you migrate all our existing records?</h3>
+          <p>The standard package includes CSV import templates with clearly labelled fictional sample rows. Importing your real records is done by you using the same CSV structure; cleaning and importing a large existing dataset can be quoted separately at $75/hour after we see the export.</p>
+        </div>
+        <div class="qa">
+          <h3>Do you guarantee revenue or time savings?</h3>
+          <p>No. The deliverable is a tested base design and setup documentation for one workflow. Business outcomes depend on how your team uses it. Nothing here is legal, tax, accounting or financial advice, and invoice or expense tables do not replace your accounting system.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="border-top:0; padding-top:10px;">
+      <div class="cta-band">
+        <div>
+          <h2>Tell us about your workflow.</h2>
+          <p>Send a short note with what you track today and the view you wish you had. You will get a fixed-scope proposal with price and turnaround, usually within two business days.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn" href="mailto:user.taken.371@gmail.com?subject=Airtable%20base%20build%20enquiry">Email user.taken.371@gmail.com</a>
+          <span class="btn ghost"><a href="https://buy.stripe.com/fZu8wQ3R7abr7pq9k43ZM0F">Pay 50% deposit — Starter $125</a> · <a href="https://buy.stripe.com/6oU7sMdrH2IZ39a0Ny3ZM0H">Pay 50% deposit — Studio $225</a> · <a href="https://buy.stripe.com/8x29AU2N33N38tudAk3ZM0J">Pay 50% deposit — Custom Base $450</a></span>
+        </div>
+      </div>
+      <p class="fine">Payments are processed securely by Stripe. Questions? Email user.taken.371@gmail.com. Sample data in this offer and its sample deliverable is fictional. Airtable is a trademark of its respective owner and is not affiliated with this service.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <span>Fieldnote Studio Services · Airtable Base Build (One Workflow)</span>
+    <span>Fixed-scope base design · Markdown, CSV, JSON and validation script deliverables</span>
+  </div>
+</footer>
+</body>
+</html>

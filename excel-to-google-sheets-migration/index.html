@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel-to-Google-Sheets Migration — Verified Workbook Rebuild</title>
+<meta name="description" content="Send one Excel workbook and get back a Google Sheets-ready copy with the same formulas, formatting, dropdowns and conditional formatting — audited cell by cell, with a setup guide and a rollback copy. Flat-rate from $200 per workbook.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://xuan371m.github.io/service-offers/excel-to-google-sheets-migration/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1c24'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' text-anchor='middle' fill='%235fc7b8'%3EF%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fieldnote Services">
+<meta property="og:title" content="Excel-to-Google-Sheets Migration — Verified Workbook Rebuild">
+<meta property="og:description" content="Send one Excel workbook and get back a Google Sheets-ready copy with the same formulas, formatting, dropdowns and conditional formatting — audited cell by cell, with a setup guide and a rollback copy. Flat-rate from $200 per workbook.">
+<meta property="og:url" content="https://xuan371m.github.io/service-offers/excel-to-google-sheets-migration/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Excel-to-Google-Sheets Migration — Verified Workbook Rebuild">
+<meta name="twitter:description" content="Send one Excel workbook and get back a Google Sheets-ready copy with the same formulas, formatting, dropdowns and conditional formatting — audited cell by cell, with a setup guide and a rollback copy. Flat-rate from $200 per workbook.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Excel-to-Google-Sheets Migration — Verified Workbook Rebuild", "serviceType": "Excel-to-Google-Sheets Migration", "description": "Send one Excel workbook and get back a Google Sheets-ready copy with the same formulas, formatting, dropdowns and conditional formatting — audited cell by cell, with a setup guide and a rollback copy. Flat-rate from $200 per workbook.", "url": "https://xuan371m.github.io/service-offers/excel-to-google-sheets-migration/", "areaServed": {"@type": "Country", "name": "Canada"}, "provider": {"@type": "Organization", "name": "Fieldnote Services", "url": "https://xuan371m.github.io/service-offers/", "email": "user.taken.371@gmail.com"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://xuan371m.github.io/service-offers/excel-to-google-sheets-migration/"}}</script>
+<style>
+  :root {
+    --ink: #1f2937;
+    --muted: #5b6472;
+    --line: #e2ddd3;
+    --paper: #f7f4ef;
+    --card: #ffffff;
+    --accent: #2f5d50;
+    --accent-dark: #24493f;
+    --accent-soft: #e3efe9;
+    --warm: #b4643a;
+    --warm-soft: #fbeee6;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  header.site {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(247, 244, 239, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+  .brand { font-weight: 800; letter-spacing: 0.14em; font-size: 13px; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+  .nav-links a:hover { color: var(--ink); }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff !important;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 13px 22px;
+    border-radius: 12px;
+    border: 1px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .btn:hover { background: var(--accent-dark); }
+  .btn.ghost { background: transparent; color: var(--accent) !important; border-color: var(--accent); }
+  .btn.ghost:hover { background: var(--accent-soft); }
+  .btn.small { padding: 9px 16px; font-size: 14px; }
+  .hero { padding: 56px 0 40px; }
+  .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 40px; align-items: center; }
+  .eyebrow { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 5px 11px; border-radius: 999px; margin-bottom: 16px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 48px; line-height: 1.08; letter-spacing: -1px; margin: 0 0 16px; font-weight: 600; }
+  .lead { font-size: 19px; color: #4b5563; margin: 0 0 24px; max-width: 560px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .hero-note { font-size: 13.5px; color: var(--muted); margin: 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 18px 44px rgba(15, 23, 42, 0.09); }
+  .audit-card { padding: 18px; }
+  .audit-bar { display: flex; align-items: center; gap: 8px; padding: 11px 14px; background: #1f2937; color: #fff; font-size: 13px; font-weight: 600; border-radius: 12px 12px 0 0; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.35); }
+  .audit-tag { margin-left: auto; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; opacity: .65; }
+  .audit-body { border: 1px solid var(--line); border-top: 0; border-radius: 0 0 12px 12px; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; font-size: 10.5px; letter-spacing: 0.9px; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 10px 12px 7px; border-bottom: 1px solid #e5e7eb; background: #fcfbf8; }
+  td { padding: 9px 12px; border-bottom: 1px solid #f1f3f5; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; background: #f3f0ea; padding: 2px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .green { background: #d1e7dd; color: #0f5132; }
+  .amber { background: #fff3cd; color: #854d0e; }
+  .blue { background: #dbeafe; color: #1e40af; }
+  .red { background: #f8d7da; color: #842029; }
+  .audit-foot { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 14px; font-size: 12px; color: var(--muted); }
+  section { padding: 44px 0; }
+  section.alt { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size: 32px; line-height: 1.15; letter-spacing: -0.5px; margin: 0 0 12px; font-weight: 600; }
+  .section-intro { font-size: 17px; color: var(--muted); max-width: 680px; margin: 0 0 26px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .tile h3 { margin: 0 0 6px; font-size: 17px; }
+  .tile p { margin: 0; color: var(--muted); font-size: 15px; }
+  .tile .num { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-family: Georgia, serif; font-weight: 700; font-size: 16px; margin-bottom: 10px; }
+  .problem-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .problem-list li { position: relative; min-width: 0; overflow-wrap: anywhere; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px 12px 36px; font-size: 15px; }
+  .problem-list li::before { content: "—"; position: absolute; left: 15px; top: 12px; color: var(--warm); font-weight: 700; }
+  .steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; counter-reset: step; }
+  .step, .tile, .price-card, .card { min-width: 0; }
+  .step { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .step .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; font-weight: 700; }
+  .step h3 { margin: 0 0 2px; font-size: 16px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+  .price-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; }
+  .price-card.featured { border-color: var(--accent); box-shadow: 0 16px 36px rgba(47, 93, 80, 0.16); }
+  .price-card .tag { align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 4px 9px; border-radius: 999px; margin-bottom: 10px; }
+  .price-card h3 { margin: 0; font-size: 18px; }
+  .price { font-family: Georgia, serif; font-size: 38px; font-weight: 600; margin: 6px 0 2px; letter-spacing: -0.5px; }
+  .price span { font-family: inherit; font-size: 14px; color: var(--muted); font-weight: 400; letter-spacing: 0; }
+  .price-meta { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+  .price-card ul { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 14.5px; }
+  .price-card ul li { display: flex; gap: 8px; align-items: flex-start; }
+  .price-card ul li::before { content: "✓"; color: var(--accent); font-weight: 800; }
+  .price-card .btn { margin-top: auto; }
+  .note { font-size: 14px; color: var(--muted); margin-top: 16px; }
+  .faq { display: grid; gap: 10px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; }
+  summary { cursor: pointer; font-weight: 700; padding: 14px 0; list-style: none; display: flex; justify-content: space-between; gap: 14px; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--accent); font-weight: 700; font-size: 20px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  .cta-band { background: #1f3a2e; color: #fff; border-radius: var(--radius); padding: 34px; display: flex; align-items: center; justify-content: space-between; gap: 22px; flex-wrap: wrap; }
+  .cta-band h2 { color: #fff; margin: 0 0 6px; }
+  .cta-band p { margin: 0; color: #d6e4da; max-width: 560px; }
+  .cta-band .btn { background: #fff; color: #1f3a2e !important; border-color: #fff; }
+  .cta-band .btn.ghost { background: transparent; color: #fff !important; border-color: rgba(255,255,255,.55); }
+  footer.site { padding: 26px 0 40px; color: var(--muted); font-size: 13.5px; }
+  footer.site p { margin: 4px 0; }
+  @media (max-width: 860px) {
+    .hero-grid, .grid-3, .grid-2, .pricing { grid-template-columns: 1fr; }
+    h1 { font-size: 36px; }
+    h2 { font-size: 27px; }
+    .hero { padding: 32px 0 24px; }
+    section { padding: 32px 0; }
+    .nav-links { gap: 12px; font-size: 13px; }
+    .cta-band { padding: 24px; }
+  }
+  @media (max-width: 420px) {
+    .wrap { padding: 0 16px; }
+    h1 { font-size: 32px; }
+    .btn { width: 100%; }
+    .hero-actions .btn { width: 100%; }
+    .nav .btn { width: auto; }
+    table { font-size: 12.5px; }
+    th, td { padding: 8px 8px; }
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top">FIELDNOTE · MIGRATION SERVICE</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#problem">Problem</a>
+      <a href="#deliverables">Deliverables</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn small" href="mailto:user.taken.371@gmail.com?subject=Excel%20to%20Google%20Sheets%20migration%20quote">Request a quote</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Excel → Google Sheets migration</span>
+        <h1>Move your Excel workbook to Google Sheets without breaking a single formula.</h1>
+        <p class="lead">Send one workbook. Get back a Google Sheets-ready copy with the same formulas, formatting, dropdowns, conditional formatting and results — audited cell by cell, with a setup guide and a rollback copy.</p>
+        <div class="hero-actions">
+          <a class="btn" href="mailto:user.taken.371@gmail.com?subject=Excel%20to%20Google%20Sheets%20migration%20quote">Email your workbook details</a>
+          <a class="btn ghost" href="#pricing">See flat-rate pricing</a>
+        </div>
+        <p class="hero-note">Flat-rate from $200 per workbook · 3–7 business days · 1–2 revision rounds · no account access needed</p>
+      </div>
+      <div class="card audit-card" aria-label="Sample formula compatibility audit">
+        <div class="audit-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:6px;">Formula compatibility audit · sample</span><span class="audit-tag">Sample data</span></div>
+        <div class="audit-body">
+          <table>
+            <thead><tr><th>Original Excel</th><th>Status</th><th>Google Sheets</th></tr></thead>
+            <tbody>
+              <tr><td><code>XMATCH</code></td><td><span class="pill amber">Converted</span></td><td><code>MATCH(...,0)</code></td></tr>
+              <tr><td><code>IFS</code></td><td><span class="pill amber">Converted</span></td><td>nested <code>IF</code></td></tr>
+              <tr><td><code>Table[@Col]</code></td><td><span class="pill amber">Converted</span></td><td>A1 / named range</td></tr>
+              <tr><td><code>SUMIFS</code></td><td><span class="pill green">Compatible</span></td><td>kept as-is</td></tr>
+              <tr><td>Dropdown list</td><td><span class="pill blue">Preserved</span></td><td>data validation</td></tr>
+              <tr><td>Conditional format</td><td><span class="pill blue">Preserved</span></td><td>cell-is-equal rules</td></tr>
+            </tbody>
+          </table>
+          <div class="audit-foot"><span class="pill green">262 formulas audited</span><span class="pill green">0 formula errors after recalculation</span><span class="pill blue">rollback copy hash-verified</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="problem" class="alt">
+    <div class="wrap">
+      <p class="kicker">The problem</p>
+      <h2>Uploading the file to Drive is easy. Keeping the workbook working is the hard part.</h2>
+      <p class="section-intro">Excel and Google Sheets look alike until a formula, table or formatting rule hits the importer. These are the usual breakages:</p>
+      <ul class="problem-list">
+        <li>Lookups show <code>#NAME?</code>, <code>#REF!</code> or <code>#ERROR!</code> because the function does not exist in Google Sheets.</li>
+        <li>Excel Table references like <code>Table1[@Column]</code> stop calculating — Google Sheets does not support <code>#This Row</code> references.</li>
+        <li>Dropdowns, conditional colours and number formats disappear or change after import.</li>
+        <li>Nobody can tell which cells were converted, which still need manual work, or whether the numbers still match.</li>
+        <li>There is no untouched backup to roll back to if the live sheet goes wrong.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="deliverables">
+    <div class="wrap">
+      <p class="kicker">What you get back</p>
+      <h2>One delivery folder that documents and proves the migration.</h2>
+      <p class="section-intro">Every migration follows the same deliverable set — the worked sample on this page is a 5-sheet inventory workbook with 262 audited formulas.</p>
+      <div class="grid-3">
+        <div class="tile">
+          <h3>Formula compatibility audit</h3>
+          <p>A cell-by-cell audit (CSV + readable summary): original formula, functions used, status (Converted or Compatible), conversion notes and the rebuilt formula.</p>
+        </div>
+        <div class="tile">
+          <h3>Sheet rebuild with equivalent functions</h3>
+          <p>Every sheet rebuilt with documented Google Sheets equivalents — for example <code>XMATCH</code> → <code>MATCH</code>, <code>IFS</code> → nested <code>IF</code>, structured references → A1 ranges or named ranges.</p>
+        </div>
+        <div class="tile">
+          <h3>Formatting, dropdowns &amp; conditional formatting</h3>
+          <p>Number formats, column widths, freeze panes, merged titles, named ranges, data validation dropdowns and conditional formatting rules preserved and checked against the original.</p>
+        </div>
+        <div class="tile">
+          <h3>Sharing &amp; protection setup guide</h3>
+          <p>Step-by-step instructions for importing into Google Sheets, choosing who can edit, protecting formula ranges while leaving input cells open, and transferring ownership.</p>
+        </div>
+        <div class="tile">
+          <h3>Migration checklist</h3>
+          <p>The exact intake → audit → rebuild → verify → deliver checklist used on your job, including the smoke test to run in Google Sheets after import.</p>
+        </div>
+        <div class="tile">
+          <h3>Rollback copy</h3>
+          <p>A byte-identical copy of your original workbook with its SHA-256 hash and step-by-step rollback instructions, kept safe until you sign off.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="alt">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2>A fixed five-step process, from intake to handover.</h2>
+      <p class="section-intro">You always know what is happening and what is left. Nothing touches your original file.</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><h3>Intake</h3><p>Send the workbook and complete the intake form. You get a fixed quote, tier and delivery date in writing within one business day.</p></div></div>
+        <div class="step"><span class="num">2</span><div><h3>Audit</h3><p>Every formula, function, table, dropdown and formatting rule is inventoried against the Google Sheets function list and recorded in the compatibility audit.</p></div></div>
+        <div class="step"><span class="num">3</span><div><h3>Rebuild</h3><p>Sheets are rebuilt with equivalent functions; structured references become A1 or named ranges; dropdowns, conditional formatting and number formats are recreated.</p></div></div>
+        <div class="step"><span class="num">4</span><div><h3>Verify</h3><p>The rebuilt workbook is recalculated with zero formula errors, computed values are compared with the original, and formatting/dropdown/rule parity is checked.</p></div></div>
+        <div class="step"><span class="num">5</span><div><h3>Deliver &amp; hand over</h3><p>You receive the delivery folder, a Google Sheets import walkthrough, the sharing and protection guide, the rollback copy and a 15-minute handover call.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <p class="kicker">Pricing</p>
+      <h2>Flat-rate pricing per workbook.</h2>
+      <p class="section-intro">No hourly surprises. Pick the tier that matches your workbook; if the file is larger than expected, you are told before any extra work starts.</p>
+      <div class="pricing">
+        <div class="price-card">
+          <span class="tag">Single</span>
+          <h3>Small workbook</h3>
+          <div class="price">$200 <span>/ workbook</span></div>
+          <p class="price-meta">Up to 3 sheets · up to 300 formula cells</p>
+          <ul>
+            <li>Formula compatibility audit</li>
+            <li>Sheet rebuild with equivalent functions</li>
+            <li>Dropdowns, conditional formatting, number formats</li>
+            <li>Rollback copy + setup guide</li>
+            <li>3 business days · 1 revision round</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/00wfZi73jerHcJK8g03ZM0v">Pay $200 now — Small workbook</a>
+        </div>
+        <div class="price-card featured">
+          <span class="tag">Standard</span>
+          <h3>Everyday business workbook</h3>
+          <div class="price">$450 <span>/ workbook</span></div>
+          <p class="price-meta">Up to 6 sheets · up to 1,000 formula cells</p>
+          <ul>
+            <li>Everything in Single</li>
+            <li>Cross-sheet lookups and named ranges</li>
+            <li>Dashboard / summary rebuild</li>
+            <li>Verification summary with cell counts</li>
+            <li>5 business days · 2 revision rounds</li>
+          </ul>
+          <a class="btn" href="https://buy.stripe.com/4gM00k5ZfabrdNO8g03ZM0w">Pay $450 now — Everyday business workbook</a>
+        </div>
+        <div class="price-card">
+          <span class="tag">Complex</span>
+          <h3>Larger multi-sheet workbook</h3>
+          <div class="price">$750 <span>/ workbook</span></div>
+          <p class="price-meta">Up to 10 sheets · up to 2,500 formula cells</p>
+          <ul>
+            <li>Everything in Standard</li>
+            <li>Multi-sheet lookups and summary tables</li>
+            <li>Protection setup plan</li>
+            <li>15-minute handover call</li>
+            <li>7 business days · 2 revision rounds</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/4gM9AUfzP1EV2563ZK3ZM0x">Pay $750 now — Larger multi-sheet workbook</a>
+        </div>
+      </div>
+      <p class="note"><strong>Not sure which tier fits?</strong> Email the sheet count and formula count to <a href="mailto:user.taken.371@gmail.com">user.taken.371@gmail.com</a> and you will get a fixed quote within one business day. Larger workbooks are quoted at $150 per additional workbook or $90 per additional hour, agreed in writing first. Rush delivery is +40% and must be confirmed in writing. Ready to pay a confirmed quote? <span class="btn ghost"><a href="https://buy.stripe.com/00wfZi73jerHcJK8g03ZM0v">Pay $200 — Small workbook</a> · <a href="https://buy.stripe.com/4gM00k5ZfabrdNO8g03ZM0w">Pay $450 — Everyday business workbook</a> · <a href="https://buy.stripe.com/4gM9AUfzP1EV2563ZK3ZM0x">Pay $750 — Larger multi-sheet workbook</a></span>.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <p class="kicker">FAQ</p>
+      <h2>Questions before you send the workbook</h2>
+      <div class="faq">
+        <details open>
+          <summary>Will the formulas calculate exactly the same in Google Sheets?</summary>
+          <p>Every formula is audited and converted to a documented Google Sheets equivalent where needed. The rebuilt workbook is recalculated and checked for zero formula errors, and computed values are compared with the original before delivery. The audit lists every conversion and any manual step.</p>
+        </details>
+        <details>
+          <summary>What happens to Excel Tables and structured references?</summary>
+          <p>Excel Table objects and structured references — especially <code>#This Row</code> references — do not transfer reliably to Google Sheets. They are rewritten to explicit A1 ranges or named ranges, and the table styling is recreated as plain formatted ranges.</p>
+        </details>
+        <details>
+          <summary>Do you need access to my Google account?</summary>
+          <p>No. You receive the rebuilt <code>.xlsx</code> file plus a step-by-step import and sharing/protection guide, and you import it into your own Google account. You stay in control of your account, sharing and data. We never ask for passwords or create accounts.</p>
+        </details>
+        <details>
+          <summary>What about macros, pivot tables, charts and external links?</summary>
+          <p>VBA macros, Power Query, add-ins and external data connections do not transfer to Google Sheets and are excluded (or quoted separately). Simple charts are recreated where the tier allows; pivot tables and slicers can be rebuilt as formula summary tables only if agreed in writing before work starts.</p>
+        </details>
+        <details>
+          <summary>How do revisions and rollback work?</summary>
+          <p>Single includes 1 revision round and Standard/Complex include 2 rounds within 7 calendar days of delivery, covering fixes within the agreed scope. The original workbook is returned untouched as a byte-identical rollback copy with its SHA-256 hash and rollback instructions, so you can always return to the original file.</p>
+        </details>
+        <details>
+          <summary>Is my data kept private?</summary>
+          <p>Yes. Files are exchanged through a shared folder link, used only for the migration, and working copies are deleted 30 days after delivery unless you ask in writing to keep them. The sample shown on this page uses fictional data.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Send the workbook. Get back a sheet that works.</h2>
+          <p>Email the sheet count, formula count and deadline for a fixed quote within one business day — or start with the intake form.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn" href="mailto:user.taken.371@gmail.com?subject=Excel%20to%20Google%20Sheets%20migration%20quote">Email user.taken.371@gmail.com</a>
+          <span class="btn ghost"><a href="https://buy.stripe.com/00wfZi73jerHcJK8g03ZM0v">Pay $200 — Small workbook</a> · <a href="https://buy.stripe.com/4gM00k5ZfabrdNO8g03ZM0w">Pay $450 — Everyday business workbook</a> · <a href="https://buy.stripe.com/4gM9AUfzP1EV2563ZK3ZM0x">Pay $750 — Larger multi-sheet workbook</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><strong>Excel-to-Google-Sheets Migration</strong> — a flat-rate workbook migration service. · Contact: <a href="mailto:user.taken.371@gmail.com">user.taken.371@gmail.com</a></p>
+    <p>Flat-rate workbook migration service. The sample figures on this page describe the fictional sample workbook included in the service kit.</p>
+  </div>
+</footer>
+
+</body>
+</html>
