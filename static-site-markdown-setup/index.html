@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Static Site Setup from Markdown (Astro) | Fieldnote</title>
+<meta name="description" content="Fixed-price setup that turns your Markdown posts into a fast, SEO-ready Astro site with a typed frontmatter schema, sitemap and RSS. $250–$900 per site.">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --ink: #1f2937;
+    --muted: #5b6472;
+    --teal: #0f766e;
+    --teal-dark: #115e59;
+    --teal-soft: #ccfbf1;
+    --paper: #f7f4ef;
+    --card: #ffffff;
+    --line: #e2dcd0;
+    --amber: #92400e;
+    --amber-soft: #fef3c7;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  a { color: var(--teal-dark); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  header.site { padding: 20px 0; }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .brand { font-weight: 800; letter-spacing: 3px; font-size: 13px; color: var(--teal); text-decoration: none; }
+  nav.top { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; font-weight: 600; }
+  nav.top a { color: var(--ink); text-decoration: none; }
+  nav.top a:hover { color: var(--teal); }
+  .hero { padding: 38px 0 30px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 38px; align-items: center; }
+  .eyebrow { font-size: 12px; letter-spacing: 2.2px; text-transform: uppercase; font-weight: 800; color: var(--teal); margin: 0 0 12px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(34px, 5.6vw, 46px); line-height: 1.08; margin: 0 0 16px; font-weight: 600; letter-spacing: -0.5px; }
+  .lede { font-size: 18px; color: var(--muted); margin: 0 0 22px; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 22px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; border: 1.5px solid var(--ink); background: var(--ink); color: #fff; text-align: center; }
+  .btn:hover { opacity: .9; }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .btn.teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .fine { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .build-card { background: #1f2937; color: #e5e7eb; border-radius: 18px; box-shadow: 0 24px 55px rgba(15, 23, 42, .22); padding: 18px 20px; font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 12.5px; line-height: 1.55; min-width: 0; }
+  .build-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+  .build-bar .dot { width: 9px; height: 9px; border-radius: 50%; background: #4b5563; flex: 0 0 auto; }
+  .build-bar .title { margin-left: 8px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-size: 11.5px; font-weight: 700; color: #9ca3af; letter-spacing: .4px; min-width: 0; overflow-wrap: anywhere; }
+  .cmd { color: #99f6e4; }
+  .out { color: #d1d5db; overflow-wrap: anywhere; }
+  .out .ok { color: #86efac; }
+  .build-files { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-size: 11.5px; }
+  .file-chip { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 8px; padding: 6px 9px; color: #e5e7eb; overflow-wrap: anywhere; }
+  .file-chip b { color: #99f6e4; font-weight: 700; }
+  section { padding: 32px 0; }
+  section.alt { background: #fffdf9; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(25px, 4vw, 31px); line-height: 1.18; margin: 0 0 12px; font-weight: 600; }
+  .section-intro { color: var(--muted); max-width: 700px; margin: 0 0 22px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .problem-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .problem-list li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; font-size: 14.5px; }
+  .problem-list strong { color: var(--ink); }
+  .deliverables { display: grid; gap: 12px; }
+  .deliverable { display: grid; grid-template-columns: 38px 1fr; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .num { width: 30px; height: 30px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  .deliverable h3 { margin: 0 0 4px; font-size: 17px; }
+  .deliverable p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .step .k { font-size: 11px; letter-spacing: 1.5px; font-weight: 800; color: var(--teal); text-transform: uppercase; }
+  .step h3 { font-size: 16px; margin: 6px 0; }
+  .step p { margin: 0; color: var(--muted); font-size: 14px; }
+  .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+  .tier { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; }
+  .tier.featured { border: 2px solid var(--teal); box-shadow: 0 18px 40px rgba(15, 118, 110, .14); }
+  .tier .name { font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 800; color: var(--teal); }
+  .tier .price { font-family: Georgia, "Times New Roman", serif; font-size: 38px; font-weight: 600; margin: 8px 0 2px; }
+  .tier .price small { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .tier .meta { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+  .tier ul { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 8px; font-size: 14px; }
+  .tier li { padding-left: 22px; position: relative; }
+  .tier li::before { content: "✓"; position: absolute; left: 0; color: var(--teal); font-weight: 800; }
+  .tier .btn { margin-top: auto; }
+  .note { background: var(--amber-soft); color: var(--amber); border-radius: 12px; padding: 12px 16px; font-size: 14px; margin-top: 18px; }
+  .faq { display: grid; gap: 12px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 15px 18px; }
+  summary { font-weight: 700; cursor: pointer; font-size: 15.5px; }
+  details p { margin: 10px 0 0; color: var(--muted); font-size: 14.5px; }
+  .contact-band { background: #1f2937; color: #f3f4f6; border-radius: 20px; padding: 30px 26px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: center; }
+  .contact-band h2 { color: #fff; margin-bottom: 8px; }
+  .contact-band p { color: #d1d5db; margin: 0 0 8px; font-size: 15px; }
+  .contact-band .fine { color: #9ca3af; }
+  .contact-band .btn.teal { background: #14b8a6; border-color: #14b8a6; color: #0f172a; }
+  footer.site { padding: 26px 0 38px; color: var(--muted); font-size: 13.5px; }
+  footer.site .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 26px; padding-top: 26px; }
+    .process { grid-template-columns: 1fr 1fr; }
+    .pricing { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .contact-band { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .process { grid-template-columns: 1fr; }
+    .build-files { grid-template-columns: 1fr; }
+    .wrap { padding: 0 16px; }
+    .deliverable { grid-template-columns: 1fr; }
+    .hero { padding-bottom: 22px; }
+    .btn { width: 100%; }
+    .cta-row { align-items: stretch; }
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">FIELDNOTE · SERVICE</a>
+    <nav class="top" aria-label="Main">
+      <a href="#problem">Why</a>
+      <a href="#deliverables">Deliverables</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div>
+      <p class="eyebrow">Static site setup from Markdown</p>
+      <h1>Your Markdown posts, built into a fast, SEO-ready Astro site.</h1>
+      <p class="lede">
+        Send a folder of Markdown posts and your brand details. Get back a clean Astro project with typed frontmatter,
+        per-page SEO tags, automatic sitemap and RSS, a verification script and a deployment-agnostic handoff — ready to upload to any static host.
+      </p>
+      <div class="cta-row">
+        <a class="btn teal" href="mailto:user.taken.371@gmail.com?subject=Static%20site%20setup%20from%20Markdown">Start a setup · user.taken.371@gmail.com</a>
+        <a class="btn ghost" href="#pricing">See pricing ($250–$900)</a>
+      </div>
+      <p class="fine">Flat-rate setup from $250 to $900 per site. One-time projects, 3–7 business days, 1–2 revision rounds.</p>
+    </div>
+    <div class="build-card" aria-label="Example build output">
+      <div class="build-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="title">sample-deliverable — terminal</span></div>
+      <div><span class="cmd">$ npm run build</span></div>
+      <div class="out"><span class="ok">✓</span> 8 page(s) built in 2.36s</div>
+      <div class="out"><span class="ok">✓</span> sitemap-index.xml created at dist</div>
+      <div class="out"><span class="ok">✓</span> rss.xml generated (4 items)</div>
+      <div><span class="cmd">$ node verify.mjs</span></div>
+      <div class="out"><span class="ok">All sample site checks passed.</span></div>
+      <div class="build-files">
+        <span class="file-chip"><b>src/content.config.ts</b> typed schema</span>
+        <span class="file-chip"><b>blog/</b> dynamic post pages</span>
+        <span class="file-chip"><b>Seo.astro</b> canonical + OG + JSON-LD</span>
+        <span class="file-chip"><b>sitemap + RSS</b> automatic</span>
+        <span class="file-chip"><b>verify.mjs</b> output checks</span>
+        <span class="file-chip"><b>HANDOFF.md</b> deploy anywhere</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="problem">
+    <div class="wrap">
+      <p class="eyebrow">The problem</p>
+      <h2>Markdown is easy to write and surprisingly fiddly to publish well.</h2>
+      <p class="section-intro">A folder of posts is a great source of truth, but turning it into a site that search engines and feed readers understand usually stalls on the same handful of jobs.</p>
+      <ul class="problem-list">
+        <li><strong>Frontmatter drifts.</strong> One post has a missing description, another has a date in the wrong format, and the build silently ships a blank card.</li>
+        <li><strong>SEO tags are easy to forget.</strong> Title, meta description, canonical URL, Open Graph, Twitter tags and Article JSON-LD need to be on every page, not just the home page.</li>
+        <li><strong>Feeds and sitemaps lag behind.</strong> New posts get published but never reach the sitemap or RSS feed, or drafts leak into them.</li>
+        <li><strong>Handoffs are fuzzy.</strong> A pretty theme with no build instructions, no verification and no deploy notes is hard for a client to maintain.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="deliverables">
+    <div class="wrap">
+      <p class="eyebrow">What you receive</p>
+      <h2>A complete, verified site scaffold — not just a theme.</h2>
+      <p class="section-intro">Every deliverable below is present in the worked sample and is built and checked before handoff.</p>
+      <div class="deliverables">
+        <div class="deliverable"><div class="num">1</div><div><h3>Astro project scaffold</h3><p>Home, journal archive, dynamic post pages, About and 404, with pinned dependencies, lockfile and strict TypeScript checks.</p></div></div>
+        <div class="deliverable"><div class="num">2</div><div><h3>Typed content collections and frontmatter schema</h3><p>Zod schema for title, description, dates, author, tags, draft and featured flags. Bad frontmatter fails the build with a clear file and field error.</p></div></div>
+        <div class="deliverable"><div class="num">3</div><div><h3>SEO tags and structured data</h3><p>Unique title, meta description, canonical, Open Graph, Twitter cards, RSS discovery and Article JSON-LD on every post.</p></div></div>
+        <div class="deliverable"><div class="num">4</div><div><h3>Sitemap, RSS and robots.txt</h3><p>Automatic sitemap index and URL set, RSS 2.0 feed from published posts (drafts excluded) and a robots file pointing at the sitemap.</p></div></div>
+        <div class="deliverable"><div class="num">5</div><div><h3>Custom stylesheet and original sample visuals</h3><p>Mobile-first shared CSS with your palette and system font stacks, plus an editable original SVG Open Graph image. No external fonts or trackers.</p></div></div>
+        <div class="deliverable"><div class="num">6</div><div><h3>Verification script and handoff docs</h3><p><code>verify.mjs</code> checks built files, SEO tags, links, sitemap, RSS and JSON-LD. README and HANDOFF cover rebuilds, customization and deploying to any static host.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="process">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>Four steps from folder to finished site.</h2>
+      <div class="process">
+        <div class="step"><div class="k">Step 1</div><h3>Send the folder</h3><p>Share your Markdown posts, the completed intake form and brand details (colours, fonts, site title, domain if known).</p></div>
+        <div class="step"><div class="k">Step 2</div><h3>Scope confirmed</h3><p>I check the file count and frontmatter, confirm the tier price in writing and send the deposit invoice link. The clock starts when everything is received.</p></div>
+        <div class="step"><div class="k">Step 3</div><h3>Build and verify</h3><p>I build the scaffold, schema, pages, sitemap and RSS in a copy of your content, run the build and verification script and check desktop and mobile rendering.</p></div>
+        <div class="step"><div class="k">Step 4</div><h3>Handoff</h3><p>You get the full source, built output, docs and verify script, plus 1–2 revision rounds inside the 14-day window.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <p class="eyebrow">Pricing</p>
+      <h2>Flat-rate setup, $250–$900 per site.</h2>
+      <p class="section-intro">One-time project fees in USD. Pay in full with the tier button, or pay 50% deposit under Standard or Complete (Starter is paid in full upfront at $250). Payments are processed securely by Stripe.</p>
+      <div class="pricing">
+        <div class="tier">
+          <div class="name">Starter</div>
+          <div class="price">$250 <small>one-time</small></div>
+          <p class="meta">Up to 10 Markdown posts/pages · 3 business days · 1 revision round</p>
+          <ul>
+            <li>Astro scaffold, home, archive, post pages, About, 404</li>
+            <li>Typed frontmatter schema and draft filtering</li>
+            <li>SEO tags, Article JSON-LD, sitemap, RSS, robots.txt</li>
+            <li>Palette and typography customization</li>
+            <li>verify.mjs, README and HANDOFF guide</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/5kQ5kEcnD3N38tufIs3ZK0J">Pay $250 now — Starter</a>
+        </div>
+        <div class="tier featured">
+          <div class="name">Standard</div>
+          <div class="price">$500 <small>one-time</small></div>
+          <p class="meta">Up to 30 Markdown posts/pages · 5 business days · 2 revision rounds</p>
+          <ul>
+            <li>Everything in Starter</li>
+            <li>Featured-post home layout, reading time and tag display</li>
+            <li>Adapted Open Graph image with your title and palette</li>
+            <li>Two written page templates on the same layout</li>
+            <li>30-minute handoff walkthrough</li>
+          </ul>
+          <a class="btn teal" href="https://buy.stripe.com/fZueVegDTabrdNObsc3ZK0K">Pay $500 now — Standard</a><br><a class="deposit-link" href="https://buy.stripe.com/5kQ9AUevL97n9xy1RC3ZM0e" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $250</a>
+        </div>
+        <div class="tier">
+          <div class="name">Complete</div>
+          <div class="price">$900 <small>one-time</small></div>
+          <p class="meta">Up to 60 Markdown posts/pages · 7 business days · 2 revision rounds</p>
+          <ul>
+            <li>Everything in Standard</li>
+            <li>Additional static pages as agreed</li>
+            <li>Frontmatter normalization and broken-link report for existing Markdown</li>
+            <li>RSS/sitemap validation report</li>
+            <li>Deploy notes for your chosen host + 30-day build-tweak support</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/3cI4gA4Vb3N3112eEo3ZK0L">Pay $900 now — Complete</a><br><a class="deposit-link" href="https://buy.stripe.com/9B6eVefzPdnD1123ZK3ZM0f" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $450</a>
+        </div>
+      </div>
+      <div class="note">Larger folders: $12 per additional page beyond the tier limit, agreed in writing before work starts. Rush (half the turnaround) is +40% when capacity allows. Final price always stays within $250–$900 per site unless add-ons are agreed separately.</div>
+    </div>
+  </section>
+
+  <section class="alt" id="faq">
+    <div class="wrap">
+      <p class="eyebrow">Questions</p>
+      <h2>What clients ask before booking.</h2>
+      <div class="faq">
+        <details open>
+          <summary>Do I need to know Astro or code?</summary>
+          <p>No. You send Markdown files; I deliver a working project with a README that explains how to add or edit posts and rebuild with one command. If you want to customize beyond the palette and text, the HANDOFF guide and 14-day revision window cover the common changes.</p>
+        </details>
+        <details>
+          <summary>Where is my site hosted after delivery?</summary>
+          <p>Anywhere that serves static files: Netlify, Cloudflare Pages, Vercel, GitHub Pages, S3/CloudFront, nginx or shared hosting. The deliverable is the ready-to-upload site and a deployment-agnostic handoff guide; creating host accounts and DNS changes are your steps (or a separate quote).</p>
+        </details>
+        <details>
+          <summary>Can you guarantee search rankings or traffic?</summary>
+          <p>No. The site is technically SEO-ready — unique titles and descriptions, canonical URLs, structured data, sitemap and RSS — but rankings, indexing speed and traffic depend on many factors outside the build, and no outcome is promised.</p>
+        </details>
+        <details>
+          <summary>How do payments and revisions work?</summary>
+          <p>Pay in full with the tier button, or 50% upfront and 50% on delivery for Standard and Complete; Starter ($250) is paid in full. Starter includes 1 revision round; Standard and Complete include 2 rounds within 14 days of delivery, each returned within 1 business day.</p>
+        </details>
+        <details>
+          <summary>Is the sample a real client site?</summary>
+          <p>No. Juniper &amp; Ink Studio is a fictional bookbinding studio created to demonstrate the deliverable. All sample posts and dates are clearly labelled fictional sample data; no real client names, testimonials or results are shown.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-band">
+        <div>
+          <p class="eyebrow" style="color:#5eead4">Ready when you are</p>
+          <h2>Send your Markdown folder and brand details.</h2>
+          <p>Tell me the file count, your domain (if known) and your palette. I will confirm the tier, price and delivery date in writing before any work starts.</p>
+          <p class="fine">Contact: user.taken.371@gmail.com · Payments are processed securely by Stripe.</p>
+        </div>
+        <div class="cta-row" style="justify-content:flex-end">
+          <a class="btn teal" href="mailto:user.taken.371@gmail.com?subject=Static%20site%20setup%20from%20Markdown">Email user.taken.371@gmail.com</a>
+          <span class="btn ghost"><a href="https://buy.stripe.com/5kQ5kEcnD3N38tufIs3ZK0J">Pay $250 — Starter</a> · <a href="https://buy.stripe.com/fZueVegDTabrdNObsc3ZK0K">Pay $500 — Standard</a> · <a href="https://buy.stripe.com/3cI4gA4Vb3N3112eEo3ZK0L">Pay $900 — Complete</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>Static Site Setup from Markdown — a Fieldnote service offer. Flat-rate $250–$900 per site.</div>
+    <div>No client data is collected or stored on this page. Sample client data is fictional.</div>
+  </div>
+</footer>
+</body>
+</html>

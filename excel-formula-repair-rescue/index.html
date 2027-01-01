@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel Formula Repair &amp; Workbook Rescue (48h) — Fixed Errors, Tested File</title>
+<meta name="description" content="Send one broken Excel workbook and get it back in 48 hours with the formulas repaired, a fix log, named ranges, validation, before/after test cases and handoff notes. Flat-rate from $150.">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --ink: #1f2937;
+    --muted: #5b6472;
+    --line: #e2ddd3;
+    --paper: #f7f4ef;
+    --card: #ffffff;
+    --accent: #6b4226;
+    --accent-dark: #4a2c17;
+    --accent-soft: #f0e6d9;
+    --warm: #b4532a;
+    --warm-soft: #fbeee6;
+    --green: #1e6b3a;
+    --green-soft: #e4f1e6;
+    --red: #b42318;
+    --red-soft: #fbe3e1;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  header.site {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(247, 244, 239, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+  .brand { font-weight: 800; letter-spacing: 0.14em; font-size: 13px; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+  .nav-links a:hover { color: var(--ink); }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff !important;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 13px 22px;
+    border-radius: 12px;
+    border: 1px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .btn:hover { background: var(--accent-dark); }
+  .btn.ghost { background: transparent; color: var(--accent) !important; border-color: var(--accent); }
+  .btn.ghost:hover { background: var(--accent-soft); }
+  .btn.small { padding: 9px 16px; font-size: 14px; }
+  .hero { padding: 56px 0 40px; }
+  .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 40px; align-items: center; }
+  .eyebrow { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 5px 11px; border-radius: 999px; margin-bottom: 16px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 48px; line-height: 1.08; letter-spacing: -1px; margin: 0 0 16px; font-weight: 600; }
+  .lead { font-size: 19px; color: #4b5563; margin: 0 0 24px; max-width: 560px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .hero-note { font-size: 13.5px; color: var(--muted); margin: 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 18px 44px rgba(15, 23, 42, 0.09); }
+  .audit-card { padding: 18px; }
+  .audit-bar { display: flex; align-items: center; gap: 8px; padding: 11px 14px; background: #1f2937; color: #fff; font-size: 13px; font-weight: 600; border-radius: 12px 12px 0 0; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.35); }
+  .audit-tag { margin-left: auto; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; opacity: .65; }
+  .audit-body { border: 1px solid var(--line); border-top: 0; border-radius: 0 0 12px 12px; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; font-size: 10.5px; letter-spacing: 0.9px; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 10px 12px 7px; border-bottom: 1px solid #e5e7eb; background: #fcfbf8; }
+  td { padding: 9px 12px; border-bottom: 1px solid #f1f3f5; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; background: #f3f0ea; padding: 2px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .pill.err { background: var(--red-soft); color: var(--red); }
+  .pill.ok { background: var(--green-soft); color: var(--green); }
+  .audit-foot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .stat b { display: block; font-family: Georgia, serif; font-size: 22px; color: var(--accent-dark); line-height: 1.1; }
+  .stat span { font-size: 12px; color: var(--muted); }
+  section { padding: 44px 0; }
+  section.alt { background: #fbf9f5; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .kicker { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800; color: var(--accent); margin: 0 0 8px; }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.15; letter-spacing: -0.5px; margin: 0 0 12px; font-weight: 600; }
+  .section-lead { color: var(--muted); font-size: 16.5px; max-width: 680px; margin: 0 0 26px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+  .box h3 { font-family: Georgia, serif; font-size: 20px; margin: 0 0 6px; font-weight: 600; }
+  .box p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .problem-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .problem-list li { position: relative; padding: 12px 14px 12px 42px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; font-size: 15px; }
+  .problem-list li::before { content: "!"; position: absolute; left: 14px; top: 12px; width: 20px; height: 20px; border-radius: 50%; background: var(--red-soft); color: var(--red); font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+  .problem-list li strong { color: var(--ink); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  .step .num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-dark); font-weight: 800; font-size: 13px; margin-bottom: 8px; }
+  .step h3 { font-family: Georgia, serif; font-size: 18px; margin: 0 0 4px; font-weight: 600; }
+  .step p { margin: 0; color: var(--muted); font-size: 14px; }
+  .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+  .tier { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 24px; display: flex; flex-direction: column; }
+  .tier.featured { border-color: var(--accent); box-shadow: 0 18px 44px rgba(74, 44, 23, 0.14); }
+  .tier .tag { font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .tier h3 { font-family: Georgia, serif; font-size: 24px; margin: 0 0 2px; font-weight: 600; }
+  .tier .price { font-family: Georgia, serif; font-size: 40px; font-weight: 600; color: var(--accent-dark); line-height: 1.1; margin: 8px 0 2px; }
+  .tier .price small { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .tier .limits { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; }
+  .tier ul { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 8px; font-size: 14.5px; }
+  .tier li { position: relative; padding-left: 22px; }
+  .tier li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--green); font-weight: 800; }
+  .tier .btn { margin-top: auto; }
+  .note-line { font-size: 13.5px; color: var(--muted); margin-top: 14px; }
+  .proof { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 22px; align-items: start; }
+  .proof ul { margin: 0; padding-left: 20px; color: #374151; font-size: 15px; display: grid; gap: 6px; }
+  .sample-badge { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; background: var(--warm-soft); color: var(--warm); padding: 4px 9px; border-radius: 999px; margin-bottom: 8px; }
+  .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 22px; }
+  .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .faq summary { cursor: pointer; font-weight: 700; font-size: 15.5px; }
+  .faq p { margin: 10px 0 0; color: var(--muted); font-size: 14.5px; }
+  .cta-band { background: var(--accent-dark); color: #fff; border-radius: 22px; padding: 34px 36px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cta-band h2 { color: #fff; font-size: 30px; margin: 0 0 6px; }
+  .cta-band p { color: #e8dccd; margin: 0; max-width: 560px; font-size: 15.5px; }
+  .cta-band .btn { background: #fff; color: var(--accent-dark) !important; border-color: #fff; }
+  .cta-band .btn.ghost { background: transparent; color: #fff !important; border-color: rgba(255,255,255,.55); }
+  footer.site { border-top: 1px solid var(--line); padding: 26px 0 36px; color: var(--muted); font-size: 13.5px; }
+  footer.site p { margin: 4px 0; }
+  @media (max-width: 860px) {
+    .hero-grid, .grid-2, .grid-3, .price-grid, .proof, .faq { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    h1 { font-size: 36px; }
+    h2 { font-size: 28px; }
+    .hero { padding: 36px 0 28px; }
+    section { padding: 34px 0; }
+    .cta-band { padding: 26px 22px; }
+  }
+  @media (max-width: 520px) {
+    .steps { grid-template-columns: 1fr; }
+    .audit-foot { grid-template-columns: 1fr; }
+    .nav-links { gap: 12px; font-size: 13.5px; }
+    h1 { font-size: 31px; }
+    .lead { font-size: 17px; }
+    .btn { width: 100%; }
+    .hero-actions { flex-direction: column; }
+    .tier .btn { width: 100%; }
+    .cta-band .btn { width: 100%; }
+    .audit-card { padding: 10px; }
+    .audit-card table { font-size: 12px; }
+    td, th { padding: 8px 8px; }
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top">FIELDNOTE SERVICES</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#problem">Problem</a>
+      <a href="#deliverables">Deliverables</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Excel formula repair · 48-hour turnaround</span>
+        <h1>Broken Excel formulas? Get your workbook back in 48 hours.</h1>
+        <p class="lead">Send one workbook that has stopped calculating — <code>#REF!</code>, <code>#N/A</code>, <code>#VALUE!</code>, <code>#DIV/0!</code>, totals that miss the newest rows — and get it back repaired, recalculated and tested, with a plain-language fix log and handoff notes.</p>
+        <div class="hero-actions">
+          <a class="btn" href="mailto:user.taken.371@gmail.com?subject=Excel%20workbook%20rescue%20quote">Email user.taken.371@gmail.com</a>
+          <a class="btn ghost" href="#pricing">See fixed prices</a>
+        </div>
+        <p class="hero-note">Flat rate from $150 per workbook · 48 hours (2 business days) · No account access needed — you send a local <code>.xlsx</code> and get a local <code>.xlsx</code> back.</p>
+      </div>
+      <div class="card audit-card" aria-label="Example before-and-after fix log">
+        <div class="audit-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span>formula-fix-log.csv</span>
+          <span class="audit-tag">sample excerpt</span>
+        </div>
+        <div class="audit-body">
+          <table>
+            <thead>
+              <tr><th>Cell</th><th>Before</th><th>After</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Dashboard!B5</code></td><td><span class="pill err">#REF!</span></td><td><span class="pill ok">$8,362.32</span></td></tr>
+              <tr><td><code>Orders!M5</code></td><td>COGS = revenue</td><td><span class="pill ok">COGS = cost × qty</span></td></tr>
+              <tr><td><code>Orders!G15</code></td><td><span class="pill err">#N/A</span></td><td><span class="pill ok">4.10 unit price</span></td></tr>
+              <tr><td><code>Orders!H21</code></td><td><span class="pill err">#VALUE!</span></td><td><span class="pill ok">$144.00 subtotal</span></td></tr>
+              <tr><td><code>Orders!O5</code></td><td><span class="pill err">#DIV/0!</span></td><td><span class="pill ok">0.0% margin</span></td></tr>
+              <tr><td><code>Dashboard!B15</code></td><td><span class="pill err">#NAME?</span></td><td><span class="pill ok">$9,198.55</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="audit-foot">
+          <div class="stat"><b>222 → 0</b><span>formula error cells in the worked sample</span></div>
+          <div class="stat"><b>371</b><span>formula cells audited and logged</span></div>
+          <div class="stat"><b>23/23</b><span>before/after test cases pass after repair</span></div>
+        </div>
+        <p class="hero-note" style="margin-top:12px">Figures above come from the fictional sample workbook included in the kit (labelled sample data).</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="problem" class="alt">
+    <div class="wrap">
+      <p class="kicker">The problem</p>
+      <h2>A workbook that gives wrong numbers is worse than one that shows errors.</h2>
+      <p class="section-lead">Most broken workbooks were not broken in one day. They were edited by several people, rows were added, products changed, a column was deleted, and a formula was copied down past the edge of its lookup table. Here is what that usually looks like:</p>
+      <ul class="problem-list">
+        <li><strong>Errors everywhere on one tab.</strong> A deleted column leaves <code>#REF!</code> on the dashboard, and every KPI that divides by it fails too.</li>
+        <li><strong>Lookups that stop short.</strong> The product table grew from 8 rows to 16, but the VLOOKUP range still stops at row 10, so newer products come back <code>#N/A</code>.</li>
+        <li><strong>Copied-down formulas that drifted.</strong> A relative lookup range shifts one row with every copy, so the bottom half of the sheet points at the wrong rows or at blank cells.</li>
+        <li><strong>Plausible but wrong numbers.</strong> COGS pulls the price column instead of the cost column, one tax cell uses 8% while the rest use 8.25%, or a margin formula has its sign flipped. No error is shown — the total is just wrong.</li>
+        <li><strong>Two data-entry slips that poison a row.</strong> A trailing space in a product code (<code>"PSR-02 "</code>) breaks an exact-match lookup; the text <code>"12 (rush)"</code> in a quantity cell turns the row into <code>#VALUE!</code>.</li>
+        <li><strong>No guard rails.</strong> No dropdowns, no validation, no error highlighting, no zero guards — so the next edit breaks it again.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="deliverables">
+    <div class="wrap">
+      <p class="kicker">What you get back</p>
+      <h2>One delivery folder, six deliverables, 48 hours after the file arrives.</h2>
+      <p class="section-lead">Every rescue follows the same structure, so you can see exactly what was wrong, what changed, and how it was tested.</p>
+      <div class="grid-2">
+        <div class="box">
+          <h3>1. Broken formula triage and fix log</h3>
+          <p>A readable report of every defect class with severity and example cells, plus a cell-by-cell CSV: broken formula, observed broken result, root cause, fix applied, repaired formula and observed repaired result.</p>
+        </div>
+        <div class="box">
+          <h3>2. Repaired workbook</h3>
+          <p>The same sheets, data and layout, with every formula in scope repaired and recalculated. Your original file is never edited. Any data correction is listed for you — and confirmed first if it changes a business value.</p>
+        </div>
+        <div class="box">
+          <h3>3. Rebuilt formulas with named ranges</h3>
+          <p>Repeated rates, thresholds and lookup tables become named ranges such as <code>TaxRate</code>, <code>DiscountTable</code> and <code>ProductTable</code>, so one edit updates the whole workbook and ranges cover future rows.</p>
+        </div>
+        <div class="box">
+          <h3>4. Data validation and error-proofing</h3>
+          <p>Dropdowns and whole-number limits on inputs, <code>IFERROR</code>/<code>IF</code> guards on divisions and lookups, <code>TRIM()</code> on text keys, and conditional formatting that highlights error cells, low margins, priority rows and cancelled entries.</p>
+        </div>
+        <div class="box">
+          <h3>5. Before/after test cases sheet</h3>
+          <p>An Excel workbook (plus CSV) with expected values calculated independently from your raw data, the broken workbook's actual result, the repaired workbook's actual result and pass/fail status for each case.</p>
+        </div>
+        <div class="box">
+          <h3>6. Loom-style handoff notes as text</h3>
+          <p>A timestamped walkthrough — what was broken, why, what changed, how to use the repaired file and what is out of scope — written so you can read it or record it as a short screen walkthrough.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="alt">
+    <div class="wrap">
+      <p class="kicker">How the 48 hours work</p>
+      <h2>Send the file. I triage, repair, verify, hand off.</h2>
+      <p class="section-lead">No calls needed to start, no account credentials, no remote access. Everything happens on copies of your <code>.xlsx</code> file.</p>
+      <div class="steps">
+        <div class="step">
+          <span class="num">1</span>
+          <h3>Send intake + file</h3>
+          <p>Complete the short intake form and share the workbook through a folder link. The 48-hour clock starts when both arrive.</p>
+        </div>
+        <div class="step">
+          <span class="num">2</span>
+          <h3>Triage every formula</h3>
+          <p>I recalculate the workbook, inventory every formula cell, classify each error and wrong-but-silent formula under a root cause, and log it.</p>
+        </div>
+        <div class="step">
+          <span class="num">3</span>
+          <h3>Repair and harden</h3>
+          <p>Formulas are rebuilt with consistent patterns, named ranges, validation, conditional formatting and error guards. Data corrections are listed, not hidden.</p>
+        </div>
+        <div class="step">
+          <span class="num">4</span>
+          <h3>Verify and hand off</h3>
+          <p>The repaired workbook is recalculated with zero errors in scope and checked against an independent calculation. You get the folder, test cases and handoff notes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <p class="kicker">Fixed pricing</p>
+      <h2>Flat rate per workbook. No hourly surprises.</h2>
+      <p class="section-lead">Pick the tier that matches the size of the file. Not sure which one fits? Send the sheet count and approximate formula count for a fixed quote within one business day.</p>
+      <div class="price-grid">
+        <div class="tier">
+          <div class="tag">Fix</div>
+          <h3>Fix</h3>
+          <div class="price">$150 <small>per workbook</small></div>
+          <p class="limits">Up to 3 sheets · up to 200 formula cells · 48-hour turnaround</p>
+          <ul>
+            <li>Formula triage report + cell-by-cell fix log</li>
+            <li>Repaired formulas and named ranges where helpful</li>
+            <li>Basic validation and error-proofing</li>
+            <li>Before/after test cases sheet</li>
+            <li>Handoff notes as text</li>
+            <li>1 revision round within 14 days</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/3cI5kE2N3erHbFG2VG3ZK0u">Pay $150 now — Fix</a><br><a class="deposit-link" href="https://buy.stripe.com/eVq9AU1IZgzP6lmfIs3ZL46" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $75</a>
+        </div>
+        <div class="tier featured">
+          <div class="tag">Most common</div>
+          <h3>Rescue</h3>
+          <div class="price">$300 <small>per workbook</small></div>
+          <p class="limits">Up to 6 sheets · up to 800 formula cells · 48-hour turnaround</p>
+          <ul>
+            <li>Everything in Fix</li>
+            <li>Full data validation and conditional formatting set</li>
+            <li>Dashboard / summary range rebuild</li>
+            <li>Detailed handoff notes with timestamped walkthrough</li>
+            <li>2 revision rounds within 14 days</li>
+          </ul>
+          <a class="btn" href="https://buy.stripe.com/4gM9AUcnD83j39a8g03ZK0v">Pay $300 now — Rescue</a><br><a class="deposit-link" href="https://buy.stripe.com/7sY5kEgDT2IZ8tudAk3ZL47" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $150</a>
+        </div>
+        <div class="tier">
+          <div class="tag">Complex files</div>
+          <h3>Full Rescue</h3>
+          <div class="price">$600 <small>per workbook</small></div>
+          <p class="limits">Up to 10 sheets · up to 2,000 formula cells · 48-hour turnaround (72h over 1,500 formulas)</p>
+          <ul>
+            <li>Everything in Rescue</li>
+            <li>Cross-sheet lookups and summary tables rebuilt as formulas</li>
+            <li>Full error-proofing pass</li>
+            <li>15-minute handover call</li>
+            <li>2 revision rounds within 14 days</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/dRm8wQevL5Vb9xycwg3ZK0w">Pay $600 now — Full Rescue</a><br><a class="deposit-link" href="https://buy.stripe.com/00w28scnDerHaBC0Ny3ZM00" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $300</a>
+        </div>
+      </div>
+      <p class="note-line">Larger workbooks: quoted at $75 per additional hour after a free 15-minute look at the file, agreed in writing before work starts. Rush (24 hours): +40%, subject to availability. Payment: 50% deposit to book the slot, 50% on delivery — use the 50% deposit link under your tier, or pay in full with the tier button.</p>
+    </div>
+  </section>
+
+  <section id="proof" class="alt">
+    <div class="wrap">
+      <p class="kicker">Worked sample</p>
+      <h2>See the deliverable before you send your file.</h2>
+      <div class="proof">
+        <div>
+          <span class="sample-badge">Fictional sample data</span>
+          <p class="section-lead" style="margin-bottom:14px">The sample in this kit is a complete rescue of a fictional bakery's 5-sheet wholesale order and margin tracker (371 formulas). All names, products, prices and orders in it are synthetic sample data — not a real client and not a testimonial.</p>
+          <ul>
+            <li>Broken workbook: <strong>222 formula error cells</strong> — <code>#REF!</code> 3, <code>#NAME?</code> 1, <code>#VALUE!</code> 4, <code>#DIV/0!</code> 1, <code>#N/A</code> 213 — plus wrong-but-silent COGS, tax, margin and priority formulas.</li>
+            <li>Repaired workbook: <strong>0 formula errors</strong> after LibreOffice recalculation; all computed cells match an independent Python calculation.</li>
+            <li>18 named ranges, 4 data validation rules, 5 conditional formatting rules.</li>
+            <li>23 before/after test cases: 21 fail on the broken file, 23 pass on the repaired file.</li>
+            <li>371-row fix log, triage report and timestamped handoff notes.</li>
+          </ul>
+        </div>
+        <div class="card" style="padding:20px 22px">
+          <h3 style="font-family:Georgia,serif;font-size:20px;margin:0 0 10px;font-weight:600">Sample: Dashboard before and after</h3>
+          <table>
+            <thead><tr><th>KPI</th><th>Broken</th><th>Repaired</th></tr></thead>
+            <tbody>
+              <tr><td>Total Net Revenue</td><td><span class="pill err">#REF!</span></td><td>$8,362.32</td></tr>
+              <tr><td>Total COGS</td><td><span class="pill err">#N/A</span></td><td>$3,428.40</td></tr>
+              <tr><td>Gross Margin</td><td><span class="pill err">#N/A</span></td><td>$4,933.92</td></tr>
+              <tr><td>Gross Margin %</td><td><span class="pill err">#REF!</span></td><td>59.0%</td></tr>
+              <tr><td>Average Order Value</td><td><span class="pill err">#REF!</span></td><td>$288.36</td></tr>
+              <tr><td>Orders Count</td><td>24</td><td>30</td></tr>
+              <tr><td>Paid Orders</td><td>21</td><td>26</td></tr>
+              <tr><td>Unpaid Balance</td><td><span class="pill err">#N/A</span></td><td>$994.01</td></tr>
+              <tr><td>Priority Orders</td><td>1</td><td>4</td></tr>
+              <tr><td>Top Product by Revenue</td><td><span class="pill err">#N/A</span></td><td>Chocolate Torte</td></tr>
+              <tr><td>Stretch Target Revenue</td><td><span class="pill err">#NAME?</span></td><td>$9,198.55</td></tr>
+            </tbody>
+          </table>
+          <p class="hero-note" style="margin-top:10px">Sample workbook figures, reproduced from the actual recalculated files in <code>sample-deliverable/</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <p class="kicker">FAQ</p>
+      <h2>Questions before you send the workbook</h2>
+      <div class="faq">
+        <details open>
+          <summary>Will my formulas calculate the same after the repair?</summary>
+          <p>Yes — the repair preserves your calculations and fixes the ones that are wrong. Every repaired workbook is recalculated and compared against an independent calculation built from your raw data, and you receive the before/after test cases sheet showing the expected value, the broken result and the repaired result for each case.</p>
+        </details>
+        <details>
+          <summary>Do you need access to my Microsoft or Google account?</summary>
+          <p>No. You send a local <code>.xlsx</code> file through a shared folder link, and you get a local repaired <code>.xlsx</code> back. No passwords, no remote access, no add-ins installed in your account.</p>
+        </details>
+        <details>
+          <summary>What if my workbook uses XLOOKUP, LET or dynamic arrays?</summary>
+          <p>Those are Excel 365-only functions. In triage I note every Excel-only function in the file and confirm with you in writing whether it should be kept (verified in Excel-compatible mode) or replaced with standard equivalents (IFERROR, VLOOKUP, INDEX/MATCH, SUMIF/SUMIFS, COUNTIF/COUNTIFS) so the file also opens in older Excel and LibreOffice.</p>
+        </details>
+        <details>
+          <summary>What is not included in the flat price?</summary>
+          <p>VBA macros, Power Query, add-ins, external data connections, pivot-table or chart redesigns, new features or new sheets, and bulk data entry or cleansing are excluded unless quoted separately in writing. The repair fixes what exists and makes it consistent and error-proof; it is not a spreadsheet redesign or an accounting/tax review.</p>
+        </details>
+        <details>
+          <summary>How do data corrections work?</summary>
+          <p>If a cell clearly holds a data-entry defect that breaks a formula — text in a quantity cell, a trailing space in a product code — I correct it and list every correction in the fix log. If a correction would change a business value (a price, a rate, an order quantity that is ambiguous), I ask you before changing it, and the 48-hour clock pauses while I wait for your reply.</p>
+        </details>
+        <details>
+          <summary>How do revisions work, and what if something is still wrong?</summary>
+          <p>Fix includes 1 revision round and Rescue / Full Rescue include 2 rounds within 14 calendar days of delivery, covering fixes within the agreed scope. If a formula in the agreed scope still returns an error or fails its test case after delivery, I fix it free and it does not count against your revision rounds. New requirements or new calculations are quoted as new work.</p>
+        </details>
+        <details>
+          <summary>Is my data kept private?</summary>
+          <p>Yes. Files are used only for the repair and working copies are deleted 30 days after delivery unless you ask in writing to keep them longer. Remove or anonymise any personal data you do not need the repair to process. The sample shown on this page is fictional sample data.</p>
+        </details>
+        <details>
+          <summary>How fast can you start?</summary>
+          <p>Standard turnaround is 48 hours (2 business days) from receiving the completed intake form and the workbook. Rush delivery within 24 hours is +40% and subject to availability, confirmed in writing first. Weekends and America/Los_Angeles public holidays do not count toward the clock.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Send the workbook. Get back a sheet that calculates.</h2>
+          <p>Email the sheet count, approximate formula count and what is going wrong for a fixed quote within one business day — or start with the intake form. Not professional accounting, tax, legal or financial advice.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn" href="mailto:user.taken.371@gmail.com?subject=Excel%20workbook%20rescue%20quote">Email user.taken.371@gmail.com</a>
+          <span class="btn ghost"><a href="https://buy.stripe.com/3cI5kE2N3erHbFG2VG3ZK0u">Pay $150 — Fix</a> · <a href="https://buy.stripe.com/4gM9AUcnD83j39a8g03ZK0v">Pay $300 — Rescue</a> · <a href="https://buy.stripe.com/dRm8wQevL5Vb9xycwg3ZK0w">Pay $600 — Full Rescue</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><strong>Excel Formula Repair &amp; Workbook Rescue (48h)</strong> — a flat-rate workbook repair service. · Contact: <a href="mailto:user.taken.371@gmail.com">user.taken.371@gmail.com</a></p>
+    <p>Figures on this page describe the fictional sample workbook included in the service kit (synthetic sample data), not a real client. This service is spreadsheet repair, not accounting, tax, legal or financial advice.</p>
+  </div>
+</footer>
+</body>
+</html>

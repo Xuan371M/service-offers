@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Media Graphic Pack — 10 On-Brand Graphics, Flat Rate</title>
+<meta name="description" content="Ten on-brand social graphics built from editable HTML/SVG templates and exported at square, story and pin sizes. Brand kit, copy and alt-text sheet, one flat rate from $100.">
+<style>
+  :root {
+    --ink: #26241f;
+    --muted: #5b564d;
+    --line: #e0d9cc;
+    --paper: #f4efe6;
+    --card: #fbf9f4;
+    --accent: #56684f;
+    --accent-dark: #44533e;
+    --accent-soft: #e4ebe0;
+    --warm: #b46a47;
+    --warm-soft: #f8ebe3;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--accent); }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  header.site {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(244, 239, 230, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+  .brand { font-weight: 800; letter-spacing: 0.16em; font-size: 13px; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+  .nav-links a:hover { color: var(--ink); }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff !important;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 13px 22px;
+    border-radius: 12px;
+    border: 1px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .btn:hover { background: var(--accent-dark); }
+  .btn.ghost { background: transparent; color: var(--accent) !important; border-color: var(--accent); }
+  .btn.ghost:hover { background: var(--accent-soft); }
+  .btn.small { padding: 10px 16px; font-size: 14px; }
+  .hero { padding-top: 54px; padding-bottom: 42px; }
+  .eyebrow { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 800; color: var(--warm); margin-bottom: 14px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(34px, 6vw, 54px); line-height: 1.07; letter-spacing: -0.02em; margin: 0 0 18px; font-weight: 600; }
+  .lede { font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); max-width: 680px; margin: 0 0 26px; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+  .hero-note { font-size: 13.5px; color: var(--muted); }
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 30px 0 0; }
+  .strip .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 14px; }
+  .strip .stat strong { display: block; font-size: 22px; letter-spacing: -0.01em; }
+  .strip .stat span { font-size: 13px; color: var(--muted); }
+  section { padding: 42px 0; }
+  section + section { border-top: 1px solid var(--line); }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(26px, 4vw, 36px); line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 10px; font-weight: 600; }
+  .sub { color: var(--muted); max-width: 680px; margin: 0 0 26px; font-size: 16.5px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.3; }
+  .card p { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+  .card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+  .card li { margin-bottom: 6px; }
+  .card .kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .problem-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .problem-list li { background: var(--warm-soft); border: 1px solid #eed7c8; border-radius: 14px; padding: 14px 16px; font-size: 15px; }
+  .deliverables { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .deliverable { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .num { flex: 0 0 34px; height: 34px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .deliverable h3 { margin: 2px 0 6px; font-size: 17px; }
+  .deliverable p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .steps { counter-reset: step; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; list-style: none; padding: 0; margin: 0; }
+  .steps li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 14px; font-size: 14px; color: var(--muted); }
+  .steps li::before { counter-increment: step; content: counter(step); display: inline-flex; width: 26px; height: 26px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 800; font-size: 13px; align-items: center; justify-content: center; margin-bottom: 8px; }
+  .steps strong { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
+  .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+  .tier { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; display: flex; flex-direction: column; }
+  .tier.featured { border: 2px solid var(--accent); box-shadow: 0 16px 40px rgba(86, 104, 79, 0.14); position: relative; }
+  .tier .tag { font-size: 11.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .tier h3 { margin: 0 0 4px; font-size: 21px; }
+  .tier .price { font-family: Georgia, serif; font-size: 40px; line-height: 1.1; margin: 8px 0 2px; }
+  .tier .price small { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .tier .meta { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+  .tier ul { margin: 0 0 18px; padding-left: 18px; font-size: 14.5px; color: var(--muted); }
+  .tier li { margin-bottom: 6px; }
+  .tier .btn { margin-top: auto; }
+  .note-box { margin-top: 18px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--warm); border-radius: 0 14px 14px 0; padding: 16px 18px; font-size: 14.5px; color: var(--muted); }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .shot { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .shot img { width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+  .shot .cap { padding: 12px 14px; font-size: 13.5px; color: var(--muted); }
+  .shot .cap strong { color: var(--ink); display: block; font-size: 14px; }
+  .sample-note { margin-top: 16px; font-size: 13.5px; color: var(--muted); }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 10px; }
+  summary { font-weight: 700; cursor: pointer; font-size: 15.5px; }
+  details p { margin: 10px 0 0; color: var(--muted); font-size: 14.5px; }
+  .cta-band { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 22px; align-items: center; background: var(--ink); color: #f6f1e8; border-radius: 22px; padding: 30px 28px; }
+  .cta-band h2 { color: #fff; margin-bottom: 8px; }
+  .cta-band p { margin: 0; color: #d9d2c5; font-size: 15.5px; }
+  .cta-actions { display: flex; flex-direction: column; gap: 10px; }
+  .cta-band .btn { background: var(--warm); border-color: var(--warm); }
+  .cta-band .btn:hover { background: #9e5a3a; }
+  .cta-band .btn.ghost { color: #fff !important; border-color: rgba(255,255,255,0.45); background: transparent; }
+  .cta-band .btn.ghost:hover { background: rgba(255,255,255,0.08); }
+  footer { padding: 28px 0 40px; color: var(--muted); font-size: 13.5px; }
+  footer p { margin: 0 0 6px; }
+  @media (max-width: 900px) {
+    .grid-3, .price-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .cta-band { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 620px) {
+    .problem-list, .deliverables, .grid-2 { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .hero { padding-top: 36px; }
+    .nav-links { gap: 12px; font-size: 13px; }
+    .tier .price { font-size: 34px; }
+    .strip { grid-template-columns: repeat(2, 1fr); }
+    .gallery { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top">SOCIAL GRAPHIC PACK</a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#deliverables">Deliverables</a>
+      <a href="#sample">Sample</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn small" href="mailto:user.taken.371@gmail.com?subject=Social%20media%20graphic%20pack%20quote">Request a pack quote</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="eyebrow">Flat-rate productized service</div>
+    <h1>Ten on-brand social graphics — built once, sized for every platform.</h1>
+    <p class="lede">Send your logo, three product details and what you want to say. Get back 10 finished graphics across square, story and pin sizes, the editable HTML/SVG sources, a brand palette and type system, and a copy and alt-text sheet. No subscriptions, no per-graphic surprises.</p>
+    <div class="hero-cta">
+      <a class="btn" href="mailto:user.taken.371@gmail.com?subject=Social%20media%20graphic%20pack%20quote">Email for a pack quote</a>
+      <a class="btn ghost" href="#pricing">See pack pricing</a>
+    </div>
+    <p class="hero-note">Packs from $100 · Turnaround 3–6 business days · Flat rate per pack</p>
+    <div class="strip">
+      <div class="stat"><strong>10 graphics</strong><span>Brand, product, process, launch, FAQ and more</span></div>
+      <div class="stat"><strong>3 formats</strong><span>Square 1080×1080 · Story 1080×1920 · Pin 1000×1500</span></div>
+      <div class="stat"><strong>Editable sources</strong><span>HTML + inline SVG, system fonts, no special software</span></div>
+      <div class="stat"><strong>Copy sheet</strong><span>Headline, CTA, alt text and usage note per file</span></div>
+    </div>
+  </div>
+
+  <section id="problem">
+    <div class="wrap">
+      <h2>Your products look good. Your feed should too.</h2>
+      <p class="sub">Most small shops do not need a monthly design retainer. They need one coherent set of graphics that looks like the same brand across feed, story and pin formats — and that they can reuse and update without opening a design tool from scratch.</p>
+      <ul class="problem-list">
+        <li><strong>Inconsistent templates:</strong> every post uses a different font, color and layout, so the feed looks like three different businesses.</li>
+        <li><strong>Wrong sizes:</strong> a square post squeezed into a story leaves text under the platform UI; a pin cut from a square looks cramped.</li>
+        <li><strong>Copy and alt text skipped:</strong> headlines get improvised at posting time and alt text never gets written.</li>
+        <li><strong>Locked files:</strong> a finished graphic in a design app is hard to change when a price or date moves — editable sources fix that.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="deliverables">
+    <div class="wrap">
+      <h2>What you get back</h2>
+      <p class="sub">One organized folder, ready to post — with the same brand system across every graphic and every format.</p>
+      <div class="deliverables">
+        <div class="deliverable">
+          <div class="num">1</div>
+          <div>
+            <h3>10 social graphics</h3>
+            <p>Distinct, on-brand graphics built from reusable layouts: brand intro, product spotlight, process, quote, launch announcement, behind the scenes, poll, care tips, gift guide and FAQ. Exported as PNG at the exact platform size.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="num">2</div>
+          <div>
+            <h3>Three formats</h3>
+            <p>Square 1080×1080 for feed posts, story 1080×1920 with safe zones for platform UI, and pin 1000×1500 for Pinterest. Studio and Launch packs mix all three; Starter focuses on one format.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="num">3</div>
+          <div>
+            <h3>Brand palette and type system</h3>
+            <p>A readable brand kit with hex colors, contrast checks, a display and body type stack, size scales per format, logo lockup rules and layout grids — plus a reusable <code>brand.css</code> that drives every graphic.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="num">4</div>
+          <div>
+            <h3>Editable HTML/SVG sources</h3>
+            <p>One self-contained file per graphic with inline SVG artwork and system fonts. Change a headline, price or color and re-export in seconds — no external images, fonts, scripts or trackers.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="num">5</div>
+          <div>
+            <h3>Copy and alt-text sheet</h3>
+            <p>A CSV with one row per graphic: file name, format, dimensions, platform, purpose, headline, body copy, call to action, alt text and a usage note for posting.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="num">6</div>
+          <div>
+            <h3>Re-render script</h3>
+            <p><code>render.py</code> re-exports every source at its exact platform size with headless Chromium and checks the PNG dimensions — so next season's update is a copy edit, not a redesign.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sample">
+    <div class="wrap">
+      <h2>See a complete sample pack</h2>
+      <p class="sub">A real, worked Studio Pack for <strong>Fern &amp; Fog Ceramics</strong>, a fictional small-batch ceramics studio created for this sample. Every product, price and handle is sample data, and each graphic carries a small "Sample" label.</p>
+      <div class="gallery">
+        <div class="shot">
+          <img src="sample-deliverable/exports/square/01-brand-intro.png" alt="Sample square brand intro graphic for Fern &amp; Fog Ceramics with a speckled stoneware mug illustration and the headline Made slowly, on purpose.">
+          <div class="cap"><strong>01 · Brand intro</strong>Square 1080×1080 · studio introduction</div>
+        </div>
+        <div class="shot">
+          <img src="sample-deliverable/exports/square/02-product-feature.png" alt="Sample square product spotlight graphic showing an illustrated mug, the name The Tide Line Mug and a sample price of $38.">
+          <div class="cap"><strong>02 · Product spotlight</strong>Square 1080×1080 · product with specs</div>
+        </div>
+        <div class="shot">
+          <img src="sample-deliverable/exports/story/05-new-drop.png" alt="Sample vertical story graphic announcing The Fog Collection with what and when cards and an illustration of a vase, bowl and mug.">
+          <div class="cap"><strong>05 · New drop</strong>Story 1080×1920 · launch announcement</div>
+        </div>
+        <div class="shot">
+          <img src="sample-deliverable/exports/story/06-behind-the-scenes.png" alt="Sample vertical story graphic showing a four-part studio day timeline from 8:00 wedging to 3:00 glaze tests.">
+          <div class="cap"><strong>06 · Behind the scenes</strong>Story 1080×1920 · studio timeline</div>
+        </div>
+        <div class="shot">
+          <img src="sample-deliverable/exports/pin/08-care-tips.png" alt="Sample vertical pin graphic titled How to care for handmade stoneware with five numbered care tips.">
+          <div class="cap"><strong>08 · Care tips</strong>Pin 1000×1500 · save-worthy list</div>
+        </div>
+        <div class="shot">
+          <img src="sample-deliverable/exports/pin/10-faq.png" alt="Sample vertical pin graphic on a dark background answering three pre-order questions about dishwasher safety, restocks and custom orders.">
+          <div class="cap"><strong>10 · FAQ</strong>Pin 1000×1500 · three pre-order answers</div>
+        </div>
+      </div>
+      <p class="sample-note">The full sample folder contains all 10 graphics (4 square, 3 story, 3 pin), the brand kit, 10 editable HTML/SVG sources, the copy and alt-text CSV and the render script. It is the same structure a paid pack is delivered in.</p>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <h2>How a pack works</h2>
+      <p class="sub">No calls required to get a quote. A short intake form is all we need to confirm scope and price.</p>
+      <ol class="steps">
+        <li><strong>Send your basics</strong>Email your business name, shop link, the tier you want and three product details. You get a fixed quote within one business day.</li>
+        <li><strong>Complete the intake</strong>Share your logo, brand colors, confirmed prices or dates, and the graphic mix you want. Account passwords are never requested.</li>
+        <li><strong>Direction check</strong>You see the brand kit and the first three graphics early, so palette, type and tone are confirmed before the full set is built.</li>
+        <li><strong>Build and export</strong>All 10 (or 15) graphics are built, exported at platform sizes, checked against the delivery checklist and paired with the copy sheet.</li>
+        <li><strong>Delivery and revision</strong>You receive the organized folder and delivery note. Send one consolidated list of changes within 7 days for your included revision round.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Flat-rate pricing per pack</h2>
+      <p class="sub">One price for the whole pack. No per-graphic fees, no subscription. Payment is collected after the quote is accepted and before delivery.</p>
+      <div class="price-grid">
+        <div class="tier">
+          <div class="tag">Starter</div>
+          <h3>One format</h3>
+          <div class="price">$100 <small>per pack</small></div>
+          <div class="meta">10 graphics · 1 format · 3 business days</div>
+          <ul>
+            <li>10 graphics in square, story or pin</li>
+            <li>Brand palette and type system</li>
+            <li>Editable HTML/SVG sources</li>
+            <li>PNG exports at platform size</li>
+            <li>Copy and alt-text sheet</li>
+            <li>1 revision round</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/cNi3cw0EVfvL5hifIs3ZK0S">Pay $100 now — Starter</a><br><a class="deposit-link" href="https://buy.stripe.com/9B69AU87ndnD4debsc3ZM0j" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $50</a>
+        </div>
+        <div class="tier featured">
+          <div class="tag">Studio · most common</div>
+          <h3>Three formats</h3>
+          <div class="price">$250 <small>per pack</small></div>
+          <div class="meta">10 graphics · square + story + pin · 4 business days</div>
+          <ul>
+            <li>Everything in Starter</li>
+            <li>10 graphics across all three formats</li>
+            <li>Re-render script and safe-zone guide</li>
+            <li>Story graphics kept clear of platform UI</li>
+            <li>1 revision round</li>
+          </ul>
+          <a class="btn" href="https://buy.stripe.com/7sYcN69brcjzdNO8g03ZK0T">Pay $250 now — Studio</a><br><a class="deposit-link" href="https://buy.stripe.com/00w8wQfzP0AR39aeEo3ZM0k" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $125</a>
+        </div>
+        <div class="tier">
+          <div class="tag">Launch</div>
+          <h3>Launch pack</h3>
+          <div class="price">$450 <small>per pack</small></div>
+          <div class="meta">15 graphics · 3 formats · 6 business days</div>
+          <ul>
+            <li>Everything in Studio</li>
+            <li>15 graphics across all three formats</li>
+            <li>3 editable story templates with poll/CTA zones</li>
+            <li>30-day posting map (which graphic, which day, which channel)</li>
+            <li>2 revision rounds</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/8x214ocnDdnD9xycwg3ZK0U">Pay $450 now — Launch</a><br><a class="deposit-link" href="https://buy.stripe.com/9B63cw3R7abrbFGao83ZM0l" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $225</a>
+        </div>
+      </div>
+      <div class="note-box">
+        <strong>Not sure which tier fits?</strong> Email your product count and platforms to <a href="mailto:user.taken.371@gmail.com">user.taken.371@gmail.com</a> and you will get a fixed quote within one business day. Extra graphics are $22 each on Starter or $28 each on Studio and Launch (minimum 3). Rush delivery is +40% and must be confirmed in writing first. Ready to pay? <a href="https://buy.stripe.com/cNi3cw0EVfvL5hifIs3ZK0S">Use the payment link</a> after your quote is confirmed.
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions before you book a pack</h2>
+      <details>
+        <summary>Do you use my product photos?</summary>
+        <p>By default the graphics use original inline SVG illustrations and your brand colors, which keeps the pack consistent and avoids photo-licensing questions. If you own or have licensed product photos and want them placed in specific graphics, say so in the intake and send the files — you confirm you have the rights to use them.</p>
+      </details>
+      <details>
+        <summary>Can I edit the graphics myself afterwards?</summary>
+        <p>Yes. Every graphic is a self-contained HTML file with inline SVG and system fonts, and the re-render script turns an edit into a new PNG in seconds. If you change a price or headline in the source, update the matching row in the copy and alt-text sheet.</p>
+      </details>
+      <details>
+        <summary>What if I do not have brand colors or a logo?</summary>
+        <p>The pack includes a simple palette and a wordmark lockup built from your business name. It is not a full logo design or brand identity project. If you already have a logo, send it as SVG or a high-resolution PNG and it is placed in the lockup.</p>
+      </details>
+      <details>
+        <summary>Do you post or schedule the graphics?</summary>
+        <p>No. You receive the exported PNGs and the copy and alt-text sheet, ready to post wherever you already publish. Story graphics leave a clear zone for native stickers such as polls or links, which you add in the platform app at posting time.</p>
+      </details>
+      <details>
+        <summary>Can you promise followers, reach or sales?</summary>
+        <p>No, and no honest service can. The pack guarantees the files, dimensions, revision rounds and delivery date listed in your tier. Reach and sales depend on your product, audience, offer and posting consistency.</p>
+      </details>
+      <details>
+        <summary>What facts do you need confirmed?</summary>
+        <p>Prices, launch dates, quantities, materials and policy answers are only printed once you confirm them in the intake. If something is not confirmed, that graphic uses a neutral phrase or waits for your answer — nothing is invented.</p>
+      </details>
+      <details>
+        <summary>How are payments handled?</summary>
+        <p>After you accept the quote you receive an invoice or payment link. Work starts when the 50% deposit (use the 50% deposit link under your tier) and the completed intake form arrive; the balance is due before final files are handed over. This service is general graphic design; it does not provide legal, tax or financial advice, and you confirm you have the rights to the names, logos and claims you supply.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="cta">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Ready for a month of on-brand posts?</h2>
+          <p>Send your shop link, the tier you want and three product details. You will get a fixed quote and delivery date within one business day — no call required.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn" href="mailto:user.taken.371@gmail.com?subject=Social%20media%20graphic%20pack%20quote">Email user.taken.371@gmail.com</a>
+          <span class="btn ghost"><a href="https://buy.stripe.com/cNi3cw0EVfvL5hifIs3ZK0S">Pay $100 — Starter</a> · <a href="https://buy.stripe.com/7sYcN69brcjzdNO8g03ZK0T">Pay $250 — Studio</a> · <a href="https://buy.stripe.com/8x214ocnDdnD9xycwg3ZK0U">Pay $450 — Launch</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Social Media Graphic Pack</strong> — a productized service offer. Flat-rate packs from $100, delivered as editable HTML/SVG sources and platform-size PNG exports.</p>
+    <p>Sample brand Fern &amp; Fog Ceramics is fictional and labelled as sample. Contact: user.taken.371@gmail.com · Payment: https://buy.stripe.com/cNi3cw0EVfvL5hifIs3ZK0S</p>
+  </div>
+</footer>
+</body>
+</html>

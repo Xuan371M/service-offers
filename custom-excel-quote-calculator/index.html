@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom Excel Quote Calculator Build | Fieldnote</title>
+<meta name="description" content="Fixed-price custom Excel quote calculator for service businesses: editable labor, material and travel rates, margin and break-even indicators, print-ready quotes and three worked scenarios.">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --ink: #1f2937;
+    --muted: #5b6472;
+    --teal: #0f766e;
+    --teal-dark: #115e59;
+    --teal-soft: #ccfbf1;
+    --paper: #f7f4ef;
+    --card: #ffffff;
+    --line: #e2dcd0;
+    --amber: #92400e;
+    --amber-soft: #fef3c7;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  a { color: var(--teal-dark); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  header.site { padding: 20px 0; }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .brand { font-weight: 800; letter-spacing: 3px; font-size: 13px; color: var(--teal); text-decoration: none; }
+  nav.top { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; font-weight: 600; }
+  nav.top a { color: var(--ink); text-decoration: none; }
+  nav.top a:hover { color: var(--teal); }
+  .hero { padding: 42px 0 34px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 42px; align-items: center; }
+  .eyebrow { font-size: 12px; letter-spacing: 2.2px; text-transform: uppercase; font-weight: 800; color: var(--teal); margin: 0 0 12px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 46px; line-height: 1.08; margin: 0 0 16px; font-weight: 600; letter-spacing: -0.5px; }
+  .lede { font-size: 18.5px; color: var(--muted); margin: 0 0 22px; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 24px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; border: 1.5px solid var(--ink); background: var(--ink); color: #fff; }
+  .btn:hover { opacity: .9; }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .btn.teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .fine { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .sheet-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 55px rgba(15, 23, 42, .14); padding: 20px 22px; }
+  .sheet-bar { display: flex; gap: 6px; margin-bottom: 12px; }
+  .sheet-bar span { width: 9px; height: 9px; border-radius: 50%; background: #d6d3cd; }
+  .sheet-title { font-family: Georgia, "Times New Roman", serif; font-size: 20px; line-height: 1.2; margin: 0 0 2px; }
+  .sheet-meta { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+  .line-item { display: grid; grid-template-columns: 1fr auto; gap: 8px; font-size: 13px; padding: 7px 0; border-bottom: 1px solid #efeae0; }
+  .line-item span:last-child { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .line-item.total { border-bottom: none; border-top: 2px solid var(--ink); margin-top: 4px; padding-top: 9px; font-weight: 700; font-size: 14px; }
+  .mini-margin { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mini-stat { background: #f4faf8; border: 1px solid #cfe9e4; border-radius: 10px; padding: 8px 10px; }
+  .mini-stat .k { font-size: 9.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); font-weight: 800; }
+  .mini-stat .v { font-family: Georgia, serif; font-size: 19px; font-weight: 600; color: var(--teal-dark); }
+  .mini-stat.warn { background: var(--amber-soft); border-color: #f1d99b; }
+  .mini-stat.warn .v { color: var(--amber); font-size: 13px; font-family: inherit; font-weight: 700; }
+  section { padding: 34px 0; }
+  section.alt { background: #fffdf9; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size: 31px; line-height: 1.18; margin: 0 0 12px; font-weight: 600; }
+  .section-intro { color: var(--muted); max-width: 700px; margin: 0 0 22px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .problem-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .problem-list li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; font-size: 14.5px; }
+  .problem-list strong { color: var(--ink); }
+  .deliverables { display: grid; gap: 12px; counter-reset: step; }
+  .deliverable { display: grid; grid-template-columns: 38px 1fr; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .num { width: 30px; height: 30px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  .deliverable h3 { margin: 0 0 4px; font-size: 17px; }
+  .deliverable p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .step .k { font-size: 11px; letter-spacing: 1.5px; font-weight: 800; color: var(--teal); text-transform: uppercase; }
+  .step h3 { font-size: 16px; margin: 6px 0; }
+  .step p { margin: 0; color: var(--muted); font-size: 14px; }
+  .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+  .tier { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; }
+  .tier.featured { border: 2px solid var(--teal); box-shadow: 0 18px 40px rgba(15, 118, 110, .14); }
+  .tier .name { font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 800; color: var(--teal); }
+  .tier .price { font-family: Georgia, "Times New Roman", serif; font-size: 38px; font-weight: 600; margin: 8px 0 2px; }
+  .tier .price small { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .tier .turn { font-size: 13px; color: var(--muted); margin: 0 0 14px; font-weight: 600; }
+  .tier ul { margin: 0 0 18px; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; color: #374151; }
+  .tier .btn { margin-top: auto; width: 100%; }
+  .badge { display: inline-block; background: var(--teal-soft); color: var(--teal-dark); font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; width: fit-content; }
+  .note-box { background: var(--amber-soft); border-radius: 12px; padding: 14px 16px; font-size: 14px; color: #78350f; margin-top: 18px; }
+  details.faq { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+  details.faq summary { cursor: pointer; font-weight: 700; font-size: 15.5px; }
+  details.faq p { margin: 10px 0 0; color: var(--muted); font-size: 14.5px; }
+  .contact-card { background: var(--ink); color: #fff; border-radius: 20px; padding: 32px 34px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 26px; align-items: center; }
+  .contact-card h2 { color: #fff; }
+  .contact-card p { color: #d1d5db; margin: 0 0 16px; }
+  .contact-card .btn { background: #fff; color: var(--ink); border-color: #fff; }
+  .contact-card .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
+  .contact-lines { font-size: 14px; color: #d1d5db; line-height: 1.8; word-break: break-word; }
+  .contact-lines strong { color: #fff; }
+  footer.site { padding: 26px 0 40px; color: var(--muted); font-size: 13px; }
+  footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer.site p { margin: 0; max-width: 640px; }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 22px; }
+    h1 { font-size: 36px; }
+    h2 { font-size: 27px; }
+    .grid-2, .grid-3, .pricing, .process, .contact-card { grid-template-columns: 1fr; }
+    .contact-card { padding: 24px 22px; }
+  }
+  @media (max-width: 420px) {
+    h1 { font-size: 31px; }
+    .btn { width: 100%; }
+    .cta-row { flex-direction: column; align-items: stretch; }
+    .sheet-card { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">FIELDNOTE · QUOTE CALCULATORS</a>
+    <nav class="top" aria-label="Page sections">
+      <a href="#deliverables">What you get</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Custom Excel quote calculator build</p>
+        <h1>Quote jobs faster with a calculator built around your rates.</h1>
+        <p class="lede">A fixed-price, formula-driven Excel workbook for service businesses: enter labor roles, material costs, markups and travel once, then build a clean line-item quote with margin and break-even indicators and a print-ready quote sheet.</p>
+        <div class="cta-row">
+          <a class="btn teal" href="mailto:user.taken.371@gmail.com?subject=Custom%20Excel%20quote%20calculator%20quote">Request a quote</a>
+          <a class="btn ghost" href="#pricing">See pricing</a>
+        </div>
+        <p class="fine">$250–$1,000 per calculator · quote confirmed before you pay · 5–10 business days</p>
+      </div>
+      <div class="sheet-card" aria-label="Illustrative sample quote preview">
+        <div class="sheet-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="sheet-title">Sample Quote — Kitchen Refresh</p>
+        <p class="sheet-meta">Fictional sample data · Q-2026-1042 · one page</p>
+        <div class="line-item"><span>Lead carpenter — prep walls and reset outlets</span><span>$427.80</span></div>
+        <div class="line-item"><span>Tile setter — subway tile backsplash and grout</span><span>$644.80</span></div>
+        <div class="line-item"><span>Materials — tile, mortar, grout, paint, hardware</span><span>$509.60</span></div>
+        <div class="line-item"><span>Subcontractor — GFCI outlet and switch updates</span><span>$276.00</span></div>
+        <div class="line-item"><span>Travel — trip fee and mileage</span><span>$54.20</span></div>
+        <div class="line-item total"><span>Quote total (incl. $38.22 materials tax)</span><span>$2,229.62</span></div>
+        <div class="mini-margin">
+          <div class="mini-stat"><div class="k">Gross margin</div><div class="v">29.39%</div></div>
+          <div class="mini-stat warn"><div class="k">Margin status</div><div class="v">Below target — raise price or cut cost</div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="alt">
+    <div class="wrap">
+      <p class="eyebrow">The problem</p>
+      <h2>Your quotes deserve better than a rebuilt spreadsheet.</h2>
+      <p class="section-intro">Most service businesses quote from memory or a spreadsheet that has been copied and edited for years. The result is inconsistent pricing and quotes that take longer than they should.</p>
+      <ul class="problem-list">
+        <li><strong>Hard-coded numbers.</strong> Rates are typed into each quote, so raising your hourly rate means editing every file by hand.</li>
+        <li><strong>Forgotten costs.</strong> Travel, consumables, subcontractor markup and sales tax get left out until the invoice is already sent.</li>
+        <li><strong>No margin check.</strong> You find out a job was underpriced after it is finished, not when you send the quote.</li>
+        <li><strong>Inconsistent layout.</strong> Every quote looks a little different, which makes a small business look less established.</li>
+        <li><strong>Slow turnaround.</strong> Rebuilding the same quote for the tenth time this month takes hours you could spend on the job.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="deliverables">
+    <div class="wrap">
+      <p class="eyebrow">What you get</p>
+      <h2>One workbook, from rates to print-ready quote.</h2>
+      <p class="section-intro">Every build includes the same core sheets, tailored to your roles, markups, travel charges and quote layout.</p>
+      <div class="deliverables">
+        <div class="deliverable">
+          <div class="num">1</div>
+          <div>
+            <h3>Inputs sheet</h3>
+            <p>Editable business details, labor roles (hourly cost, markup and billed rate), material and subcontractor markups, travel mileage and trip fees, sales tax rate, target gross margin and deposit %. Change a rate once and every quote updates.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="num">2</div>
+          <div>
+            <h3>Line-item Quote Calculator</h3>
+            <p>Type dropdown for Labor, Materials, Travel and Subcontractor. Labor and travel rates look up from Inputs automatically; materials and subcontractors use supplier cost plus markup. Subtotals by type, sales tax, deposit and balance due calculate live.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="num">3</div>
+          <div>
+            <h3>Margin and break-even indicators</h3>
+            <p>Direct cost, gross profit, gross margin %, target margin, zero-profit break-even subtotal, the price needed to hit your target margin, the cushion above it, the price increase needed if you are below target, and a plain-language margin status.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="num">4</div>
+          <div>
+            <h3>Print-ready Quote Print sheet</h3>
+            <p>A one-page customer-facing quote that pulls the client, job, line items and totals from the calculator and hides internal costs and markups. Print area, fit-to-page and margins are configured; print or save as PDF.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="num">5</div>
+          <div>
+            <h3>Three worked scenarios</h3>
+            <p>Small, medium and larger sample jobs built with your rates on a Scenarios sheet, so you can see how the calculator behaves and sanity-check any rate change before you quote a real client.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="num">6</div>
+          <div>
+            <h3>Verification and handover</h3>
+            <p>Formulas are recalculated and checked, scenarios are compared against hand-computed totals, and the print layout is rendered to a one-page PDF proof. You get the workbook, the PDF proof, a short README and a walkthrough.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="process">
+    <div class="wrap">
+      <p class="eyebrow">Process</p>
+      <h2>From intake to handover in four steps.</h2>
+      <p class="section-intro">No calls are required, though a short call helps if your rates are complex. Most builds follow the same path.</p>
+      <div class="process">
+        <div class="step">
+          <div class="k">Step 1</div>
+          <h3>Intake</h3>
+          <p>You fill in the intake form with your labor roles, markups, travel charges, tax rate, target margin and quote preferences.</p>
+        </div>
+        <div class="step">
+          <div class="k">Step 2</div>
+          <h3>Build</h3>
+          <p>We build the Inputs sheet, Quote Calculator, margin and break-even block, print-ready quote sheet and three worked scenarios.</p>
+        </div>
+        <div class="step">
+          <div class="k">Step 3</div>
+          <h3>Verify</h3>
+          <p>Formulas are recalculated in LibreOffice, scenarios are checked against hand-computed totals, and the print layout is rendered and inspected.</p>
+        </div>
+        <div class="step">
+          <div class="k">Step 4</div>
+          <h3>Handover</h3>
+          <p>You review the workbook and PDF proof, request included revisions if needed, and receive the final files plus a walkthrough.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <p class="eyebrow">Pricing</p>
+      <h2>Fixed price, confirmed before you pay.</h2>
+      <p class="section-intro">Choose the tier that matches how many roles, line items and quote layouts you need. The exact price and delivery date are confirmed in a written proposal.</p>
+      <div class="pricing">
+        <div class="tier">
+          <div class="name">Essential</div>
+          <div class="price">$250<small> fixed</small></div>
+          <p class="turn">5 business days · 1 revision round</p>
+          <ul>
+            <li>Inputs sheet: up to 4 labor roles, materials, travel, tax and targets</li>
+            <li>Quote Calculator with up to 16 line items</li>
+            <li>Margin and break-even indicators</li>
+            <li>One print-ready quote layout</li>
+            <li>Three worked scenarios</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/9B6eVebjz0AR7pq67S3ZK0x">Pay $250 now — Essential</a><br><a class="deposit-link" href="https://buy.stripe.com/dRm6oI2N3fvL5hi1RC3ZM01" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $125</a>
+        </div>
+        <div class="tier featured">
+          <div class="badge">Most requested scope</div>
+          <div class="name">Standard</div>
+          <div class="price">$500<small> fixed</small></div>
+          <p class="turn">7 business days · 2 revision rounds</p>
+          <ul>
+            <li>Everything in Essential</li>
+            <li>Up to 8 labor roles and 30 line items</li>
+            <li>Expanded rate book with subcontractor and travel options</li>
+            <li>Two print-ready quote layouts</li>
+            <li>Three worked scenarios using your rates</li>
+          </ul>
+          <a class="btn teal" href="https://buy.stripe.com/dRmfZigDT83j6lmao83ZK0y">Pay $500 now — Standard</a><br><a class="deposit-link" href="https://buy.stripe.com/eVqbJ23R797ndNO9k43ZM02" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $250</a>
+        </div>
+        <div class="tier">
+          <div class="name">Custom</div>
+          <div class="price">$1,000<small> fixed</small></div>
+          <p class="turn">10 business days · 3 revision rounds</p>
+          <ul>
+            <li>Everything in Standard</li>
+            <li>Up to 5 rate tables and 60 line items</li>
+            <li>Multi-option quotes (good / better / best)</li>
+            <li>CSV import/export helper sheet</li>
+            <li>Walkthrough call and extended handover notes</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/dRm5kEgDT2IZcJKdAk3ZK0z">Pay $1,000 now — Custom</a><br><a class="deposit-link" href="https://buy.stripe.com/fZubJ20EV97n9xyfIs3ZM03" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $500</a>
+        </div>
+      </div>
+      <div class="note-box">A 50% deposit reserves your build slot; the balance is due before the final files are handed over. Use the 50% deposit link under your tier to pay 50% now, or pay in full with the main button. Rush delivery may be available when capacity allows at +25%, confirmed in writing first. Prices are in US dollars and exclude payment-processor fees.</div>
+    </div>
+  </section>
+
+  <section class="alt" id="faq">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions before you request a quote.</h2>
+      <details class="faq">
+        <summary>What do you need from me to build the calculator?</summary>
+        <p>Your labor roles with hourly costs and the markup you want, your default material and subcontractor markups, travel charges (trip fee and mileage cost/charge), sales tax rate and tax base, target gross margin, deposit % and quote number format. The intake form lists every field; if something is unknown, say so and we will confirm it before the proposal.</p>
+      </details>
+      <details class="faq">
+        <summary>Which spreadsheet apps will the workbook work in?</summary>
+        <p>The workbook is built for desktop Microsoft Excel and LibreOffice Calc and verified by recalculating it in LibreOffice. Google Sheets import and Apple Numbers are supported on a best-effort basis; heavy formatting and dropdowns may render differently in those apps. The print layout is tested as a one-page PDF proof.</p>
+      </details>
+      <details class="faq">
+        <summary>Can you match my tax rules and quote layout?</summary>
+        <p>Yes. By default sales tax is applied to the Materials subtotal only, which fits many service businesses. If your tax treatment differs, describe it in the intake form and we will confirm whether it fits the tier or needs a custom quote. Quote layout details such as columns, terms text and a signature line are included.</p>
+      </details>
+      <details class="faq">
+        <summary>How is the price fixed if I am not sure which tier I need?</summary>
+        <p>Send your roles, approximate line-item count and whether you need more than one quote layout. We reply with a fixed price and turnaround in a written proposal. Work starts only after you accept the proposal and pay the 50% deposit.</p>
+      </details>
+      <details class="faq">
+        <summary>What if I need changes after delivery?</summary>
+        <p>Each tier includes revision rounds (1, 2 or 3) within 14 calendar days of the first proof. Revisions cover formula fixes, renamed or added roles/lines within the tier limit, label and layout adjustments, and print-layout tweaks. New features, new layouts or major scope changes are quoted separately before work begins.</p>
+      </details>
+      <details class="faq">
+        <summary>Is this accounting, tax or financial advice?</summary>
+        <p>No. The workbook is a quoting and estimating tool, not accounting, tax, legal or financial advice, and it does not guarantee profit or any business outcome. The margin and break-even indicators are estimates based on the costs and target margin you provide. Confirm your tax treatment, contract terms and pricing with a qualified professional.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <p class="eyebrow" style="color:#5eead4">Request a quote</p>
+          <h2>Tell me what you quote and I will send a fixed price.</h2>
+          <p>Send a short email with your business type, the labor roles you use and how many line items a typical quote has. You will get a written proposal with scope, fixed price and delivery date.</p>
+          <div class="cta-row">
+            <a class="btn" href="mailto:user.taken.371@gmail.com?subject=Custom%20Excel%20quote%20calculator%20quote">Email user.taken.371@gmail.com</a>
+            <span class="btn ghost"><a href="https://buy.stripe.com/9B6eVebjz0AR7pq67S3ZK0x">Pay $250 — Essential</a> · <a href="https://buy.stripe.com/dRmfZigDT83j6lmao83ZK0y">Pay $500 — Standard</a> · <a href="https://buy.stripe.com/dRm5kEgDT2IZcJKdAk3ZK0z">Pay $1,000 — Custom</a></span>
+          </div>
+        </div>
+        <div class="contact-lines">
+          <strong>Contact</strong><br>
+          user.taken.371@gmail.com<br><br>
+          <strong>Offer page</strong><br>
+          https://xuan371m.github.io/service-offers/custom-excel-quote-calculator/<br><br>
+          <strong>Payment</strong><br>
+          https://buy.stripe.com/9B6eVebjz0AR7pq67S3ZK0x<br><br>
+          <strong>Sample</strong><br>
+          https://xuan371m.github.io/service-offers/custom-excel-quote-calculator/sample-deliverable/sample-quote-print.pdf
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Fieldnote · Custom Excel Quote Calculator Build. The quote preview on this page uses fictional sample data for illustration. The workbook is a quoting and estimating tool, not accounting, tax, legal or financial advice.</p>
+    <p><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel VBA Macro Fix or Build (One Macro) | Fieldnote</title>
+<meta name="description" content="Fixed-scope Excel VBA macro repair or build: one commented macro, a test workbook with before/after cases, a built-in self-test and plain-language macro-enable instructions. $150–$700, 3–10 business days.">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --ink: #1f2937;
+    --muted: #5b6472;
+    --teal: #0f766e;
+    --teal-dark: #115e59;
+    --teal-soft: #e8f3f1;
+    --paper: #f7f4ef;
+    --card: #ffffff;
+    --line: #e2dcd0;
+    --amber: #92400e;
+    --amber-soft: #fef3c7;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  a { color: var(--teal-dark); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  header.site { padding: 20px 0; }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .brand { font-weight: 800; letter-spacing: 3px; font-size: 13px; color: var(--teal); text-decoration: none; }
+  nav.top { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; font-weight: 600; }
+  nav.top a { color: var(--ink); text-decoration: none; }
+  nav.top a:hover { color: var(--teal); }
+  .hero { padding: 42px 0 34px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 42px; align-items: center; }
+  .eyebrow { font-size: 12px; letter-spacing: 2.2px; text-transform: uppercase; font-weight: 800; color: var(--teal); margin: 0 0 12px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 46px; line-height: 1.08; margin: 0 0 16px; font-weight: 600; letter-spacing: -0.5px; }
+  .lede { font-size: 18.5px; color: var(--muted); margin: 0 0 22px; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 24px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; border: 1.5px solid var(--ink); background: var(--ink); color: #fff; }
+  .btn:hover { opacity: .9; }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .btn.teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .fine { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .sheet-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 55px rgba(15, 23, 42, .14); padding: 20px 22px; min-width: 0; }
+  .sheet-bar { display: flex; gap: 6px; margin-bottom: 12px; }
+  .sheet-bar span { width: 9px; height: 9px; border-radius: 50%; background: #d6d3cd; }
+  .sheet-title { font-family: Georgia, "Times New Roman", serif; font-size: 20px; line-height: 1.2; margin: 0 0 2px; }
+  .sheet-meta { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+  .line-item { display: grid; grid-template-columns: 1fr auto; gap: 8px; font-size: 13px; padding: 7px 0; border-bottom: 1px solid #efeae0; }
+  .line-item span:last-child { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .line-item.total { border-bottom: none; border-top: 2px solid var(--ink); margin-top: 4px; padding-top: 9px; font-weight: 700; font-size: 14px; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-left: 6px; }
+  .pill.green { background: #d1fae5; color: #065f46; }
+  .pill.amber { background: var(--amber-soft); color: var(--amber); }
+  section { padding: 34px 0; }
+  section.alt { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size: 32px; line-height: 1.15; margin: 0 0 14px; font-weight: 600; letter-spacing: -0.3px; }
+  h3 { font-family: Georgia, "Times New Roman", serif; font-size: 20px; margin: 0 0 8px; font-weight: 600; }
+  .section-lede { color: var(--muted); max-width: 720px; margin: 0 0 24px; }
+  .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; min-width: 0; }
+  section.alt .card { background: var(--paper); }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .card ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+  .card li { margin: 5px 0; }
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; counter-reset: step; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px; }
+  .step .num { font-family: Georgia, serif; font-size: 26px; font-weight: 700; color: var(--teal); line-height: 1; margin-bottom: 8px; }
+  .step h3 { font-size: 17px; margin-bottom: 4px; }
+  .step p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+  .tier { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .tier.featured { border-color: var(--teal); box-shadow: 0 16px 40px rgba(15, 118, 110, .14); }
+  .tier .tag { font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 800; color: var(--teal); }
+  .tier .price { font-family: Georgia, serif; font-size: 38px; font-weight: 600; line-height: 1; }
+  .tier .price small { font-family: inherit; font-size: 13px; color: var(--muted); font-weight: 600; margin-left: 4px; }
+  .tier .turn { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .tier p { margin: 0; font-size: 14px; color: var(--muted); }
+  .tier ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--ink); flex: 1; }
+  .tier li { margin: 5px 0; }
+  .note-box { margin-top: 16px; background: var(--teal-soft); border-left: 4px solid var(--teal); border-radius: 0 12px 12px 0; padding: 12px 16px; font-size: 14px; color: #374151; }
+  .faq { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  .faq summary { cursor: pointer; font-weight: 700; font-size: 16px; }
+  .faq p { margin: 8px 0 0; color: var(--muted); font-size: 14.5px; }
+  .contact-card { background: var(--teal-dark); color: #fff; border-radius: 22px; padding: 32px 34px; display: grid; grid-template-columns: 1.25fr .75fr; gap: 28px; align-items: center; }
+  .contact-card h2 { color: #fff; margin-bottom: 8px; }
+  .contact-card p { color: #cfe9e4; margin: 0 0 16px; }
+  .contact-card .btn { background: #fff; color: var(--teal-dark); border-color: #fff; }
+  .contact-card .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
+  .contact-lines { font-size: 14px; color: #cfe9e4; overflow-wrap: anywhere; }
+  .contact-lines strong { color: #fff; }
+  footer.site { padding: 26px 0 38px; color: var(--muted); font-size: 13.5px; }
+  footer.site p { margin: 6px 0; }
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 26px; }
+    .hero { padding-top: 24px; }
+    h1 { font-size: 34px; }
+    h2 { font-size: 26px; }
+    .problem-grid, .pricing-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .contact-card { grid-template-columns: 1fr; padding: 24px 22px; }
+  }
+  @media (max-width: 560px) {
+    .steps { grid-template-columns: 1fr; }
+    .btn { width: 100%; }
+    .cta-row { align-items: stretch; }
+    .tier .price { font-size: 34px; }
+  }
+</style>
+</head>
+<body id="top">
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">FIELDNOTE</a>
+    <nav class="top" aria-label="Page sections">
+      <a href="#problem">Problem</a>
+      <a href="#deliverables">Deliverables</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Excel VBA · one macro · fixed price</p>
+        <h1>Fix a broken Excel macro, or build one that works.</h1>
+        <p class="lede">A fixed-scope VBA service for one macro: we repair the macro that keeps failing or build the automation you keep doing by hand — then prove it with a test workbook, before/after cases and a built-in self-test.</p>
+        <div class="cta-row">
+          <a class="btn teal" href="mailto:user.taken.371@gmail.com?subject=Excel%20VBA%20macro%20help">Describe your macro</a>
+          <a class="btn ghost" href="#pricing">See pricing</a>
+        </div>
+        <p class="fine">$150–$700 per macro · 3–10 business days · desktop Excel on Windows or macOS · no subscription</p>
+      </div>
+      <div class="sheet-card" aria-label="Sample workbook preview">
+        <div class="sheet-bar"><span></span><span></span><span></span></div>
+        <p class="sheet-title">Sample deliverable — Invoice Export Cleaner</p>
+        <p class="sheet-meta">Fictional sample: Raw Export to Clean Ledger and Summary</p>
+        <div class="line-item"><span>Raw rows read</span><span>26</span></div>
+        <div class="line-item"><span>Blank rows skipped</span><span>3</span></div>
+        <div class="line-item"><span>Incomplete rows skipped</span><span>2</span></div>
+        <div class="line-item"><span>Clean rows written</span><span>21 <span class="pill amber">1 duplicate flagged</span></span></div>
+        <div class="line-item"><span>Months summarized</span><span>3 <span class="pill green">reference-checked</span></span></div>
+        <div class="line-item total"><span>Total invoiced / outstanding</span><span>$16,282.25 / $7,526.00</span></div>
+        <p class="fine" style="margin-top:12px">Fictional sample data for illustration. The sample workbook, commented module and handoff notes are available on request at https://xuan371m.github.io/service-offers/excel-vba-macro-service/.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="problem">
+    <div class="wrap">
+      <p class="eyebrow">The problem</p>
+      <h2>Macros break quietly — and then eat your afternoon.</h2>
+      <p class="section-lede">A macro that worked last year can fail on one blank row, misread a date stored as text, double-count a duplicate, or crawl through thousands of cells one at a time. If any of these sound familiar, one focused repair or rebuild can get your workflow back.</p>
+      <div class="problem-grid">
+        <div class="card">
+          <h3>It errors or stops early</h3>
+          <p>Runtime errors on blank rows, text dates, merged cells or a new export format — and the person who wrote it is long gone.</p>
+        </div>
+        <div class="card">
+          <h3>The output is wrong</h3>
+          <p>Client names come out with stray spaces, statuses are inconsistent, duplicate rows inflate totals, and nobody trusts the summary sheet.</p>
+        </div>
+        <div class="card">
+          <h3>It is too slow or too manual</h3>
+          <p>Cell-by-cell loops with Select and Activate take minutes, and the same cleaning still gets done by hand before the macro can run.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="deliverables">
+    <div class="wrap">
+      <p class="eyebrow">What you get</p>
+      <h2>One macro, fully documented and tested.</h2>
+      <p class="section-lede">Every project includes the same set of deliverables, whether we are repairing an existing macro or building a new one.</p>
+      <div class="problem-grid">
+        <div class="card">
+          <h3>Commented VBA module</h3>
+          <p>A clean <code>.bas</code> module with <code>Option Explicit</code>, one entry-point macro, helper functions, error handling that restores Excel settings, and comments explaining each rule.</p>
+        </div>
+        <div class="card">
+          <h3>Requirements and I/O spec</h3>
+          <p>Plain-language rules: what the macro reads, what it writes, how blanks, duplicates, dates, amounts and unknown values are handled, and the assumptions to check.</p>
+        </div>
+        <div class="card">
+          <h3>Test workbook with before/after cases</h3>
+          <p>Raw input, expected output and a case table showing what the old macro did, what the rebuilt macro does, and the rule behind each fix.</p>
+        </div>
+        <div class="card">
+          <h3>Built-in self-test</h3>
+          <p>A <code>RunSelfTests</code> macro that runs the automation, compares the output with the expected sheets cell-by-cell and writes PASS/FAIL lines to a Test Results sheet.</p>
+        </div>
+        <div class="card">
+          <h3>Security and macro-enable guide</h3>
+          <p>What the macro does and does not do, how to unblock and enable macros for one workbook on Windows and macOS, and what to do if IT policy blocks VBA.</p>
+        </div>
+        <div class="card">
+          <h3>Handoff notes</h3>
+          <p>How to run, reset and back up the workbook, known limitations, and the verification record — so the next person can maintain it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="process">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>Five clear stages, fixed price before work starts.</h2>
+      <p class="section-lede">No discovery project or retainer. You describe the macro, send a workbook copy with sensitive data removed, and approve a written proposal with scope, price and delivery date.</p>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>Intake</h3><p>You send the intake form, workbook copy and one example of the output you expect. We confirm the rules and edge cases in writing.</p></div>
+        <div class="step"><div class="num">2</div><h3>Quote</h3><p>You get a written proposal with the tier, fixed price, turnaround and revision rounds. A 50% deposit reserves the slot.</p></div>
+        <div class="step"><div class="num">3</div><h3>Build or fix</h3><p>We repair or write the one macro, keeping the data loop in memory and matching your workbook's sheet names and layout.</p></div>
+        <div class="step"><div class="num">4</div><h3>Test</h3><p>We build the test workbook with before/after cases and a self-test, verify the rules against hand-computed results, and check the layout.</p></div>
+        <div class="step"><div class="num">5</div><h3>Handover</h3><p>You receive the module, test workbook, spec, security guide and handoff notes, plus a walkthrough and the included revision rounds.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <p class="eyebrow">Pricing</p>
+      <h2>Fixed fee per macro: $150–$700.</h2>
+      <p class="section-lede">Choose the tier that fits the size of the job. The exact scope and price are confirmed in a written proposal before you pay anything.</p>
+      <div class="pricing-grid">
+        <div class="tier">
+          <div class="tag">Repair</div>
+          <div class="price">$150<small>fixed</small></div>
+          <div class="turn">3 business days</div>
+          <p>Fix one broken macro (up to about 150 lines of VBA) in one workbook.</p>
+          <ul>
+            <li>Diagnosis and written summary of the cause</li>
+            <li>Patched, commented module with error handling</li>
+            <li>Test workbook with before/after cases and self-test</li>
+            <li>Security and macro-enable instructions</li>
+            <li>Handoff notes and 1 revision round</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/7sY28sbjz4R7bFG2VG3ZK0D">Pay $150 now — Repair</a><br><a class="deposit-link" href="https://buy.stripe.com/dRm9AU9br97n256fIs3ZM07" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $75</a>
+        </div>
+        <div class="tier featured">
+          <div class="tag">Build · most common</div>
+          <div class="price">$350<small>fixed</small></div>
+          <div class="turn">5 business days</div>
+          <p>Build one new macro from a clear spec (up to about 250 lines) inside one workbook.</p>
+          <ul>
+            <li>Everything in Repair</li>
+            <li>Requirements and input/output spec written from your rules</li>
+            <li>Fresh commented module: clean, transform, summarize, format or export</li>
+            <li>Test workbook with 8+ before/after cases and self-test</li>
+            <li>2 revision rounds</li>
+          </ul>
+          <a class="btn teal" href="https://buy.stripe.com/aFabJ21IZ3N31120Ny3ZK0E">Pay $350 now — Build</a><br><a class="deposit-link" href="https://buy.stripe.com/00wbJ2drHdnD6lm1RC3ZM08" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $175</a>
+        </div>
+        <div class="tier">
+          <div class="tag">Build Plus</div>
+          <div class="price">$700<small>fixed</small></div>
+          <div class="turn">7–10 business days</div>
+          <p>One larger macro (up to about 500 lines) with multi-step rules and reports.</p>
+          <ul>
+            <li>Everything in Build</li>
+            <li>Multi-step rules: merge sheets, monthly summary, KPIs, report formatting</li>
+            <li>Expanded edge-case handling and a larger test workbook</li>
+            <li>45-minute walkthrough call (or recorded walkthrough)</li>
+            <li>3 revision rounds</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/9B63cw2N36Zf5hicwg3ZK0F">Pay $700 now — Build Plus</a><br><a class="deposit-link" href="https://buy.stripe.com/cNi28s5ZferHeRSdAk3ZM09" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $350</a>
+        </div>
+      </div>
+      <div class="note-box">A 50% deposit (use the 50% deposit link under your tier) reserves your build slot; the balance is due before the final files are handed over. Rush delivery may be available when capacity allows at +25%, confirmed in writing first. Prices are in US dollars and exclude payment-processor fees.</div>
+    </div>
+  </section>
+
+  <section class="alt" id="faq">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions before you send your workbook.</h2>
+      <details class="faq">
+        <summary>What counts as “one macro”?</summary>
+        <p>One entry point you run — for example <code>CleanInvoiceExport</code> or <code>BuildMonthlyReport</code> — plus the small helper functions it calls. Building a second independent automation, an add-in, or a multi-button tool is a separate quote.</p>
+      </details>
+      <details class="faq">
+        <summary>Which Excel versions and platforms are supported?</summary>
+        <p>Desktop Microsoft Excel for Windows or macOS (Excel 2016 and later). The macro uses the standard Excel object model only, with no external references, add-ins, network calls, Shell calls or file access. It does not run in Excel for the web, Google Sheets, Apple Numbers or LibreOffice Basic without changes.</p>
+      </details>
+      <details class="faq">
+        <summary>How do you verify the macro works?</summary>
+        <p>We check the module's structure and safety, compare its rules against hand-computed before/after cases and an independent reference implementation, and include a <code>RunSelfTests</code> macro in the test workbook that compares actual output with the expected sheets cell-by-cell in desktop Excel. If Excel is not available on the delivery machine, that final in-Excel run is listed as pending in the handoff notes for you to run.</p>
+      </details>
+      <details class="faq">
+        <summary>What do you need from me to start?</summary>
+        <p>A copy of the workbook with sensitive data removed or replaced by sample data, the macro name (for a repair) or the exact rules (for a build), one example of the desired output, and the columns or sheets that must never be changed. The intake form lists every field; if something is unknown, say so and we will confirm it before quoting.</p>
+      </details>
+      <details class="faq">
+        <summary>What if I need changes after delivery?</summary>
+        <p>Each tier includes revision rounds (1, 2 or 3) within 14 calendar days of the first delivery. Revisions cover rule corrections, extra edge cases, renamed sheets or columns, formatting or message tweaks, and self-test mismatches. A second macro, a new data source or a major scope change is quoted separately before work begins.</p>
+      </details>
+      <details class="faq">
+        <summary>Is my data kept private, and is this financial or legal advice?</summary>
+        <p>Send a workbook copy with sensitive values removed where possible. If real data is needed to diagnose a problem, it is used only for the project, not published as a portfolio piece without written permission, and deleted on request after the revision window. The service and deliverables are not legal, tax, accounting or financial advice, and no time-saving or business outcome is guaranteed.</p>
+      </details>
+      <details class="faq">
+        <summary>My company blocks macros. Can this still work?</summary>
+        <p>If IT policy disables VBA, the macro cannot run until IT approves it. We provide the plain-text module and security notes so IT can review the code line by line — there are no network, Shell, file-access or obfuscated calls. If macros cannot be enabled at all, a macro-free formula or Power Query approach can be quoted separately.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <p class="eyebrow" style="color:#5eead4">Request a quote</p>
+          <h2>Tell us what the macro should do — we will reply with a fixed price.</h2>
+          <p>Send a short email with the workbook structure, the macro name or the rules you need, and one example of the output you expect. You will get a written proposal with scope, fixed price and delivery date.</p>
+          <div class="cta-row">
+            <a class="btn" href="mailto:user.taken.371@gmail.com?subject=Excel%20VBA%20macro%20quote">Email user.taken.371@gmail.com</a>
+            <span class="btn ghost"><a href="https://buy.stripe.com/7sY28sbjz4R7bFG2VG3ZK0D">Pay $150 — Repair</a> · <a href="https://buy.stripe.com/aFabJ21IZ3N31120Ny3ZK0E">Pay $350 — Build</a> · <a href="https://buy.stripe.com/9B63cw2N36Zf5hicwg3ZK0F">Pay $700 — Build Plus</a></span>
+          </div>
+        </div>
+        <div class="contact-lines">
+          <strong>Contact</strong><br>
+          user.taken.371@gmail.com<br><br>
+          <strong>Offer page</strong><br>
+          https://xuan371m.github.io/service-offers/excel-vba-macro-service/<br><br>
+          <strong>Payment</strong><br>
+          https://buy.stripe.com/7sY28sbjz4R7bFG2VG3ZK0D<br><br>
+          <strong>Sample deliverable</strong><br>
+          https://xuan371m.github.io/service-offers/excel-vba-macro-service/
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Fieldnote · Excel VBA Macro Fix or Build (One Macro). The sample self-test preview on this page uses fictional sample data for illustration. The service and deliverables are not legal, tax, accounting or financial advice, and no business outcome is guaranteed.</p>
+    <p><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Data Cleaning &amp; Validation Script — Fieldnote</title>
+<meta name="description" content="A reusable Python script that cleans, validates and summarises your recurring CSV or Excel export, with a written validation report, summary tables, run log and tests. Fixed price $200–$800.">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --ink: #1f2937;
+    --muted: #4b5563;
+    --teal: #0f766e;
+    --teal-dark: #115e59;
+    --paper: #f7f4ef;
+    --card: #ffffff;
+    --line: #e5e0d6;
+    --soft: #eef7f5;
+    --warn: #92400e;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    font-size: 17px;
+  }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; margin: 0 0 0.5em; }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.5rem, 3.2vw, 2rem); }
+  h3 { font-size: 1.15rem; }
+  p { margin: 0 0 1em; }
+  a { color: var(--teal-dark); }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between;
+    padding: 16px 22px; border-bottom: 1px solid var(--line); background: var(--paper);
+  }
+  .brand { font-family: Georgia, serif; font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+  .brand span { color: var(--teal); }
+  .topbar nav { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.92rem; }
+  .topbar nav a { color: var(--muted); text-decoration: none; }
+  .topbar nav a:hover { color: var(--teal-dark); }
+  .hero { padding: 54px 0 38px; }
+  .hero-grid { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 34px; align-items: start; }
+  .eyebrow {
+    display: inline-block; font-size: 0.78rem; letter-spacing: 0.09em; text-transform: uppercase;
+    font-weight: 700; color: var(--teal-dark); background: var(--soft); border: 1px solid #cfe6e2;
+    padding: 5px 11px; border-radius: 999px; margin-bottom: 16px;
+  }
+  .lede { font-size: 1.12rem; color: var(--muted); max-width: 60ch; }
+  .price-note { font-weight: 700; color: var(--ink); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .btn {
+    display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 700; text-decoration: none;
+    border: 1px solid var(--teal); color: #fff; background: var(--teal); font-size: 0.98rem;
+  }
+  .btn:hover { background: var(--teal-dark); }
+  .btn.secondary { background: transparent; color: var(--teal-dark); }
+  .btn.secondary:hover { background: var(--soft); }
+  .hero-card, .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px;
+    box-shadow: 0 8px 24px rgba(31, 41, 55, 0.05);
+  }
+  .hero-card h3 { margin-bottom: 12px; }
+  .hero-card ul { margin: 0; padding-left: 1.1em; }
+  .hero-card li { margin-bottom: 8px; }
+  .sample-flag {
+    margin-top: 16px; font-size: 0.84rem; color: var(--warn); background: #fdf3e7;
+    border: 1px solid #f3d9bd; border-radius: 10px; padding: 10px 12px;
+  }
+  section { padding: 38px 0; }
+  .section-head { max-width: 66ch; margin-bottom: 22px; }
+  .section-head p { color: var(--muted); }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+  .card ul { padding-left: 1.1em; margin: 0 0 0.6em; }
+  .card li { margin-bottom: 6px; }
+  .step-num {
+    display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center;
+    border-radius: 999px; background: var(--teal); color: #fff; font-weight: 700; font-size: 0.9rem; margin-bottom: 10px;
+  }
+  .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+  .tier {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px;
+    display: flex; flex-direction: column;
+  }
+  .tier.featured { border: 2px solid var(--teal); box-shadow: 0 10px 28px rgba(15, 118, 110, 0.12); }
+  .tier h3 { margin-bottom: 2px; }
+  .tier .tag { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal-dark); font-weight: 700; }
+  .tier .price { font-family: Georgia, serif; font-size: 2rem; margin: 8px 0 2px; }
+  .tier .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+  .tier ul { padding-left: 1.1em; margin: 0 0 18px; flex: 1; }
+  .tier li { margin-bottom: 7px; }
+  .pricing-note { margin-top: 16px; font-size: 0.92rem; color: var(--muted); }
+  .checklist { list-style: none; padding: 0; margin: 0; }
+  .checklist li { position: relative; padding-left: 28px; margin-bottom: 9px; }
+  .checklist li::before {
+    content: "✓"; position: absolute; left: 0; top: 0; color: var(--teal); font-weight: 700;
+  }
+  .exclude { list-style: none; padding: 0; margin: 0; }
+  .exclude li { position: relative; padding-left: 28px; margin-bottom: 9px; }
+  .exclude li::before { content: "—"; position: absolute; left: 4px; top: 0; color: var(--muted); font-weight: 700; }
+  .sample-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .sample-table th, .sample-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  .sample-table th { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .sample-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .table-scroll { overflow-x: auto; }
+  details.faq {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 18px; margin-bottom: 10px;
+  }
+  details.faq summary {
+    cursor: pointer; font-weight: 700; padding: 15px 0; list-style: none; display: flex; justify-content: space-between; gap: 14px;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after { content: "+"; color: var(--teal); font-size: 1.3rem; line-height: 1; }
+  details.faq[open] summary::after { content: "–"; }
+  details.faq .answer { padding: 0 0 15px; color: var(--muted); }
+  .contact-card {
+    background: var(--ink); color: #f9fafb; border-radius: 18px; padding: 30px;
+    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: center;
+  }
+  .contact-card h2 { color: #fff; margin-bottom: 10px; }
+  .contact-card p { color: #d1d5db; margin-bottom: 0; }
+  .contact-card .btn { background: #2dd4bf; border-color: #2dd4bf; color: #0f172a; }
+  .contact-card .btn:hover { background: #5eead4; }
+  .contact-card .btn.secondary { background: transparent; color: #99f6e4; border-color: #2dd4bf; }
+  .contact-card .btn.secondary:hover { background: rgba(45, 212, 191, 0.12); }
+  .contact-lines { font-size: 0.94rem; line-height: 1.7; word-break: break-word; }
+  .contact-lines a { color: #99f6e4; }
+  footer { padding: 26px 0 40px; font-size: 0.88rem; color: var(--muted); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; }
+  @media (max-width: 900px) {
+    .hero-grid, .grid-3, .tiers, .contact-card { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .hero { padding: 34px 0 24px; }
+    section { padding: 28px 0; }
+    .hero-card, .card, .tier { padding: 18px; }
+    .contact-card { padding: 22px; }
+    .actions .btn { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top">Fieldnote <span>Data Services</span></a>
+  <nav aria-label="Page sections">
+    <a href="#problem">The problem</a>
+    <a href="#deliverables">Deliverables</a>
+    <a href="#process">Process</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Python data cleaning &amp; validation script</span>
+        <h1>Stop cleaning the same messy export by hand every month.</h1>
+        <p class="lede">I build a reusable Python script around your CSV or Excel export: it removes duplicates, fixes dates, types and casing, rejects bad rows with a stated reason, and produces a validation report and summary tables you can hand to anyone. Fixed price <span class="price-note">$200–$800 per script</span>, delivered in 3–7 business days.</p>
+        <div class="actions">
+          <a class="btn" href="mailto:user.taken.371@gmail.com?subject=Data%20cleaning%20script%20enquiry">Request a quote</a>
+          <a class="btn secondary" href="#deliverables">See what you get</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Sample output snapshot">
+        <h3>Worked sample: 43 messy rows in</h3>
+        <ul>
+          <li><strong>4</strong> duplicate order rows merged on <code>order_id</code></li>
+          <li><strong>8</strong> rows rejected, each with a written reason</li>
+          <li><strong>31</strong> clean rows with ISO dates and numeric amounts</li>
+          <li><strong>4</strong> summary tables + validation report + run log</li>
+          <li><strong>17</strong> automated tests passing</li>
+        </ul>
+        <p class="sample-flag">Sample data is fictional (Harbor &amp; Pine Outfitters, example.com emails) and exists to show the deliverable format.</p>
+      </aside>
+    </div>
+  </div>
+
+  <section id="problem">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The problem: your export is fine until you need to use it</h2>
+        <p>Orders, bookings, invoices, leads or survey responses arrive with the same recurring issues. Spreadsheet cleanup works once, then has to be repeated — and it is hard to prove what changed or what was dropped.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Duplicates and conflicting rows</h3>
+          <p>The same order or contact appears several times with different statuses and timestamps. Picking the right row by eye does not scale, and it is easy to keep the stale version.</p>
+        </div>
+        <div class="card">
+          <h3>Mixed formats</h3>
+          <p>Dates arrive as <code>2026-01-05</code>, <code>01/08/2026</code> and <code>Jan 12, 2026</code>. Amounts carry <code>$</code>, <code>USD</code> and commas. Regions and statuses vary in case and spacing — or contain values nobody defined.</p>
+        </div>
+        <div class="card">
+          <h3>Silent failures</h3>
+          <p>Bad rows get deleted or coerced without a record. Nobody can answer "how many rows did we start with, and where did the rest go?" — which is exactly what a colleague, client or accountant will ask.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="deliverables">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What you receive</h2>
+        <p>Every project is delivered as a small, self-contained folder that runs with one command and is documented so you or a colleague can change the rules later.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Reusable script and schema</h3>
+          <ul>
+            <li><code>clean_validate.py</code> — reads CSV or XLSX and runs the whole pipeline</li>
+            <li><code>schema.json</code> — your rules in one editable file: paths, dedupe key, field types, required flags, allowed values, ranges, date formats, missing-value tokens, derived columns and summaries</li>
+            <li>Runs offline with the Python standard library; <code>openpyxl</code> only for Excel files</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Clean and rejected tables</h3>
+          <ul>
+            <li>Clean table: valid rows only, normalised values and derived columns such as <code>gross_revenue = quantity × unit_price</code></li>
+            <li>Rejects table: source row, key and the exact reason each row failed — nothing is silently deleted</li>
+            <li>Your original file is never modified</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Validation report</h3>
+          <ul>
+            <li>Row counts and reconciliation: input = duplicates removed + valid + rejected</li>
+            <li>Failure counts per field, rejected rows with reasons, duplicate groups merged, missing-value fills</li>
+            <li>Every rule applied, listed in plain language</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Summary tables, log, README and tests</h3>
+          <ul>
+            <li>Summary tables as CSV and Markdown, built only from valid rows</li>
+            <li>Plain-language <code>run.log</code> and a README with run commands</li>
+            <li>Automated tests covering your field rules and the end-to-end row counts</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <h3>See the worked sample</h3>
+        <p>A complete sample deliverable ships alongside this page: a fictional outdoor gear retailer's 43-row order export with 4 duplicate rows, 8 rejections across email, date, enum, quantity and price rules, and 31 clean rows. It includes the script, config, input, outputs, reports and tests — so you can judge the format before paying anything.</p>
+        <div class="table-scroll">
+          <table class="sample-table">
+            <thead><tr><th>Sample measure</th><th>Count</th></tr></thead>
+            <tbody>
+              <tr><td>Input rows read</td><td class="num">43</td></tr>
+              <tr><td>Duplicate rows removed</td><td class="num">4</td></tr>
+              <tr><td>Valid clean rows</td><td class="num">31</td></tr>
+              <tr><td>Rejected rows (all with reasons)</td><td class="num">8</td></tr>
+              <tr><td>Reconciliation check</td><td class="num">PASS</td></tr>
+              <tr><td>Gross revenue in clean rows</td><td class="num">$2,382.99</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="pricing-note">Fictional sample data only; not a real client, and not a promise of results for your file.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How it works</h2>
+        <p>Five stages, each with a clear hand-off. You see the draft schema and assumptions before the full file is processed.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><span class="step-num">1</span><h3>Intake and rule map</h3><p>You send the intake form and a 20-row preview (or anonymised sample). We confirm columns, required fields, dedupe key and which row wins, date formats, allowed values, ranges and the summary tables you want.</p></div>
+        <div class="card"><span class="step-num">2</span><h3>Draft schema</h3><p>Your rule map becomes a draft <code>schema.json</code>. You receive it with any assumptions and clarifying questions before the full dataset is run.</p></div>
+        <div class="card"><span class="step-num">3</span><h3>Build and run</h3><p>The pipeline is configured for your file and run on the full dataset. Ambiguous rules are confirmed with you rather than guessed.</p></div>
+        <div class="card"><span class="step-num">4</span><h3>Validate and test</h3><p>Row counts are reconciled, every reject has a reason, and the clean table is checked for duplicates on the key, unparsed dates and amounts. Tests are updated for your data.</p></div>
+        <div class="card"><span class="step-num">5</span><h3>Handover</h3><p>You get the script, config, outputs, reports and tests, plus a written walkthrough (and a call on Standard or Custom) covering how to re-run on next month's export and change a rule.</p></div>
+        <div class="card"><h3>What I need from you</h3><ul><li>One export file, or a 20-row preview to start</li><li>The rules: required fields, allowed values, ranges, dedupe key</li><li>Which summaries you want</li><li>Confirmation you may share the data</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Fixed pricing</h2>
+        <p>Quoted from your intake form and a 20-row preview before any payment. 50% deposit to start (deposit link under each tier; or pay in full with the tier button), balance before final files are released. Prices in US dollars, excluding payment-processor fees.</p>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <span class="tag">Starter</span>
+          <h3>One clean file</h3>
+          <div class="price">$200</div>
+          <div class="meta">3 business days · 1 CSV or XLSX · up to 5,000 rows and 15 columns</div>
+          <ul>
+            <li>Schema config with dedupe on one key</li>
+            <li>Type, date and missing-value cleaning</li>
+            <li>Validation report and rejects table</li>
+            <li>2 summary tables + run log</li>
+            <li>README and automated tests</li>
+            <li>1 revision round</li>
+          </ul>
+          <a class="btn secondary" href="https://buy.stripe.com/5kQ4gA1IZ97n8tudAk3ZK0A">Pay $200 now — Starter</a><br><a class="deposit-link" href="https://buy.stripe.com/4gM3cwgDTfvL39a1RC3ZM04" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $100</a>
+        </div>
+        <div class="tier featured">
+          <span class="tag">Standard · most common</span>
+          <h3>Recurring reporting export</h3>
+          <div class="price">$450</div>
+          <div class="meta">5 business days · up to 50,000 rows and 30 columns</div>
+          <ul>
+            <li>Everything in Starter</li>
+            <li>Up to 3 dedupe/unique keys</li>
+            <li>4 summary tables and derived columns</li>
+            <li>Controlled-value lists and XLSX output</li>
+            <li>Walkthrough call</li>
+            <li>2 revision rounds</li>
+          </ul>
+          <a class="btn" href="https://buy.stripe.com/5kQ00k87n2IZh001RC3ZK0B">Pay $450 now — Standard</a><br><a class="deposit-link" href="https://buy.stripe.com/8x2dRa2N3gzP8tueEo3ZM05" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $225</a>
+        </div>
+        <div class="tier">
+          <span class="tag">Custom</span>
+          <h3>Larger or multi-file</h3>
+          <div class="price">$800</div>
+          <div class="meta">7 business days · one or two related files · up to 250,000 rows and 60 columns</div>
+          <ul>
+            <li>Everything in Standard</li>
+            <li>Multi-file input and custom derived rules</li>
+            <li>Up to 8 summary tables</li>
+            <li>Rule documentation</li>
+            <li>2 walkthrough calls</li>
+            <li>3 revision rounds</li>
+          </ul>
+          <a class="btn secondary" href="https://buy.stripe.com/7sY6oIcnDdnD4debsc3ZK0C">Pay $800 now — Complete</a><br><a class="deposit-link" href="https://buy.stripe.com/6oU28s87n1EV6lmgMw3ZM06" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $400</a>
+        </div>
+      </div>
+      <p class="pricing-note">Need something bigger or unusual? Larger files, extra summary dimensions and rush delivery are quoted individually in writing before you pay. Turnaround starts when the deposit, completed intake form and file are received. Revisions are included for 14 calendar days after first delivery.</p>
+    </div>
+  </section>
+
+  <section id="fit">
+    <div class="wrap grid-2">
+      <div class="card">
+        <h2>Good fit</h2>
+        <ul class="checklist">
+          <li>Small businesses and e-commerce sellers exporting orders or products monthly</li>
+          <li>Agencies and studios receiving client data in inconsistent CSV or Excel formats</li>
+          <li>Operations and finance teams reconciling booking, invoice or inventory exports</li>
+          <li>Researchers, membership organisations and nonprofits combining survey or registration exports</li>
+          <li>Anyone who wants a tested, repeatable pipeline with a written validation trail</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Not included</h2>
+        <ul class="exclude">
+          <li>Live integrations, API connectors, scheduled jobs, cloud hosting or dashboards</li>
+          <li>Scraping, data enrichment or appending contact details</li>
+          <li>Fuzzy or AI matching of ambiguous identities with no shared key</li>
+          <li>Correcting well-formed but wrong values without a correction list</li>
+          <li>Legal, tax, accounting, privacy or compliance advice</li>
+          <li>Guaranteed sales, revenue or time-saving outcomes</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Questions people ask before hiring me</h2>
+      </div>
+      <details class="faq">
+        <summary>I don't have Python installed. Can I still use the script?</summary>
+        <div class="answer">Yes. The script uses only the Python standard library for CSV files (plus <code>openpyxl</code> for Excel). The README lists the two commands to run it, and the walkthrough covers what to change when your export format changes. If you would rather not run anything yourself, say so in the intake form and we can agree a simpler handover.</div>
+      </details>
+      <details class="faq">
+        <summary>What if my rules change later?</summary>
+        <div class="answer">Most changes are edits to <code>schema.json</code>: a new allowed value, a different default, a new range or a new summary table. Within the 14-day revision window those are included in your revision rounds. After that, small changes are quoted at an hourly rate agreed in advance.</div>
+      </details>
+      <details class="faq">
+        <summary>Is my data kept private?</summary>
+        <div class="answer">Yes. Client files are kept private, are never published as portfolio pieces without written permission, and are deleted on request after the revision window. The public sample uses fictional data only — a fictional retailer with example.com email addresses.</div>
+      </details>
+      <details class="faq">
+        <summary>What do you need from me to start?</summary>
+        <div class="answer">The completed intake form, a 20-row preview or anonymised sample of the file, and confirmation that you are allowed to share the data. From that I send a written proposal with the exact scope, tier price, turnaround and revision rounds. Work starts when the deposit and the full file are received.</div>
+      </details>
+      <details class="faq">
+        <summary>What if a row is wrong in a way the rules cannot detect?</summary>
+        <div class="answer">The validation report checks data shape and rules — required values, formats, allowed values, ranges, duplicates and reconciliation. It does not check whether a value is true in the real world. Well-formed but incorrect values (for example a misspelled product name) are corrected only if you supply a correction list; otherwise they stay as they are and the rejects table lists rows that fail the agreed rules.</div>
+      </details>
+      <details class="faq">
+        <summary>How do I pay, and when?</summary>
+        <div class="answer">A 50% deposit (use the 50% deposit link under your tier) starts the project; the balance is due before the final files are released. You receive a written quote before paying anything, and the exact scope is confirmed in the proposal. Prices are in US dollars and exclude payment-processor fees.</div>
+      </details>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <h2>Send one messy export and I'll tell you what it would take.</h2>
+          <p>No obligation. Reply with a 20-row preview (or just describe the columns) and I'll send back a fixed-price scope, the tier it fits and the turnaround — usually within one business day.</p>
+          <div class="actions">
+            <a class="btn" href="mailto:user.taken.371@gmail.com?subject=Data%20cleaning%20script%20enquiry">Email user.taken.371@gmail.com</a>
+            <span class="btn secondary"><a href="https://buy.stripe.com/5kQ4gA1IZ97n8tudAk3ZK0A">Pay $200 — Starter</a> · <a href="https://buy.stripe.com/5kQ00k87n2IZh001RC3ZK0B">Pay $450 — Standard</a> · <a href="https://buy.stripe.com/7sY6oIcnDdnD4debsc3ZK0C">Pay $800 — Complete</a></span>
+          </div>
+        </div>
+        <div class="contact-lines">
+          <p><strong>Email:</strong> <a href="mailto:user.taken.371@gmail.com">user.taken.371@gmail.com</a></p>
+          <p><strong>Payment:</strong> <a href="https://buy.stripe.com/5kQ4gA1IZ97n8tudAk3ZK0A">https://buy.stripe.com/5kQ4gA1IZ97n8tudAk3ZK0A</a></p>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Fieldnote Data Services — Python Data Cleaning &amp; Validation Script</span>
+    <span>Validation checks data shape and rules, not real-world truth. Not legal, tax, accounting or compliance advice.</span>
+  </div>
+</footer>
+
+</body>
+</html>
