@@ -1,0 +1,81 @@
+DRY RUN — no files will be changed (pass --apply to execute)
+Source: sample-drive
+Files scanned: 27
+
+[SKIP    ] _Archive/2024/old-contract.pdf  (inside skipped folder)
+[SKIP    ] Clients/Arden/Brand Refresh/Brand-Guidelines-Locked.pdf  (protected by convention.json protect list)
+[MOVE    ] Clients/Arden/Brand Refresh/Contract final FINAL(2).pdf
+        -> 01_Clients/Arden-Bakery/2026_Brand-Refresh/2026-03-12_Arden-Bakery_Brand-Refresh_Contract_Final_v01.pdf
+           note: no date in filename; workspace reference date used
+[MOVE    ] Clients/Arden/Brand Refresh/logos/arden-logo-final.svg
+        -> 01_Clients/Arden-Bakery/2026_Brand-Refresh/2026-03-12_Arden-Bakery_Brand-Refresh_Logo_Final_v01.svg
+           note: no date in filename; workspace reference date used
+[MOVE    ] Clients/Arden/Brand Refresh/Moodboard draft v3.png
+        -> 01_Clients/Arden-Bakery/2026_Brand-Refresh/2026-03-12_Arden-Bakery_Brand-Refresh_Moodboard_Draft_v03.png
+           note: no date in filename; workspace reference date used
+[MOVE    ] Clients/Arden/Brand Refresh/notes 2026-01-22.txt
+        -> 01_Clients/Arden-Bakery/2026_Brand-Refresh/2026-01-22_Arden-Bakery_Brand-Refresh_Notes_Draft_v01.txt
+[MOVE    ] Clients/Copper/Spring Menu/photos/DSC_0042.jpg
+        -> 01_Clients/Copper-Kettle-Cafe/2026_Spring-Menu/2026-03-12_Copper-Kettle-Cafe_Spring-Menu_Photo_Draft_v01.jpg
+           note: no date in filename; workspace reference date used
+[MOVE    ] Clients/Copper/Spring Menu/Spring Menu Final.pdf
+        -> 01_Clients/Copper-Kettle-Cafe/2026_Spring-Menu/2026-03-12_Copper-Kettle-Cafe_Spring-Menu_Menu_Final_v01.pdf
+           note: no date in filename; workspace reference date used
+[MOVE    ] Clients/Copper/Spring Menu/spring-menu-draft.xlsx
+        -> 01_Clients/Copper-Kettle-Cafe/2026_Spring-Menu/2026-03-12_Copper-Kettle-Cafe_Spring-Menu_Menu_Draft_v01.xlsx
+           note: no date in filename; workspace reference date used
+[MOVE    ] Clients/Northgate/Website Redesign/2026-03-04_Northgate_Website_Brief_Approved_v01.docx
+        -> 01_Clients/Northgate-Dental/2026_Website-Redesign/2026-03-04_Northgate-Dental_Website-Redesign_Brief_Approved_v01.docx
+[MOVE    ] Clients/Northgate/Website Redesign/website proposal v1.docx
+        -> 01_Clients/Northgate-Dental/2026_Website-Redesign/2026-03-12_Northgate-Dental_Website-Redesign_Proposal_Draft_v01.docx
+           note: no date in filename; workspace reference date used
+[SKIP    ] Downloads/.DS_Store  (hidden file)
+[MOVE    ] Downloads/quarterly-report (1).pdf
+        -> 00_Inbox/2026-03-12_Studio_General_Report_Draft_v01.pdf
+           note: no date in filename; workspace reference date used
+[MOVE    ] Downloads/Screen Shot 2026-01-14 at 10.32.png
+        -> 00_Inbox/2026-01-14_Studio_General_Screenshot_Draft_v01.png
+[CONFLICT] Downloads/screenshot 2026-01-14 draft.png  (target name already claimed by Downloads/Screen Shot 2026-01-14 at 10.32.png)
+           wanted: 00_Inbox/2026-01-14_Studio_General_Screenshot_Draft_v01.png
+           action: left untouched; rename one source file or add a protect rule, then re-run
+[MOVE    ] Downloads/Untitled document.docx
+        -> 00_Inbox/2026-03-12_Studio_General_File_Draft_v01.docx
+           note: no date in filename; workspace reference date used
+[UNMAPPED] Downloads/xK9f2.tmp  (extension '.tmp' is not in the allowed list)
+           action: left untouched; move manually or add the extension to convention.json
+[MOVE    ] Marketing/Instagram post - spring campaign.png
+        -> 05_Marketing/2026-03-12_Studio_General_Social_Draft_v01.png
+           note: no date in filename; workspace reference date used
+[MOVE    ] Marketing/newsletter draft feb.html
+        -> 05_Marketing/2026-03-12_Studio_General_Newsletter_Draft_v01.html
+           note: no date in filename; workspace reference date used
+[MOVE    ] Misc/handbook draft.pdf
+        -> 06_Team/2026-03-12_Studio_Studio-Ops_Handbook_Draft_v01.pdf
+           note: no date in filename; workspace reference date used
+[MOVE    ] Misc/random scan 001.pdf
+        -> 00_Inbox/2026-03-12_Studio_General_Scan_Draft_v01.pdf
+           note: no date in filename; workspace reference date used
+[MOVE    ] Old Invoices/2025-11-30_Studio_Finance_Invoice_Sent_v01.xlsx
+        -> 03_Finance/2025/2025-11-30_Studio_General_Invoice_Sent_v01.xlsx
+[MOVE    ] Old Invoices/invoice_march.xlsx
+        -> 03_Finance/2026/2026-03-12_Studio_General_Invoice_Draft_v01.xlsx
+           note: no date in filename; workspace reference date used
+[MOVE    ] Old Invoices/receipt - printer ink.pdf
+        -> 03_Finance/2026/2026-03-12_Studio_General_Receipt_Draft_v01.pdf
+           note: no date in filename; workspace reference date used
+[MOVE    ] Old Invoices/tax-summary-2025.pdf
+        -> 03_Finance/2026/2026-03-12_Studio_General_Tax_Draft_v01.pdf
+           note: no date in filename; workspace reference date used
+[MOVE    ] Operations/onboarding checklist template.docx
+        -> 04_Operations/2026-03-12_Studio_Studio-Ops_Checklist_Draft_v01.docx
+           note: no date in filename; workspace reference date used
+[MOVE    ] Operations/team meeting notes 2026-02-16.md
+        -> 04_Operations/2026-02-16_Studio_Studio-Ops_Notes_Draft_v01.md
+
+Summary
+  Files scanned: 27
+  Move + rename: 22
+  Skipped:       3
+  Conflicts:     1
+  Unmapped:      1
+  Result: preview complete with items needing a decision before --apply.

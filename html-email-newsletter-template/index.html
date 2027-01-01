@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML Email Newsletter Template Build — Responsive Templates Without External Assets</title>
+<meta name="description" content="A fixed-scope HTML email template build for small businesses: table-based responsive templates, inline CSS, dark-mode-safe colours, editable commented blocks and a plain-text version. From $150 per template.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://xuan371m.github.io/service-offers/html-email-newsletter-template/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1c24'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' text-anchor='middle' fill='%235fc7b8'%3EF%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fieldnote Services">
+<meta property="og:title" content="HTML Email Newsletter Template Build — Responsive Templates Without External Assets">
+<meta property="og:description" content="A fixed-scope HTML email template build for small businesses: table-based responsive templates, inline CSS, dark-mode-safe colours, editable commented blocks and a plain-text version. From $150 per template.">
+<meta property="og:url" content="https://xuan371m.github.io/service-offers/html-email-newsletter-template/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="HTML Email Newsletter Template Build — Responsive Templates Without External Assets">
+<meta name="twitter:description" content="A fixed-scope HTML email template build for small businesses: table-based responsive templates, inline CSS, dark-mode-safe colours, editable commented blocks and a plain-text version. From $150 per template.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "HTML Email Newsletter Template Build — Responsive Templates Without External Assets", "serviceType": "HTML Email Newsletter Template", "description": "A fixed-scope HTML email template build for small businesses: table-based responsive templates, inline CSS, dark-mode-safe colours, editable commented blocks and a plain-text version. From $150 per template.", "url": "https://xuan371m.github.io/service-offers/html-email-newsletter-template/", "areaServed": {"@type": "Country", "name": "Canada"}, "provider": {"@type": "Organization", "name": "Fieldnote Services", "url": "https://xuan371m.github.io/service-offers/", "email": "user.taken.371@gmail.com"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://xuan371m.github.io/service-offers/html-email-newsletter-template/"}}</script>
+
+<style>
+  :root {
+    --ink: #1f2937;
+    --muted: #5b6472;
+    --line: #e2ddd3;
+    --paper: #f7f4ef;
+    --card: #ffffff;
+    --accent: #0f766e;
+    --accent-soft: #ccfbf1;
+    --accent-dark: #115e59;
+    --warm: #b45309;
+    --warm-soft: #fdf0e3;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--accent); }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  header.site {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(247, 244, 239, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+  .brand { font-weight: 800; letter-spacing: 0.16em; font-size: 13px; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+  .nav-links a:hover { color: var(--ink); }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff !important;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 13px 22px;
+    border-radius: 12px;
+    border: 1px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .btn:hover { background: var(--accent-dark); }
+  .btn.ghost { background: transparent; color: var(--accent) !important; border-color: var(--accent); }
+  .btn.ghost:hover { background: var(--accent-soft); }
+  .btn.small { padding: 10px 16px; font-size: 14px; }
+  .hero { padding-top: 54px; padding-bottom: 42px; }
+  .eyebrow { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 800; color: var(--warm); margin-bottom: 14px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(34px, 6vw, 54px); line-height: 1.07; letter-spacing: -0.02em; margin: 0 0 18px; font-weight: 600; }
+  .lede { font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); max-width: 720px; margin: 0 0 26px; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+  .hero-note { font-size: 14px; color: var(--muted); margin: 0; }
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 34px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .stat strong { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 24px; font-weight: 600; color: var(--ink); line-height: 1.15; }
+  .stat span { font-size: 13px; color: var(--muted); font-weight: 600; }
+  section { padding-top: 46px; padding-bottom: 46px; border-top: 1px solid var(--line); }
+  .section-head { max-width: 760px; margin-bottom: 26px; }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(26px, 4vw, 36px); line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 12px; font-weight: 600; }
+  .section-head p { color: var(--muted); margin: 0; font-size: 17px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -0.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .card ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+  .card li + li { margin-top: 6px; }
+  .num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 14px; margin-bottom: 12px; }
+  .pain-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .pain-list li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; font-size: 15px; }
+  .pain-list li strong { display: block; margin-bottom: 3px; }
+  .pain-list li span { color: var(--muted); }
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px; }
+  .step .step-num { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--warm); }
+  .step h3 { font-size: 16px; margin: 8px 0 6px; }
+  .step p { margin: 0; font-size: 14px; color: var(--muted); }
+  .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+  .price-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; display: flex; flex-direction: column; }
+  .price-card.featured { border: 2px solid var(--accent); box-shadow: 0 18px 40px rgba(15, 118, 110, 0.12); }
+  .price-card .tier { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 800; color: var(--accent); }
+  .price-card .amount { font-family: Georgia, "Times New Roman", serif; font-size: 42px; line-height: 1; margin: 10px 0 4px; }
+  .price-card .amount small { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .price-card .best { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+  .price-card ul { margin: 0 0 20px; padding-left: 18px; font-size: 14.5px; color: var(--ink); flex: 1; }
+  .price-card li + li { margin-top: 7px; }
+  .badge { display: inline-block; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; margin-bottom: 10px; }
+  .sample-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .sample-box h3 { margin: 0 0 8px; font-size: 19px; }
+  .sample-box p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  .sample-box ul { margin: 0; padding-left: 18px; font-size: 15px; color: var(--muted); }
+  .sample-box li + li { margin-top: 6px; }
+  .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; background: #f1f5f9; border: 1px solid var(--line); border-radius: 6px; padding: 1px 5px; color: #334155; }
+  .faq { display: grid; gap: 12px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  details summary { cursor: pointer; font-weight: 700; font-size: 16px; }
+  details p { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+  .cta-band { background: var(--ink); color: #f8fafc; border-radius: 22px; padding: 36px 30px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .cta-band h2 { color: #fff; margin-bottom: 8px; }
+  .cta-band p { margin: 0; color: #cbd5e1; max-width: 560px; font-size: 15.5px; }
+  .cta-band .btn { background: #fff; color: var(--ink) !important; border-color: #fff; }
+  .cta-band .btn:hover { background: var(--accent-soft); border-color: var(--accent-soft); }
+  .cta-band .btn.ghost { background: transparent; color: #fff !important; border-color: rgba(255, 255, 255, 0.45); }
+  .cta-band .btn.ghost:hover { background: rgba(255, 255, 255, 0.1); }
+  .note { font-size: 13.5px; color: var(--muted); margin-top: 18px; }
+  footer.site { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 13.5px; }
+  footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  @media (max-width: 900px) {
+    .strip { grid-template-columns: repeat(2, 1fr); }
+    .grid-3, .price-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 620px) {
+    .wrap { padding: 0 16px; }
+    .hero { padding-top: 34px; padding-bottom: 28px; }
+    .nav { padding-top: 10px; padding-bottom: 10px; }
+    .nav-links { gap: 10px; font-size: 13px; }
+    .grid-2, .grid-3, .pain-list, .steps, .price-grid { grid-template-columns: 1fr; }
+    .strip { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .strip .stat { padding: 12px; }
+    .strip .stat strong { font-size: 18px; }
+    section { padding: 30px 0; }
+    .cta-band { padding: 26px 20px; }
+    .card, .price-card, .sample-box { padding: 18px; }
+    .price-card .amount { font-size: 36px; }
+    .hero-cta .btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top">FIELDNOTE STUDIO</a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#problem">Problem</a>
+      <a href="#deliverables">Deliverables</a>
+      <a href="#sample">Sample</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="eyebrow">Productized service · HTML email templates</div>
+    <h1>HTML Email Newsletter Template Build</h1>
+    <p class="lede">A fixed-scope, hand-built HTML email template for your newsletter or announcements — table-based, inline CSS, dark-mode-safe colours and editable commented blocks, with no images to host and no external assets. You send your copy, links and brand colours; you get a template you own and can reuse every month.</p>
+    <div class="hero-cta">
+      <a class="btn" href="mailto:user.taken.371@gmail.com?subject=HTML%20email%20template%20quote">Request a quote</a>
+      <a class="btn ghost" href="#sample">See the worked sample</a>
+    </div>
+    <p class="hero-note">From $150 per template · Flat pricing · 3–7 business days · No email-platform login required</p>
+    <div class="strip">
+      <div class="stat"><strong>2 layouts</strong><span>Newsletter + announcement pair</span></div>
+      <div class="stat"><strong>$150–$600</strong><span>Fixed-scope packages</span></div>
+      <div class="stat"><strong>3–7 days</strong><span>Turnaround by tier</span></div>
+      <div class="stat"><strong>0 assets</strong><span>No images, fonts or scripts</span></div>
+    </div>
+  </div>
+
+  <section id="problem">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Your newsletter deserves better than a default template</h2>
+        <p>Most small businesses either send in the email platform's stock template or wrestle with a block editor that breaks in Outlook. These are the common gaps a hand-built template closes.</p>
+      </div>
+      <ul class="pain-list">
+        <li><strong>Stock templates that look generic</strong><span>Your email looks like every other sender using the same default layout.</span></li>
+        <li><strong>Breaks in Outlook</strong><span>Modern layout tricks that collapse or overlap in desktop Outlook.</span></li>
+        <li><strong>Unreadable in dark mode</strong><span>Dark text on a dark background, or a white box glowing inside a dark inbox.</span></li>
+        <li><strong>Images blocked</strong><span>A header image that disappears when the reader's client blocks remote images.</span></li>
+        <li><strong>Hard to edit later</strong><span>No comments or structure, so every small copy change becomes a rebuild.</span></li>
+        <li><strong>No plain-text version</strong><span>Text-only readers and spam filters see a weaker email without a matching text part.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="deliverables">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What you get</h2>
+        <p>Every tier includes the same core engineering: a responsive, table-based email that works without external assets, plus the documentation to edit and test it yourself.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="num">1</div>
+          <h3>Table-based responsive HTML</h3>
+          <p>Layout tables with <span class="code">role="presentation"</span>, inline CSS on every styled element, a fluid 600px card that stacks cleanly at ≤ 600px, and a bulletproof CTA button.</p>
+        </div>
+        <div class="card">
+          <div class="num">2</div>
+          <h3>Dark-mode-safe colours</h3>
+          <p>A light and dark palette defined for the outer background, card, text, links, soft panels and borders, using <span class="code">prefers-color-scheme</span> and Outlook.com hooks.</p>
+        </div>
+        <div class="card">
+          <div class="num">3</div>
+          <h3>Editable blocks with comments</h3>
+          <p>Every block is marked with an HTML comment naming the block, what to edit and any character limit — plus a block map in the editing guide.</p>
+        </div>
+        <div class="card">
+          <div class="num">4</div>
+          <h3>Plain-text version</h3>
+          <p>A matching <span class="code">.txt</span> file for every template, with the same content, links and documented tokens and no HTML tags.</p>
+        </div>
+        <div class="card">
+          <div class="num">5</div>
+          <h3>Editing guide &amp; token map</h3>
+          <p>Block maps, token table, editing rules, colour palette, accessibility notes and email-platform loading steps.</p>
+        </div>
+        <div class="card">
+          <div class="num">6</div>
+          <h3>Test checklist &amp; validation</h3>
+          <p>A per-client matrix for Gmail, Apple Mail, Outlook, Yahoo Mail and Samsung Email, plus an offline validator run with real output recorded.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sample">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>See a complete worked sample</h2>
+        <p>The sample deliverable is a real, finished build for a fictional coffee roastery, Tidewater Coffee Roasters: a monthly newsletter and a short holiday announcement sharing one visual system. It shows the exact structure and quality you receive — labelled clearly as sample data.</p>
+      </div>
+      <div class="sample-box">
+        <h3>Inside the sample folder</h3>
+        <ul>
+          <li><strong>Newsletter template</strong> — 7 commented blocks: masthead, hero story, two-column summary, featured product with CTA, event callout, editor's note and footer, plus a hidden preheader.</li>
+          <li><strong>Announcement template</strong> — 6 commented blocks: masthead, headline and intro, key-details table, single CTA, sign-off and footer, plus a hidden preheader.</li>
+          <li><strong>Plain-text versions</strong> of both templates with matching tokens.</li>
+          <li><strong>Editing guide</strong> — block maps, token table, light/dark palette and email-platform loading notes.</li>
+          <li><strong>Email-client test checklist</strong> — per-client matrix and pre-send checklist to record results in your own inboxes.</li>
+          <li><strong>Offline validator</strong> — <span class="code">verify_sample.py</span> passed 152/152 checks on the sample.</li>
+        </ul>
+        <p class="note">Ask for the sample folder when you request a quote, or view it as a portfolio piece at https://xuan371m.github.io/service-offers/html-email-newsletter-template/sample-deliverable/newsletter-template.html. It uses fictional names, links, products and dates.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How it works</h2>
+        <p>A fixed, five-step process. You stay in control of your email platform, subscriber list and sending the whole time.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">Step 01</div><h3>Intake</h3><p>You complete a short form about your brand colours, layout, copy, links and email platform.</p></div>
+        <div class="step"><div class="step-num">Step 02</div><h3>Scope &amp; deposit</h3><p>You approve a written fixed-scope proposal and pay a 50% deposit through the payment link.</p></div>
+        <div class="step"><div class="step-num">Step 03</div><h3>Layout plan</h3><p>You get a one-page plan: block list, light/dark palette and token map for approval.</p></div>
+        <div class="step"><div class="step-num">Step 04</div><h3>Build &amp; QA</h3><p>The template(s), plain-text version(s), editing guide and test checklist are built and checked against the delivery checklist.</p></div>
+        <div class="step"><div class="step-num">Step 05</div><h3>Delivery</h3><p>Every file is checked with the validator and local renders, then delivered as a folder/zip with revision instructions.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Fixed pricing</h2>
+        <p>Flat, fixed-scope packages in USD. No hourly billing surprises; out-of-scope work is quoted in writing before it starts.</p>
+      </div>
+      <div class="price-grid">
+        <div class="price-card">
+          <div class="tier">Starter</div>
+          <div class="amount">$150<small> / template</small></div>
+          <p class="best">For solo senders and small shops.</p>
+          <ul>
+            <li>1 responsive HTML template (newsletter or announcement)</li>
+            <li>Up to 6 commented content blocks</li>
+            <li>Dark-mode-safe palette with your hex colours</li>
+            <li>Matching plain-text version</li>
+            <li>Editing guide and test checklist</li>
+            <li>Offline validation and local renders</li>
+            <li>1 revision round · 3 business days</li>
+          </ul>
+          <a class="btn small" href="https://buy.stripe.com/fZu6oI1IZ97n5hi9k43ZM38">Pay $150 now — Starter</a><br><a class="deposit-link" href="https://buy.stripe.com/aFa9AUfzPabrbFGcwg3ZM39" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $75</a>
+        </div>
+        <div class="price-card featured">
+          <div class="badge">Most popular layout pair</div>
+          <div class="tier">Standard</div>
+          <div class="amount">$300<small> / build</small></div>
+          <p class="best">For businesses sending newsletters and announcements.</p>
+          <ul>
+            <li>Newsletter + announcement templates sharing one visual system</li>
+            <li>Up to 9 commented blocks across the pair</li>
+            <li>Reusable block library</li>
+            <li>Plain-text versions for both templates</li>
+            <li>Editing guide with block maps and token table</li>
+            <li>Test checklist and offline validation</li>
+            <li>2 revision rounds · 5 business days</li>
+          </ul>
+          <a class="btn small" href="https://buy.stripe.com/aFacN6evL4R7eRS3ZK3ZM3a">Pay $300 now — Standard</a><br><a class="deposit-link" href="https://buy.stripe.com/9B65kEbjz2IZdNOeEo3ZM3b" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $150</a>
+        </div>
+        <div class="price-card">
+          <div class="tier">Complete</div>
+          <div class="amount">$600<small> / build</small></div>
+          <p class="best">For teams who want the system documented and extensible.</p>
+          <ul>
+            <li>Everything in Standard</li>
+            <li>Up to 12 commented blocks plus 2 extra module variants</li>
+            <li>One-page email style sheet with light/dark contrast audit</li>
+            <li>Email-platform loading walkthrough for your exact plan</li>
+            <li>14-day post-delivery email Q&amp;A window</li>
+            <li>2 revision rounds · 7 business days</li>
+          </ul>
+          <a class="btn ghost small" href="https://buy.stripe.com/6oU3cw87nbfv39a0Ny3ZM3c">Pay $600 now — Complete</a><br><a class="deposit-link" href="https://buy.stripe.com/aFa14o1IZabraBC53O3ZM3d" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $300</a>
+        </div>
+      </div>
+      <p class="note">Add-ons quoted in writing before work starts: extra layout variant +$100 · extra module block +$40 · additional email-platform loading walkthrough +$75 · extra language version +$120 per language · light copy edit of up to 300 words +$60. Pay securely by card using the Stripe tier buttons above or email for an invoice.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Frequently asked questions</h2>
+        <p>Straight answers about scope, access and timelines.</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Do you log in to my email platform?</summary>
+          <p>No. The worker never logs in to your email account, uploads the template, sends email or touches subscriber data. You receive HTML and plain-text files, an editing guide and a test checklist so you or your assistant can load the template yourself. Complete-tier clients get a written walkthrough for their exact platform plan.</p>
+        </details>
+        <details>
+          <summary>What do you need from me to start?</summary>
+          <p>A completed intake form: brand colours, layout choice, the copy for each block (or confirmation that labelled sample copy should be used), your links, sender name and address, unsubscribe/preferences requirements and your email platform name. If something is missing, the turnaround clock pauses until it arrives.</p>
+        </details>
+        <details>
+          <summary>Which email clients are supported?</summary>
+          <p>The templates use broadly supported table layouts and inline CSS for Gmail (web, iOS, Android), Apple Mail (macOS, iOS), Outlook (Microsoft 365, Outlook.com, Mac), Yahoo Mail and Samsung Email. Outlook desktop ignores rounded corners and some clients ignore media queries; the test checklist documents the expected degradation. Live inbox tests must be run by you through your own email platform before sending to a list.</p>
+        </details>
+        <details>
+          <summary>Do the templates use images or web fonts?</summary>
+          <p>No. The templates use no images, web fonts, remote stylesheets, scripts or tracking pixels — nothing to host and nothing to break when images are blocked. A text masthead is included. If you later want a hosted logo or web font, that is a separate quote.</p>
+        </details>
+        <details>
+          <summary>How many revisions are included?</summary>
+          <p>Starter includes 1 revision round; Standard and Complete include 2. A round is one consolidated list of changes sent within 14 days of delivery, covering copy within the agreed blocks, colours, spacing, block order, link tokens and plain-text matching. Each round is returned within 2 business days. New layouts, new blocks beyond the tier or a new platform are quoted separately.</p>
+        </details>
+        <details>
+          <summary>Do you guarantee open rates or sales?</summary>
+          <p>No. This service delivers template files and documentation checked against a delivery checklist. It does not promise open rates, click rates, sales, revenue, list growth or deliverability. You are responsible for testing the template in your own email platform and for complying with consent, unsubscribe, sender-identification and privacy law in your jurisdiction.</p>
+        </details>
+        <details>
+          <summary>How do I start?</summary>
+          <p>Email <a href="mailto:user.taken.371@gmail.com">user.taken.371@gmail.com</a> with a sentence about your newsletter or announcement and which tier you are considering. You will receive the intake form and a fixed-scope proposal. Once you approve the proposal, the deposit link is sent and your start date is reserved.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Get a responsive email template you own</h2>
+          <p>Send a short note about your newsletter or announcement. You will get the intake form and a fixed-scope proposal — no obligation until you approve it.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn" href="mailto:user.taken.371@gmail.com?subject=HTML%20email%20template%20quote">Request a quote</a>
+          <span class="btn ghost"><a href="https://buy.stripe.com/fZu6oI1IZ97n5hi9k43ZM38">Pay $150 — Starter</a> · <a href="https://buy.stripe.com/aFacN6evL4R7eRS3ZK3ZM3a">Pay $300 — Standard</a> · <a href="https://buy.stripe.com/6oU3cw87nbfv39a0Ny3ZM3c">Pay $600 — Complete</a></span>
+        </div>
+      </div>
+      <p class="note">Payments are processed securely by Stripe.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Fieldnote Studio — productized service offer · HTML Email Newsletter Template Build</span>
+    <span>Fixed-scope template build service · General information only; no outcome guarantees.</span>
+  </div>
+</footer>
+</body>
+</html>

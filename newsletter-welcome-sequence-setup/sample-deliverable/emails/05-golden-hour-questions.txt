@@ -1,0 +1,23 @@
+Hi {{FIRST_NAME}},
+
+A few questions came in after the last email, so here are straight answers to the three I hear most.
+
+Do I need a full-frame camera?
+No. The lessons are about reading light and setting exposure. The example photos were shot on a mirrorless camera with a 50mm lens, and the same ideas apply to any camera with manual exposure.
+
+How long do I have access?
+The course is self-paced. Check the current course page for the exact access terms before you buy — this sample does not promise a specific access period.
+
+What if I already know manual mode?
+You will still get the most from the light-reading, posing and editing modules. If you already meter confidently and have a portrait workflow you like, the course may be less useful — the shot list alone might be enough.
+
+If it sounds like a fit, you can enroll here. The course page lists the full module breakdown and access terms so you can decide without pressure:
+
+Enroll in The Natural Light Portrait Course: {{CHECKOUT_URL}}
+
+Maya
+
+--
+You are receiving this email because you downloaded The Golden Hour Shot List from Harborlight Studio.
+Harborlight Studio · {{SENDER_ADDRESS}}
+Unsubscribe: {{UNSUBSCRIBE_URL}}

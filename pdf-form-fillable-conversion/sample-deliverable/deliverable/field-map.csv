@@ -1,0 +1,29 @@
+tab_order,field_name,label,page,type,widget_type,required,readonly,max_length,options,validation,rect_pt,tooltip
+1,applicant_full_name,Full name *,1,text,text,yes,no,80,,Required; maximum 80 characters.,"54,142,504,20",Applicant full name (first and last)
+2,applicant_email,Email address *,1,text,text,yes,no,100,,Required; email format validated on blur (name@domain.tld).,"54,184,243,20",Email address for membership confirmation
+3,applicant_phone,Phone *,1,text,text,yes,no,14,,"Required; keystroke filter allows digits, spaces, parentheses, dashes and plus; 10-15 digits validated on blur.","315,184,243,20",Daytime phone number
+4,applicant_street,Street address *,1,text,text,yes,no,100,,Required; maximum 100 characters.,"54,226,504,20",Street address
+5,applicant_city,City *,1,text,text,yes,no,60,,Required; maximum 60 characters.,"54,268,243,20",City
+6,applicant_state,State (select) *,1,dropdown,combo,yes,no,,AL | AK | AZ | AR | CA | CO | CT | DE | DC | FL | GA | HI | ID | IL | IN | IA | KS | KY | LA | ME | MD | MA | MI | MN | MS | MO | MT | NE | NV | NH | NJ | NM | NY | NC | ND | OH | OK | OR | PA | RI | SC | SD | TN | TX | UT | VT | VA | WA | WV | WI | WY,Required; combo box limited to the 50 US states plus DC.,"315,268,120,20",State (two-letter abbreviation)
+7,applicant_zip,ZIP code *,1,text,text,yes,no,10,,Required; 12345 or 12345-6789 validated on blur.,"453,268,105,20",ZIP code (5 digits or ZIP+4)
+8,applicant_dob,Date of birth (MM/DD/YYYY) *,1,text,text,yes,no,10,,Required; MM/DD/YYYY date format validated on blur; keystroke filter allows digits and slash.,"54,310,150,20",Date of birth in MM/DD/YYYY format
+9,applicant_emergency_name,Emergency contact name *,1,text,text,yes,no,80,,Required; maximum 80 characters.,"222,310,180,20",Emergency contact full name
+10,applicant_emergency_phone,Emergency contact phone *,1,text,text,yes,no,14,,"Required; keystroke filter allows digits, spaces, parentheses, dashes and plus; 10-15 digits validated on blur.","420,310,138,20",Emergency contact phone number
+11,membership_type,Membership type *,1,radio,radio,yes,no,,Individual | Household | Student | Volunteer,"Required; one option only (radio group, no toggle to off).","54,398,14,14;180,398,14,14;306,398,14,14;432,398,14,14",Membership type
+12,membership_start_date,Preferred start date (MM/DD/YYYY) *,1,text,text,yes,no,10,,Required; MM/DD/YYYY date format validated on blur; keystroke filter allows digits and slash.,"54,446,150,20",Preferred membership start date in MM/DD/YYYY format
+13,applicant_newsletter,Yes — send the monthly boathouse newsletter (optional),1,checkbox,checkbox,no,no,,,Optional checkbox.,"315,446,14,14",Optional newsletter opt-in
+14,primary_activity,Primary activity (select) *,2,dropdown,combo,yes,no,,Kayaking | Stand-up paddleboarding | Canoeing | Rowing | Sailing | Multiple activities,Required; combo box limited to six activity choices.,"54,120,243,20",Primary on-water activity
+15,experience_level,Experience level (select) *,2,dropdown,combo,yes,no,,First season | 1-2 seasons | 3+ seasons | Instructor or guide,Required; combo box limited to four experience levels.,"315,120,243,20",Experience level
+16,water_confidence,Water confidence *,2,radio,radio,yes,no,,Comfortable in deep water | Comfortable near shore | Still building confidence,"Required; one option only (radio group, no toggle to off).","54,170,14,14;222,170,14,14;390,170,14,14",Water confidence level
+17,equipment_single_kayak,Single kayak,2,checkbox,checkbox,no,no,,,Optional checkbox.,"54,216,14,14",Optional: request a single kayak
+18,equipment_tandem_kayak,Tandem kayak,2,checkbox,checkbox,no,no,,,Optional checkbox.,"160,216,14,14",Optional: request a tandem kayak
+19,equipment_paddleboard,Paddleboard,2,checkbox,checkbox,no,no,,,Optional checkbox.,"280,216,14,14",Optional: request a paddleboard
+20,equipment_canoe,Canoe,2,checkbox,checkbox,no,no,,,Optional checkbox.,"400,216,14,14",Optional: request a canoe
+21,equipment_life_jacket,Life jacket,2,checkbox,checkbox,no,no,,,Optional checkbox.,"470,216,14,14",Optional: request a life jacket
+22,safety_orientation_date,"Safety orientation date (MM/DD/YYYY, optional)",2,text,text,no,no,10,,"Optional; if filled, MM/DD/YYYY date format validated on blur; keystroke filter allows digits and slash.","54,268,150,20",Safety orientation date in MM/DD/YYYY format (optional; staff will confirm)
+23,waiver_ack,I have read and accept the boathouse liability waiver and participant agreement. *,2,checkbox,checkbox,yes,no,,,Required checkbox.,"54,344,14,14",Required: accept the liability waiver and participant agreement
+24,photo_consent,I allow Harborlight to use photos from boathouse events in its newsletter and community slideshow. (Optional),2,checkbox,checkbox,no,no,,,Optional checkbox.,"54,386,14,14",Optional photo consent
+25,medical_notes,Medical notes or accessibility needs (optional),2,text,multiline,no,no,500,,Optional multiline text; maximum 500 characters.,"54,432,504,52",Optional medical notes or accessibility needs for on-water safety
+26,signature_name,Signature (type your full name) *,2,text,text,yes,no,80,,Required; maximum 80 characters.,"54,516,300,20",Typed signature — applicant full name
+27,signature_date,Date signed (MM/DD/YYYY) *,2,text,text,yes,no,10,,Required; MM/DD/YYYY date format validated on blur; keystroke filter allows digits and slash.,"372,516,150,20",Date signed in MM/DD/YYYY format
+28,office_member_id,Member ID,2,text,text,no,yes,10,,Read-only; completed by staff after approval.,"70,606,140,20",Office use only — member ID assigned after approval (read-only)

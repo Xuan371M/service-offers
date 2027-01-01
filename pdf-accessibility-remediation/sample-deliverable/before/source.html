@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>harborlight-guide-draft</title>
+<style>
+  @page { size: Letter; margin: 0.75in; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #333333; background: #FFFFFF; font-size: 9.6pt; line-height: 1.34; }
+  .page-break { page-break-before: always; break-before: page; }
+  .topbar { display: flex; justify-content: space-between; border-bottom: 2px solid #0F3D3A; padding-bottom: 5px; margin-bottom: 10px; font-size: 8.5pt; }
+  .brand { font-weight: 800; letter-spacing: 3px; color: #0F3D3A; }
+  .tag { color: #A8A8A8; }
+  .big-title { font-family: Georgia, "Times New Roman", serif; font-size: 21pt; font-weight: 600; line-height: 1.08; color: #1F2937; margin-bottom: 4px; }
+  .big-sub { font-size: 9pt; color: #A8A8A8; margin-bottom: 10px; }
+  .layout { display: flex; flex-direction: column; gap: 9px; }
+  .top-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+  .top-grid .location { grid-column: 1; grid-row: 1; }
+  .top-grid .intro { grid-column: 2; grid-row: 1; }
+  .location { background: #FDF4E5; border: 1px solid #E7D7BC; border-radius: 8px; padding: 8px 11px; }
+  .section-title { font-family: Georgia, "Times New Roman", serif; font-size: 12.5pt; font-weight: 600; color: #0F3D3A; margin-bottom: 4px; }
+  .location p { color: #5C3805; font-size: 9pt; }
+  .intro p { margin-bottom: 5px; }
+  .intro .small { font-size: 8.5pt; color: #A8A8A8; }
+  img.map { width: 56%; height: auto; display: block; margin: 0 auto; border: 1px solid #D9D2C6; border-radius: 6px; }
+  .caption { font-size: 8pt; color: #B8B8B8; margin-top: 3px; text-align: center; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+  table td { border: 1px solid #D9D2C6; padding: 3.5px 6px; vertical-align: top; line-height: 1.3; }
+  table tr.head td { background: #F4FAF9; color: #8CCFC6; font-weight: 700; font-size: 8pt; text-transform: uppercase; letter-spacing: 0.6px; }
+  a { color: #7FC4E8; text-decoration: underline; }
+  .footer { margin-top: 10px; padding-top: 5px; border-top: 1px solid #E2DCD0; display: flex; justify-content: space-between; font-size: 7.5pt; color: #A8A8A8; }
+  .note-box { background: #F7F4EF; border-left: 3px solid #0F766E; padding: 7px 11px; font-size: 9.2pt; color: #333333; }
+  .contact-line { margin-bottom: 5px; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">HARBORLIGHT COMMUNITY GARDEN</div>
+    <div class="tag">2026 Workshop Schedule &amp; Volunteer Guide</div>
+  </div>
+
+  <div class="big-title">2026 Workshop Schedule and Volunteer Guide</div>
+  <div class="big-sub">A fictional sample document prepared to demonstrate accessibility issues for a Fieldnote remediation portfolio.</div>
+
+  <div class="layout">
+    <div class="top-grid">
+    <div class="intro">
+      <p>Harborlight Community Garden opens its 2026 season on Saturday, April 4, with a full day of free workshops for new and returning gardeners. Every session is led by a volunteer coordinator and meets at the tool shed unless a different location is listed in the schedule below.</p>
+      <p>Volunteers keep the garden running: watering beds on weekday mornings, sorting compost, helping at the Saturday market table and welcoming visitors. No experience is needed, and new volunteers are paired with an experienced garden member for their first two shifts.</p>
+      <p class="small">Workshop seats are limited. Please register at least three days before a session so we can prepare enough handouts and seed kits. This is a fictional document created for a portfolio sample; all names, dates and links are illustrative.</p>
+    </div>
+    <div class="location">
+      <div class="section-title">Location and access</div>
+      <p>North gate entrance, 1200 Harborlight Lane (fictional address). The gate opens 30 minutes before the first workshop. The paved path from the north gate to the tool shed and raised beds is step-free; parking is on the street along the east side of the garden.</p>
+    </div>
+    </div>
+
+    <div>
+      <div class="section-title">Garden site map</div>
+      <img class="map" src="../assets/garden-map.png">
+      <p class="caption">Site map of Harborlight Community Garden with raised beds, tool shed, compost area and accessible path.</p>
+    </div>
+
+    <div>
+      <div class="section-title">Workshop schedule</div>
+      <table>
+        <tr class="head"><td>Date</td><td>Workshop</td><td>Time</td><td>Meet at</td><td>Details</td></tr>
+        <tr><td>Sat, April 4</td><td>Spring bed prep and soil testing</td><td>9:00–10:30 AM</td><td>Tool shed</td><td>Bring a soil sample from home; test kits provided.</td></tr>
+        <tr><td>Sat, April 18</td><td>Seed starting for cool-season crops</td><td>10:00–11:30 AM</td><td>Greenhouse bench</td><td>Take home a six-cell tray of lettuce or kale.</td></tr>
+        <tr><td>Sat, May 2</td><td>Compost and water-wise watering</td><td>9:00–10:30 AM</td><td>Compost area</td><td>Learn the three-bin turning schedule.</td></tr>
+        <tr><td>Sat, May 16</td><td>Container gardening on small patios</td><td>10:00–11:30 AM</td><td>Tool shed</td><td>Ideal for apartment gardeners; pots and mix provided.</td></tr>
+        <tr><td>Sat, June 6</td><td>Pollinator planting and pest basics</td><td>9:00–10:30 AM</td><td>Bed C</td><td>Identify common garden insects and native plants.</td></tr>
+      </table>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div>Harborlight Community Garden · Sample document — fictional scenario</div>
+    <div>Page 1 of 2 · harborlight-guide-draft</div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <div class="layout">
+    <div>
+      <div class="section-title">How to volunteer</div>
+      <p class="contact-line">Volunteer shifts run Tuesday, Thursday and Saturday mornings from 8:00 AM to 11:00 AM. Sign up at the tool shed sign-in board or read more online: <a href="https://example.org/harborlight/volunteer-signup">Read more</a>.</p>
+      <p class="contact-line">All volunteers should bring a water bottle, closed-toe shoes and sun protection. Tools, gloves and a first-aid kit are kept in the tool shed.</p>
+      <div class="note-box"><strong>Accessibility note:</strong> The paved path from the north gate to the tool shed and beds is step-free. Raised beds are 24 inches high for seated or standing work. Contact the garden coordinator for a quiet-hour visit or a large-print copy of this guide.</div>
+    </div>
+
+    <div>
+      <div class="section-title">Contact and registration</div>
+      <p class="contact-line">Workshop registration: <a href="https://example.org/harborlight/workshop-schedule">Click here</a>.</p>
+      <p class="contact-line">Volunteer sign-up: <a href="https://example.org/harborlight/volunteer-signup">Click here</a>.</p>
+      <p class="contact-line">Questions: garden coordinator, Harborlight Community Garden (fictional contact for this sample).</p>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div>Harborlight Community Garden · Sample document — fictional scenario</div>
+    <div>Page 2 of 2 · harborlight-guide-draft</div>
+  </div>
+</body>
+</html>

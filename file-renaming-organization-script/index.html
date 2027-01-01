@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://xuan371m.github.io/service-offers/file-renaming-organization-script/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1c24'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' text-anchor='middle' fill='%235fc7b8'%3EF%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fieldnote Services">
+<meta property="og:title" content="File Renaming &amp; Organization Script — Preview First, Undo Always">
+<meta property="og:description" content="A done-for-you Python script that renames and sorts a messy folder by date, client and type — with a dry-run preview, duplicate handling and an undo log. Fixed price $75–$300 per script.">
+<meta property="og:url" content="https://xuan371m.github.io/service-offers/file-renaming-organization-script/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="File Renaming &amp; Organization Script — Preview First, Undo Always">
+<meta name="twitter:description" content="A done-for-you Python script that renames and sorts a messy folder by date, client and type — with a dry-run preview, duplicate handling and an undo log. Fixed price $75–$300 per script.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "File Renaming & Organization Script — Preview First, Undo Always", "serviceType": "File Renaming & Organization Script", "description": "A done-for-you Python script that renames and sorts a messy folder by date, client and type — with a dry-run preview, duplicate handling and an undo log. Fixed price $75–$300 per script.", "url": "https://xuan371m.github.io/service-offers/file-renaming-organization-script/", "areaServed": {"@type": "Country", "name": "Canada"}, "provider": {"@type": "Organization", "name": "Fieldnote Services", "url": "https://xuan371m.github.io/service-offers/", "email": "user.taken.371@gmail.com"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://xuan371m.github.io/service-offers/file-renaming-organization-script/"}}</script>
+
+<title>File Renaming &amp; Organization Script — Preview First, Undo Always</title>
+<meta name="description" content="A done-for-you Python script that renames and sorts a messy folder by date, client and type — with a dry-run preview, duplicate handling and an undo log. Fixed price $75–$300 per script.">
+<style>
+:root {
+  --ink: #1F2937;
+  --deep: #0F3D3E;
+  --teal: #0E7490;
+  --teal-soft: #E0F2FE;
+  --mint: #D1FAE5;
+  --mint-text: #065F46;
+  --amber: #FFFBEB;
+  --amber-border: #FDE68A;
+  --amber-text: #92400E;
+  --paper: #F7F4EF;
+  --card: #FFFFFF;
+  --border: #E4DFD5;
+  --muted: #5B6472;
+  --code-bg: #0F172A;
+  --code-text: #E2E8F0;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: var(--teal); }
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+header.site { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 20px 0; }
+.brand { font-weight: 800; letter-spacing: 3px; font-size: 14px; color: var(--deep); text-decoration: none; }
+.nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; font-weight: 600; }
+.nav a { color: var(--ink); text-decoration: none; }
+.nav a:hover { color: var(--teal); }
+.hero { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 40px; align-items: center; padding: 34px 0 48px; }
+.kicker { font-size: 12px; letter-spacing: 2.4px; text-transform: uppercase; font-weight: 800; color: var(--teal); margin-bottom: 12px; }
+h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(34px, 5.4vw, 54px); line-height: 1.06; letter-spacing: -1px; margin-bottom: 16px; color: var(--ink); }
+.lede { font-size: 18px; color: #3F4A5A; max-width: 560px; margin-bottom: 22px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.btn { display: inline-block; padding: 13px 22px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; border: 2px solid var(--teal); }
+.btn.primary { background: var(--teal); color: #fff; }
+.btn.ghost { background: #fff; color: var(--deep); border-color: rgba(15,61,62,.25); }
+.btn:hover { transform: translateY(-1px); }
+.hero-note { font-size: 13.5px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chip { border: 1.5px solid rgba(14,116,144,.25); background: rgba(255,255,255,.7); border-radius: 999px; padding: 6px 13px; font-size: 13px; font-weight: 600; color: var(--deep); }
+.terminal { background: var(--code-bg); color: var(--code-text); border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(15,23,42,.22); font-size: 12.5px; line-height: 1.55; }
+.terminal .bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #1E293B; color: #CBD5E1; font-size: 12px; font-weight: 600; }
+.terminal .dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.3); }
+.terminal pre { padding: 16px 18px 18px; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; }
+.terminal .cmd { color: #7DD3FC; }
+.terminal .ok { color: #86EFAC; }
+.terminal .warn { color: #FCD34D; }
+.terminal .dim { color: #94A3B8; }
+section { padding: 46px 0; }
+.section-head { max-width: 720px; margin-bottom: 24px; }
+h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(26px, 3.6vw, 36px); line-height: 1.12; letter-spacing: -0.4px; margin-bottom: 10px; }
+.section-head p { color: #465264; font-size: 16.5px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; }
+.card h3 { font-size: 17px; margin-bottom: 6px; }
+.card p { font-size: 14.5px; color: #465264; }
+.card .num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--teal-soft); color: var(--deep); font-weight: 800; font-size: 13px; margin-bottom: 8px; }
+.problem-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 22px; margin-top: 8px; }
+.problem-list li { position: relative; padding-left: 24px; font-size: 15px; color: #3F4A5A; }
+.problem-list li::before { content: "✕"; position: absolute; left: 0; top: 0; color: #B45309; font-weight: 700; font-size: 13px; }
+.deliverable { display: flex; gap: 12px; align-items: flex-start; }
+.deliverable .tick { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; background: var(--mint); color: var(--mint-text); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; margin-top: 2px; }
+.deliverable h3 { font-size: 16px; margin-bottom: 4px; }
+.deliverable p { font-size: 14px; color: #465264; }
+.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.step { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+.step .day { font-size: 11.5px; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 800; color: var(--teal); margin-bottom: 6px; }
+.step h3 { font-size: 15px; margin-bottom: 5px; }
+.step p { font-size: 13.5px; color: #465264; }
+.pricing { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.tier { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; }
+.tier.featured { border: 2px solid var(--teal); box-shadow: 0 18px 40px rgba(14,116,144,.12); }
+.tier .tag { font-size: 11.5px; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 800; color: var(--teal); margin-bottom: 6px; }
+.tier h3 { font-size: 20px; margin-bottom: 4px; }
+.tier .price { font-family: Georgia, serif; font-size: 38px; font-weight: 700; color: var(--deep); line-height: 1.1; margin: 8px 0 2px; }
+.tier .price small { font-family: inherit; font-size: 14px; font-weight: 600; color: var(--muted); }
+.tier .meta { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.tier ul { list-style: none; margin: 4px 0 18px; display: flex; flex-direction: column; gap: 7px; font-size: 14px; color: #3F4A5A; flex: 1; }
+.tier ul li { padding-left: 20px; position: relative; }
+.tier ul li::before { content: "✓"; position: absolute; left: 0; color: var(--teal); font-weight: 800; }
+.tier .btn { text-align: center; }
+.sample-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: center; }
+.sample-box h3 { font-size: 18px; margin-bottom: 6px; }
+.sample-box p { font-size: 14.5px; color: #465264; margin-bottom: 8px; }
+.sample-box ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #3F4A5A; }
+.sample-box li { padding-left: 20px; position: relative; }
+.sample-box li::before { content: "▸"; position: absolute; left: 2px; color: var(--teal); }
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.stat { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 12px; text-align: center; }
+.stat .v { font-size: 24px; font-weight: 800; color: var(--deep); }
+.stat .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+.faq { display: flex; flex-direction: column; gap: 10px; max-width: 820px; }
+details { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 15px 18px; }
+details summary { font-weight: 700; cursor: pointer; font-size: 15.5px; list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+details summary::-webkit-details-marker { display: none; }
+details summary::after { content: "+"; font-size: 20px; color: var(--teal); font-weight: 600; }
+details[open] summary::after { content: "–"; }
+details p { margin-top: 10px; font-size: 14.5px; color: #465264; }
+.cta { background: var(--deep); color: #F8FAFC; border-radius: 22px; padding: 34px 30px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center; }
+.cta h2 { color: #fff; margin-bottom: 8px; }
+.cta p { color: #CBD5E1; font-size: 15.5px; }
+.cta-actions { display: flex; flex-direction: column; gap: 10px; }
+.cta .btn.primary { background: #fff; color: var(--deep); border-color: #fff; text-align: center; }
+.cta .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.4); text-align: center; }
+.cta small { color: #94A3B8; font-size: 12.5px; }
+.note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+footer.site { padding: 30px 0 44px; color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--border); margin-top: 26px; }
+footer.site p { max-width: 820px; margin-bottom: 6px; }
+@media (max-width: 900px) {
+  .hero, .sample-box, .cta { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pricing { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  .hero { padding: 18px 0 32px; gap: 26px; }
+  .grid-2, .grid-3, .problem-list, .steps { grid-template-columns: 1fr; }
+  .terminal { font-size: 11.5px; }
+  .terminal pre { padding: 12px 12px 14px; }
+  section { padding: 34px 0; }
+  .cta { padding: 26px 20px; }
+  .stat-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="#top">FILE OPS SCRIPT</a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#problem">Problem</a>
+      <a href="#deliverables">What you get</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="kicker">Productized service · fixed price · $75–$300 per script</div>
+        <h1 id="hero-title">Rename and sort your messy folder by date, client and type — with a preview before anything moves.</h1>
+        <p class="lede">A done-for-you Python script configured to your naming rules. You get a naming convention, a dry-run preview report on your own files, an undo log for every change, duplicate and conflict handling, a run guide and tests. You run it yourself; nothing changes until you pass <code>--apply</code>.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="mailto:user.taken.371@gmail.com?subject=File%20renaming%20script%20enquiry">Request a quote</a>
+          <a class="btn ghost" href="#pricing">See pricing</a>
+        </div>
+        <p class="hero-note">Send a folder listing or a sample copy and get a written fixed quote before paying. 50% deposit via the payment link, balance before delivery.</p>
+        <div class="chips">
+          <span class="chip">Dry-run preview first</span>
+          <span class="chip">Undo log included</span>
+          <span class="chip">Duplicates never overwritten</span>
+          <span class="chip">No installs or accounts</span>
+        </div>
+      </div>
+      <div class="terminal" aria-label="Example dry-run output">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span> dry-run preview — sample data</div>
+<pre><span class="cmd">$ python3 rename_organize.py --source inbox</span>
+RENAME &amp; ORGANIZE — DRY-RUN PREVIEW
+<span class="dim">Mode: DRY RUN — no files were moved or renamed</span>
+
+Files scanned: 27 | RENAME+MOVE: 21 | SKIP: 6
+
+ 1. [RENAME+MOVE] 2026-03-14 Northwind Cafe invoice 2041.pdf
+    -&gt; northwind-cafe/invoice/
+       2026-03-14_northwind-cafe_invoice_2041.pdf
+ 2. [RENAME+MOVE] April 7 2026 Northwind Cafe report.pdf
+    -&gt; northwind-cafe/report/
+       2026-04-07_northwind-cafe_report_quarterly.pdf
+ 3. [RENAME+MOVE] harbor studio logo final FINAL v2.png
+    -&gt; harbor-studio/photo/
+       2026-01-15_harbor-studio_photo_final-final-v2.png
+    <span class="warn">FLAGS: no date in filename — used modified date</span>
+ 4. [SKIP] old-copy/2026-03-05 Maple Main receipt 118.pdf
+    <span class="dim">reason: duplicate of top-level receipt</span>
+ 5. [RENAME+MOVE] old/2026-03-09 Dr. Chen report.pdf
+    -&gt; dr-chen-clinic/report/
+       2026-03-09_dr-chen-clinic_report_document__2.pdf
+    <span class="warn">FLAGS: name conflict — added numeric suffix</span>
+
+<span class="ok">Next: review the preview, then re-run with --apply</span>
+<span class="ok">to execute and write an undo log.</span></pre>
+      </div>
+    </section>
+
+    <section id="problem" aria-labelledby="problem-title">
+      <div class="section-head">
+        <div class="kicker">The problem</div>
+        <h2 id="problem-title">Your folder is not messy because you are disorganized. It is messy because files arrive from everywhere.</h2>
+        <p>Invoices from email, scans from the printer, photos from a phone, contracts from a shared drive, exports from three different tools — each one named by whoever sent it. Renaming them by hand takes an afternoon, and one careless bulk rename can overwrite the wrong file.</p>
+      </div>
+      <ul class="problem-list">
+        <li>The same client appears as <code>Northwind Cafe</code>, <code>northwind</code> and <code>NW-Cafe</code>.</li>
+        <li>Dates are written as <code>2026-03-14</code>, <code>20260406</code> and <code>April 7 2026</code>.</li>
+        <li><code>final_FINAL_v2.pdf</code> tells you nothing about what is inside.</li>
+        <li>Duplicates arrive twice, and the second copy has different content.</li>
+        <li>Scans and photos land in the wrong folder, or with no client name at all.</li>
+        <li>Manual bulk renaming feels risky without a preview and a way to undo.</li>
+      </ul>
+    </section>
+
+    <section id="deliverables" aria-labelledby="deliverables-title">
+      <div class="section-head">
+        <div class="kicker">What you get</div>
+        <h2 id="deliverables-title">A complete, documented script package — not just a one-off rename</h2>
+        <p>Every engagement delivers the same seven pieces, configured to your folder and your rules.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card deliverable"><span class="tick">✓</span><div><h3>Naming convention design</h3><p>A short written rule with your filename template, date formats, client aliases, type keywords, fallbacks, before/after examples and protected files.</p></div></div>
+        <div class="card deliverable"><span class="tick">✓</span><div><h3>Dry-run preview report</h3><p>A real text report generated from your folder or listing: every planned rename and move, every skip and every flag. Nothing changes in dry-run mode.</p></div></div>
+        <div class="card deliverable"><span class="tick">✓</span><div><h3>Rename and move script</h3><p>One dependency-free Python 3 script driven by your convention file. Renames files and sorts them into folders by date, client and type.</p></div></div>
+        <div class="card deliverable"><span class="tick">✓</span><div><h3>Undo log</h3><p>Every applied run writes a CSV log with original path, new path, size and content hash. One command reverses the moves and cleans up empty folders.</p></div></div>
+        <div class="card deliverable"><span class="tick">✓</span><div><h3>Edge-case handling</h3><p>Identical duplicates are skipped, never overwritten. Same-name files with different content get a numbered suffix and a flag. Hidden, system and protected files are left alone.</p></div></div>
+        <div class="card deliverable"><span class="tick">✓</span><div><h3>Run guide and tests</h3><p>Step-by-step instructions for dry run, apply, undo, configuration and troubleshooting, plus automated tests you can run with the Python standard library.</p></div></div>
+      </div>
+    </section>
+
+    <section id="sample" aria-labelledby="sample-title">
+      <div class="sample-box">
+        <div>
+          <div class="kicker">Worked sample included</div>
+          <h2 id="sample-title" style="font-size:26px">See the deliverable before you buy</h2>
+          <p>The service kit ships with a complete worked sample on a clearly labelled <strong>fictional</strong> inbox: four made-up clients, mixed date formats, nested folders, a duplicate receipt, a same-name conflict, an undated photo, a logo export, a scan and protected files. Every number below comes from actually running the script and tests on that sample.</p>
+          <ul>
+            <li>27 fictional files scanned, 21 planned renames and moves, 6 skipped</li>
+            <li>Apply on a temporary copy: 21 moved, 0 errors, undo log written</li>
+            <li>Undo: 21 restored, 0 skipped, 0 errors, destination tree empty</li>
+            <li>26 automated tests, 26 passed</li>
+          </ul>
+        </div>
+        <div>
+          <div class="stat-row">
+            <div class="stat"><div class="v">27</div><div class="k">sample files</div></div>
+            <div class="stat"><div class="v">21</div><div class="k">renamed &amp; sorted</div></div>
+            <div class="stat"><div class="v">6</div><div class="k">skipped &amp; explained</div></div>
+          </div>
+          <p class="note">Sample data is fictional and labelled as sample throughout. No real client names, documents or personal data are included.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" aria-labelledby="process-title">
+      <div class="section-head">
+        <div class="kicker">Process</div>
+        <h2 id="process-title">Five stages, fixed quote, preview before any change</h2>
+        <p>The clock starts when the deposit, the completed intake form and your folder listing or sample copy are received.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="day">Stage 1 · Intake</div><h3>30-minute discovery</h3><p>Review your intake form, client names and aliases, document types, naming order and protected files. Confirm the fixed quote.</p></div>
+        <div class="step"><div class="day">Stage 2 · Design</div><h3>Naming convention</h3><p>Draft the template, date rules, aliases, type keywords, fallbacks and duplicate policy. You send one consolidated round of feedback.</p></div>
+        <div class="step"><div class="day">Stage 3 · Preview</div><h3>Configure and dry-run</h3><p>Configure the script for your rules and run it against your listing or sample copy. You receive the full preview report.</p></div>
+        <div class="step"><div class="day">Stage 4 · Verify</div><h3>Apply and undo on a copy</h3><p>Test the applied result and the undo on a temporary copy, and record the real output and any edge cases found.</p></div>
+        <div class="step"><div class="day">Stage 5 · Handover</div><h3>Deliver and walk through</h3><p>Send the complete package and handover notes. You run the dry run on your real folder, then apply when you are satisfied.</p></div>
+      </div>
+      <p class="note">Typical turnaround: 2 business days for Starter Script, 3 for Standard Script and 5 for Custom Script, after the deposit, intake and listing are received.</p>
+    </section>
+
+    <section id="pricing" aria-labelledby="pricing-title">
+      <div class="section-head">
+        <div class="kicker">Pricing</div>
+        <h2 id="pricing-title">Fixed price per script: $75–$300</h2>
+        <p>Quoted in writing from your intake form and folder listing before work begins. 50% deposit via the deposit link under each tier, balance before final delivery. Prices in US dollars, excluding payment-processor fees.</p>
+      </div>
+      <div class="pricing">
+        <div class="tier">
+          <div class="tag">Starter Script</div>
+          <h3>One folder, one rule set</h3>
+          <div class="price">$75</div>
+          <div class="meta">2 business days · up to 250 files</div>
+          <ul>
+            <li>Naming convention design</li>
+            <li>Configured script (dry-run default)</li>
+            <li>Dry-run preview report on your listing</li>
+            <li>Undo log and undo instructions</li>
+            <li>Run guide</li>
+            <li>1 revision round</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/dRm3cwcnD1EVfVWeEo3ZM2W">Pay $75 now — Starter</a><br><a class="deposit-link" href="https://buy.stripe.com/fZu28sbjz2IZ9xygMw3ZM2X" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $37.50</a>
+        </div>
+        <div class="tier featured">
+          <div class="tag">Standard Script · most popular fit</div>
+          <h3>Duplicates and conflicts handled</h3>
+          <div class="price">$150</div>
+          <div class="meta">3 business days · up to 750 files, 2 rule sets</div>
+          <ul>
+            <li>Everything in Starter Script</li>
+            <li>Duplicate and name-conflict handling configured for your folder</li>
+            <li>Apply-and-undo verification on a temporary copy</li>
+            <li>Short handover note</li>
+            <li>2 revision rounds</li>
+          </ul>
+          <a class="btn primary" href="https://buy.stripe.com/6oU5kEbjz5Vb256ao83ZM2Y">Pay $150 now — Standard</a><br><a class="deposit-link" href="https://buy.stripe.com/aFa7sM3R7fvL6lm0Ny3ZM2Z" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $75</a>
+        </div>
+        <div class="tier">
+          <div class="tag">Custom Script</div>
+          <h3>Custom rules and extra options</h3>
+          <div class="price">$300</div>
+          <div class="meta">5 business days · up to 2,500 files</div>
+          <ul>
+            <li>Everything in Standard Script</li>
+            <li>Custom detection rules: extra dates, aliases, types, sort orders</li>
+            <li>Automated test suite and fictional fixture</li>
+            <li>60-minute handover call</li>
+            <li>3 revision rounds</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/28E8wQ4VbgzP4de7bW3ZM30">Pay $300 now — Custom</a><br><a class="deposit-link" href="https://buy.stripe.com/aFa5kE5ZfdnDh00gMw3ZM31" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $150</a>
+        </div>
+      </div>
+      <p class="note">Larger folders or extra rule sets are quoted individually before any work starts. Additional revision rounds after the included ones are a flat $40 per round, agreed in writing first.</p>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <div class="kicker">FAQ</div>
+        <h2 id="faq-title">Questions before you send a folder listing</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Will the script change my files without asking?</summary>
+          <p>No. The script is dry-run by default: running it prints the full plan and exits without creating, moving or renaming anything. Files only change when you explicitly pass <code>--apply</code>, and every applied run writes an undo log CSV so you can reverse the moves with <code>--undo</code>.</p>
+        </details>
+        <details>
+          <summary>What happens to duplicate files and name clashes?</summary>
+          <p>If two files map to the same target name and have identical content (checked by SHA-256 hash), the second is skipped and reported as a duplicate. If they have different content, the first keeps the clean name and the second gets a <code>__2</code> suffix and a flag for review. An existing file at the target path is never overwritten.</p>
+        </details>
+        <details>
+          <summary>Do I need to install anything or share my cloud account?</summary>
+          <p>No. The script uses only the Python 3 standard library and runs offline on Windows, macOS or Linux. You send a folder copy or a plain text listing of paths, names, sizes and dates — never passwords, API keys or account access. Do not send sensitive document contents; redact anything you do not want seen.</p>
+        </details>
+        <details>
+          <summary>What if a file has no date or no client name in the filename?</summary>
+          <p>The convention defines fallbacks. By default the file's modified date is used and the row is flagged; you can switch to an <code>undated</code> prefix instead. Files with no client match go to an <code>unassigned/</code> folder and are flagged, and files with no type match use the default <code>other</code> type and are flagged. Nothing is guessed silently.</p>
+        </details>
+        <details>
+          <summary>What if the delivered script does not match the agreed rules?</summary>
+          <p>If the script cannot produce the agreed dry-run result on the folder or listing you supplied, we fix it at no charge within the included revision rounds. If it still cannot be made to work within the agreed scope, your deposit is refunded in full. We do not promise time savings, revenue or compliance outcomes.</p>
+        </details>
+        <details>
+          <summary>Is this legal, tax or records-retention advice?</summary>
+          <p>No. The naming convention and script are practical file-organization tools, not legal, tax, accounting, medical or records-management advice. Retention rules and protected folders are housekeeping defaults; confirm any statutory obligations with a qualified professional.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="cta">
+        <div>
+          <div class="kicker" style="color:#7DD3FC">Get a fixed quote</div>
+          <h2 id="contact-title">Send the folder, the client list and the order you want. Get a preview and a fixed price.</h2>
+          <p>Email a short description of the folder (or a sample copy / listing) and the naming order you prefer — for example <code>YYYY-MM-DD_client-type_description.ext</code>. You will get a written quote, a scope summary and a turnaround date before paying anything.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn primary" href="mailto:user.taken.371@gmail.com?subject=File%20renaming%20script%20quote">Email user.taken.371@gmail.com</a>
+          <span class="btn ghost"><a href="https://buy.stripe.com/fZu28sbjz2IZ9xygMw3ZM2X">Pay 50% deposit — Starter $37.50</a> · <a href="https://buy.stripe.com/aFa7sM3R7fvL6lm0Ny3ZM2Z">Pay 50% deposit — Standard $75</a> · <a href="https://buy.stripe.com/aFa5kE5ZfdnDh00gMw3ZM31">Pay 50% deposit — Custom $150</a></span>
+          <small>50% deposit to start; balance before delivery. No accounts are created for you and nothing is sent to your clients.</small>
+        </div>
+      </div>
+      <p class="note">Payments are processed securely by Stripe.</p>
+    </section>
+  </main>
+
+  <footer class="site">
+    <p><strong>File Ops Script</strong> — a productized service kit for a file renaming and organization script. No testimonials, case studies, client names or revenue claims appear on this page; the worked sample uses fictional data.</p>
+    <p>General information only, not legal, tax, financial or records-management advice. Keep a backup of any folder before running any script on it.</p>
+  </footer>
+</div>
+</body>
+</html>

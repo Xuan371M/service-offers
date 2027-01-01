@@ -1,0 +1,6 @@
+step,email_file,subject,trigger,delay_from_previous,delay_from_start,goal_cta,exit_condition
+1,emails/01-golden-hour-shot-list,Your Golden Hour Shot List is here,Subscriber joins group golden-hour-welcome,None (send immediately),0 minutes,Deliver the lead magnet ({{LEAD_MAGNET_URL}}),Unsubscribe
+2,emails/02-golden-hour-window,The 20-minute golden hour window,Subscriber joins group golden-hour-welcome,1 day,Day 1,Read the field notes ({{BLOG_POST_URL}}),Unsubscribe or purchase tag
+3,emails/03-flat-sunset-photos,Why your sunset photos look flat,Subscriber joins group golden-hour-welcome,2 days,Day 3,See the behind-the-scenes settings ({{BEHIND_SCENES_URL}}),Unsubscribe or purchase tag
+4,emails/04-natural-light-portrait-course,A calmer way to shoot portraits,Subscriber joins group golden-hour-welcome,2 days,Day 5,See the course ({{CHECKOUT_URL}}),Unsubscribe or purchase tag
+5,emails/05-golden-hour-questions,"Your golden hour questions, answered",Subscriber joins group golden-hour-welcome,3 days,Day 8,Enroll in the course ({{CHECKOUT_URL}}),Unsubscribe or purchase tag; sequence ends

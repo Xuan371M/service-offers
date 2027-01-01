@@ -1,0 +1,35 @@
+section,item,low,base,high,unit,source_or_basis,formula_note
+source,NAICS 722511 total receipts (SUSB 2022),381804883,381804883,381804883,USD thousands,U.S. Census Bureau SUSB 2022 (us_6digitnaics_rcptsize_2022.xlsx; checked 2026-12-31),Raw source figure
+source,NAICS 722511 total firms (SUSB 2022),224680,224680,224680,firms,U.S. Census Bureau SUSB 2022, Raw source figure
+source,NAICS 722511 firms <20 employees (SUSB 2022),159252,159252,159252,firms,U.S. Census Bureau SUSB 2022 (us_state_naics_detailedsizes_2022.xlsx; checked 2026-12-31),Raw source figure
+source,NAICS 722511 establishments <20 employees (SUSB 2022),159644,159644,159644,establishments,U.S. Census Bureau SUSB 2022, Raw source figure
+source,NAICS 722511 receipts <20 employees (SUSB 2022),107123367,107123367,107123367,USD thousands,U.S. Census Bureau SUSB 2022, Raw source figure
+source,NAICS 722511 employees <20 employees (SUSB 2022),1087163,1087163,1087163,employees,U.S. Census Bureau SUSB 2022, Raw source figure
+source,NAICS 722511 annual payroll <20 employees (SUSB 2022),30466720,30466720,30466720,USD thousands,U.S. Census Bureau SUSB 2022, Raw source figure
+source,NAICS 722511 total receipts (2022 Economic Census),372803601,372803601,372803601,USD thousands,U.S. Census Bureau EC2200BASIC (checked 2026-12-31),Cross-check only
+source,NAICS 722511 private establishments (QCEW 2023),262155,262155,262155,establishments,U.S. BLS QCEW 2023 annual averages (checked 2026-12-31),Trend context only
+source,NAICS 722511 private employment (QCEW 2023),5331268,5331268,5331268,employees,U.S. BLS QCEW 2023 annual averages (checked 2026-12-31),Trend context only
+source,NAICS 541219 receipts (SUSB 2022),28969536,28969536,28969536,USD thousands,U.S. Census Bureau SUSB 2022 (us_6digitnaics_rcptsize_2022.xlsx; checked 2026-12-31),Delivery-cost benchmark
+source,NAICS 541219 establishments (SUSB 2022),46452,46452,46452,establishments,U.S. Census Bureau SUSB 2022, Delivery-cost benchmark
+derived,Segment share of NAICS 722511 receipts,28.06,28.06,28.06,percent,Calculation,107123367 / 381804883 * 100
+derived,Average revenue per establishment (<20 employees),671014,671014,671014,USD per establishment per year,Calculation,107123367000 / 159644
+derived,Top-down spend rate as share of segment revenue,0.12,0.18,0.24,percent,Assumption (illustrative),25% penetration * $4800 fee / $671014 average revenue = 0.179% rounded to 0.18%
+derived,Top-down annual market,128.5,192.8,257.1,USD millions,Calculation,107123367000 * 0.0012 / 1e6; * 0.0018; * 0.0024
+assumption,Outsourcing penetration,15,25,35,percent,Assumption (illustrative) — not survey-measured,Share of <20-employee firms buying monthly bookkeeping from an outside practice
+assumption,Average annual fee per client,3000,4800,7200,USD per client per year,Assumption (illustrative) — $250 / $400 / $600 per month,Annual fee = monthly fee * 12
+derived,Client firms (firms * penetration),23888,39813,55738,firms,Calculation,159252 * 0.15; * 0.25; * 0.35
+derived,Bottom-up annual market,71.7,191.1,401.3,USD millions,Calculation,159252 * penetration * fee / 1e6
+sensitivity,Penetration 15% / fee $3000,71.7,71.7,71.7,USD millions,Calculation,159252 * 0.15 * 3000 / 1e6
+sensitivity,Penetration 15% / fee $4800,114.7,114.7,114.7,USD millions,Calculation,159252 * 0.15 * 4800 / 1e6
+sensitivity,Penetration 15% / fee $7200,172.0,172.0,172.0,USD millions,Calculation,159252 * 0.15 * 7200 / 1e6
+sensitivity,Penetration 25% / fee $3000,119.4,119.4,119.4,USD millions,Calculation,159252 * 0.25 * 3000 / 1e6
+sensitivity,Penetration 25% / fee $4800,191.1,191.1,191.1,USD millions,Calculation,159252 * 0.25 * 4800 / 1e6 (base case)
+sensitivity,Penetration 25% / fee $7200,286.7,286.7,286.7,USD millions,Calculation,159252 * 0.25 * 7200 / 1e6
+sensitivity,Penetration 35% / fee $3000,167.2,167.2,167.2,USD millions,Calculation,159252 * 0.35 * 3000 / 1e6
+sensitivity,Penetration 35% / fee $4800,267.5,267.5,267.5,USD millions,Calculation,159252 * 0.35 * 4800 / 1e6
+sensitivity,Penetration 35% / fee $7200,401.3,401.3,401.3,USD millions,Calculation,159252 * 0.35 * 7200 / 1e6
+derived,Triangulated core range,130,190,270,USD millions,Analyst judgement,Top-down band $128.5M-$257.1M rounded outward; central estimate ~$190M
+derived,Economic Census vs SUSB receipts difference,2.41,2.41,2.41,percent,Calculation,(381804883 - 372803601) / 372803601 * 100
+derived,NAICS 541219 average receipts per establishment,623645,623645,623645,USD per establishment per year,Calculation,28969536000 / 46452
+scenario,0.5% of base-case client firms,199,199,199,clients,Calculation,39813 * 0.005 rounded
+scenario,Annual fees at 0.5% of base-case client firms,0.96,0.96,0.96,USD millions,Calculation,199 * 4800 / 1e6

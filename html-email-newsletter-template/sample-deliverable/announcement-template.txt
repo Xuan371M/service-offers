@@ -1,0 +1,37 @@
+Tidewater Roasters — Holiday schedule announcement
+
+View this email in your browser: {{WEB_VERSION_URL}}
+
+HOLIDAY SCHEDULE
+
+Holiday pickup window & café hours
+
+Hi {{FIRST_NAME}},
+
+A short note so you can plan your coffee over the holidays: holiday box orders close on 18 December, pickup runs 20–23 December at the roastery door, and the café takes a short break on 25 December.
+
+KEY DETAILS
+
+Order deadline: 18 December, 17:00 — holiday boxes ordered after this time ship in the new year.
+
+Pickup window: 20–23 December, 9:00–15:00 — at the roastery door, 14 Harbor Lane. Bring your order number.
+
+Café hours: Closed 25 December — open 26–27 December, 9:00–14:00; regular hours resume 28 December.
+
+Reserve your holiday box: {{SHOP_URL}}
+
+Orders are confirmed by email. If you already placed an order, no need to do anything else.
+
+Thanks for another year of good cups. If you have a question about an order, just reply to this email and we will get back to you within one working day.
+
+Warmly,
+The Tidewater team
+
+--
+You are receiving this announcement because you placed an order or subscribed to updates from Tidewater Coffee Roasters.
+Tidewater Coffee Roasters · {{SENDER_ADDRESS}}
+Email preferences: {{PREFERENCES_URL}}
+Unsubscribe: {{UNSUBSCRIBE_URL}}
+View in browser: {{WEB_VERSION_URL}}
+
+Sample template for a fictional coffee roastery. Replace all sample copy and placeholder tokens before sending.

@@ -1,0 +1,116 @@
+RENAME & ORGANIZE — DRY-RUN PREVIEW
+==============================================================================
+Source folder:      sample-inbox
+Destination root:   sample-output
+Mode:               DRY RUN — no files were moved or renamed
+
+Files scanned: 27 | RENAME: 0 | MOVE: 0 | RENAME+MOVE: 21 | SKIP: 6
+
+PLANNED RENAMES AND MOVES
+------------------------------------------------------------------------------
+  1. [RENAME+MOVE] 2026-02-11 Northwind Cafe signed agreement.pdf
+     -> sample-output/northwind-cafe/contract/2026-02-11_northwind-cafe_contract_signed.pdf
+     date=2026-02-11 (filename) | client=Northwind Cafe | type=contract | description=signed
+  2. [RENAME+MOVE] 2026-02-12 harbor_studio_q1 report final.docx
+     -> sample-output/harbor-studio/report/2026-02-12_harbor-studio_report_q1-final.docx
+     date=2026-02-12 (filename) | client=Harbor Studio | type=report | description=q1-final
+  3. [RENAME+MOVE] 2026-03-09 Dr. Chen report.pdf
+     -> sample-output/dr-chen-clinic/report/2026-03-09_dr-chen-clinic_report_document.pdf
+     date=2026-03-09 (filename) | client=Dr. Chen Clinic | type=report | description=document
+  4. [RENAME+MOVE] 2026-03-14 Northwind Cafe invoice 2041.pdf
+     -> sample-output/northwind-cafe/invoice/2026-03-14_northwind-cafe_invoice_2041.pdf
+     date=2026-03-14 (filename) | client=Northwind Cafe | type=invoice | description=2041
+  5. [RENAME+MOVE] 2026-04-01 Dr Chen invoice 3100.pdf
+     -> sample-output/dr-chen-clinic/invoice/2026-04-01_dr-chen-clinic_invoice_3100.pdf
+     date=2026-04-01 (filename) | client=Dr. Chen Clinic | type=invoice | description=3100
+  6. [RENAME+MOVE] 2026-04-03 Maple & Main presentation spring menu.pptx
+     -> sample-output/maple-main/presentation/2026-04-03_maple-main_presentation_spring-menu.pptx
+     date=2026-04-03 (filename) | client=Maple & Main | type=presentation | description=spring-menu
+  7. [RENAME+MOVE] 2026-04-04 Harbor Studio budget Q2.xlsx
+     -> sample-output/harbor-studio/spreadsheet/2026-04-04_harbor-studio_spreadsheet_q2.xlsx
+     date=2026-04-04 (filename) | client=Harbor Studio | type=spreadsheet | description=q2
+  8. [RENAME+MOVE] 2026-04-09 Dr Chen invoice.pdf
+     -> sample-output/dr-chen-clinic/invoice/2026-04-09_dr-chen-clinic_invoice_document.pdf
+     date=2026-04-09 (filename) | client=Dr. Chen Clinic | type=invoice | description=document
+  9. [RENAME+MOVE] 2026-04-10 Northwind Cafe invoice 2043.PDF
+     -> sample-output/northwind-cafe/invoice/2026-04-10_northwind-cafe_invoice_2043.pdf
+     date=2026-04-10 (filename) | client=Northwind Cafe | type=invoice | description=2043
+ 10. [RENAME+MOVE] 20260406_invoice_harbor_3050.pdf
+     -> sample-output/harbor-studio/invoice/2026-04-06_harbor-studio_invoice_3050.pdf
+     date=2026-04-06 (filename) | client=Harbor Studio | type=invoice | description=3050
+ 11. [RENAME+MOVE] April 7 2026 Northwind Cafe report quarterly.pdf
+     -> sample-output/northwind-cafe/report/2026-04-07_northwind-cafe_report_quarterly.pdf
+     date=2026-04-07 (filename) | client=Northwind Cafe | type=report | description=quarterly
+ 12. [RENAME+MOVE] Harbor Studio contract signed 2026-02-28.pdf
+     -> sample-output/harbor-studio/contract/2026-02-28_harbor-studio_contract_signed.pdf
+     date=2026-02-28 (filename) | client=Harbor Studio | type=contract | description=signed
+ 13. [RENAME+MOVE] harbor studio logo final FINAL v2.png
+     -> sample-output/harbor-studio/photo/2026-01-15_harbor-studio_photo_final-final-v2.png
+     date=2026-01-15 (mtime) | client=Harbor Studio | type=photo | description=final-final-v2
+     FLAGS: no date in filename — used file modified date
+ 14. [RENAME+MOVE] IMG_2048.jpg
+     -> sample-output/unassigned/photo/2026-01-20_unassigned_photo_2048.jpg
+     date=2026-01-20 (mtime) | client=Unassigned | type=photo | description=2048
+     FLAGS: no date in filename — used file modified date; no client match — placed under Unassigned
+ 15. [RENAME+MOVE] Maple & Main receipt 118 2026-03-05.pdf
+     -> sample-output/maple-main/receipt/2026-03-05_maple-main_receipt_118.pdf
+     date=2026-03-05 (filename) | client=Maple & Main | type=receipt | description=118
+ 16. [RENAME+MOVE] nested/2026-04-08 Northwind Cafe receipt 55.pdf
+     -> sample-output/northwind-cafe/receipt/2026-04-08_northwind-cafe_receipt_55.pdf
+     date=2026-04-08 (filename) | client=Northwind Cafe | type=receipt | description=55
+ 17. [RENAME+MOVE] northwind_invoice_2042_2026-04-02.pdf
+     -> sample-output/northwind-cafe/invoice/2026-04-02_northwind-cafe_invoice_2042.pdf
+     date=2026-04-02 (filename) | client=Northwind Cafe | type=invoice | description=2042
+ 18. [RENAME+MOVE] old/2026-03-09 Dr. Chen report.pdf
+     -> sample-output/dr-chen-clinic/report/2026-03-09_dr-chen-clinic_report_document__2.pdf
+     date=2026-03-09 (filename) | client=Dr. Chen Clinic | type=report | description=document
+     FLAGS: name conflict with a different file — added numeric suffix
+ 19. [RENAME+MOVE] random-notes.txt
+     -> sample-output/unassigned/other/2026-01-20_unassigned_other_random-notes.txt
+     date=2026-01-20 (mtime) | client=Unassigned | type=other | description=random-notes
+     FLAGS: no date in filename — used file modified date; no client match — placed under Unassigned; no type keyword or extension match — default type used
+ 20. [RENAME+MOVE] receipt_2026-04-05_chen_77.pdf
+     -> sample-output/dr-chen-clinic/receipt/2026-04-05_dr-chen-clinic_receipt_77.pdf
+     date=2026-04-05 (filename) | client=Dr. Chen Clinic | type=receipt | description=77
+ 21. [RENAME+MOVE] Scan 2026-03-10 Dr Chen lab report.pdf
+     -> sample-output/dr-chen-clinic/scan/2026-03-10_dr-chen-clinic_scan_lab-report.pdf
+     date=2026-03-10 (filename) | client=Dr. Chen Clinic | type=scan | description=lab-report
+
+SKIPPED FILES
+------------------------------------------------------------------------------
+  1. .hidden-note.txt
+     reason: hidden file skipped
+  2. _keep_me.txt
+     reason: protected prefix '_' skipped
+  3. old-copy/2026-03-05 Maple Main receipt 118.pdf
+     reason: duplicate of Maple & Main receipt 118 2026-03-05.pdf in this batch
+  4. protected/2026-01-01 harbor contract.pdf
+     reason: protected folder 'protected' skipped
+  5. Thumbs.db
+     reason: system file skipped
+  6. ~$draft.docx
+     reason: protected prefix '~$' skipped
+
+EDGE-CASE SUMMARY
+------------------------------------------------------------------------------
+- duplicate files skipped (same content): 1
+    * old-copy/2026-03-05 Maple Main receipt 118.pdf -> duplicate of Maple & Main receipt 118 2026-03-05.pdf in this batch
+- name conflicts resolved with a numeric suffix: 1
+    * old/2026-03-09 Dr. Chen report.pdf -> name conflict with a different file — added numeric suffix
+- files with no client match: 2
+    * IMG_2048.jpg -> no date in filename — used file modified date; no client match — placed under Unassigned
+    * random-notes.txt -> no date in filename — used file modified date; no client match — placed under Unassigned; no type keyword or extension match — default type used
+- files with no date in the name (mtime or undated): 3
+    * harbor studio logo final FINAL v2.png -> no date in filename — used file modified date
+    * IMG_2048.jpg -> no date in filename — used file modified date; no client match — placed under Unassigned
+    * random-notes.txt -> no date in filename — used file modified date; no client match — placed under Unassigned; no type keyword or extension match — default type used
+- files with no type match (default type): 1
+    * random-notes.txt -> no date in filename — used file modified date; no client match — placed under Unassigned; no type keyword or extension match — default type used
+- protected, hidden or system files skipped: 5
+    * .hidden-note.txt -> hidden file skipped
+    * _keep_me.txt -> protected prefix '_' skipped
+    * protected/2026-01-01 harbor contract.pdf -> protected folder 'protected' skipped
+    * Thumbs.db -> system file skipped
+    * ~$draft.docx -> protected prefix '~$' skipped
+
+Next step: review this preview, then run the same command with --apply to execute and write an undo log.

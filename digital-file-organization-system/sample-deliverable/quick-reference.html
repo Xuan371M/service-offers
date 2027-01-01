@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Reference — Marlow &amp; Finch Studio File System (Sample)</title>
+<style>
+  :root { --ink: #1f2937; --muted: #5b6472; --teal: #0f766e; --teal-soft: #ccfbf1; --paper: #f7f4ef; --line: #e2dcd0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  .sheet { max-width: 820px; margin: 18px auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 26px 30px; }
+  .eyebrow { font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase; font-weight: 800; color: var(--teal); margin: 0 0 6px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 30px; line-height: 1.12; margin: 0 0 4px; font-weight: 600; }
+  .sub { color: var(--muted); font-size: 12.5px; margin: 0 0 16px; }
+  h2 { font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--teal); margin: 20px 0 8px; }
+  .rule { background: #f8f6f1; border: 1px solid #ece7dc; border-radius: 10px; padding: 10px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; margin: 0 0 8px; overflow-wrap: anywhere; }
+  .example { font-size: 12.5px; color: #374151; margin: 0 0 10px; overflow-wrap: anywhere; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th { text-align: left; font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); border-bottom: 1.5px solid var(--line); padding: 6px 8px; }
+  td { padding: 6px 8px; border-bottom: 1px solid #f1eee7; vertical-align: top; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; background: #f3f0e9; border-radius: 4px; padding: 1px 5px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  ul { margin: 0; padding-left: 18px; }
+  li { margin-bottom: 4px; }
+  .note { margin-top: 16px; background: #fef3c7; color: #78350f; border-radius: 10px; padding: 9px 12px; font-size: 11.5px; }
+  @media print { body { background: #fff; } .sheet { border: none; margin: 0; padding: 10mm; max-width: none; } }
+  @media (max-width: 620px) { .cols { grid-template-columns: 1fr; } .sheet { margin: 0; border-radius: 0; padding: 18px 16px; } }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <p class="eyebrow">Sample data · fictional studio · Quick reference</p>
+  <h1>Marlow &amp; Finch Studio File System</h1>
+  <p class="sub">One page for where files go, how they are named and the weekly routine. Print it or pin it in the shared drive root.</p>
+
+  <h2>Where does it go?</h2>
+  <table>
+    <thead><tr><th>If it is a…</th><th>Folder</th></tr></thead>
+    <tbody>
+      <tr><td>New download, screenshot, scan, untitled file</td><td><code>00_Inbox</code> (sort within 7 days)</td></tr>
+      <tr><td>Client contract, proposal, brief, moodboard, logo, photo</td><td><code>01_Clients/&lt;Client&gt;/&lt;Year&gt;_&lt;Project&gt;</code></td></tr>
+      <tr><td>Internal project work</td><td><code>02_Projects/&lt;Year&gt;_&lt;Project&gt;</code></td></tr>
+      <tr><td>Invoice, receipt, tax record</td><td><code>03_Finance/&lt;Year&gt;</code></td></tr>
+      <tr><td>Checklist, SOP, template, meeting notes</td><td><code>04_Operations</code></td></tr>
+      <tr><td>Social post, newsletter, campaign draft</td><td><code>05_Marketing</code></td></tr>
+      <tr><td>Handbook, policy, timesheet, team admin</td><td><code>06_Team</code></td></tr>
+      <tr><td>Closed project or record past its review date</td><td><code>_Archive/&lt;Year&gt;</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>How do I name it?</h2>
+  <div class="rule">YYYY-MM-DD_Client_Project_DocType_Status_vNN.ext</div>
+  <p class="example">Example: <code>2026-03-04_Northgate-Dental_Website-Redesign_Brief_Approved_v01.docx</code></p>
+  <div class="cols">
+    <ul>
+      <li><strong>Date:</strong> YYYY-MM-DD; no date in the name? Use the workspace reference date in convention.json (or modified date if unset).</li>
+      <li><strong>Client:</strong> hyphenated folder name, or <code>Studio</code> for internal work.</li>
+      <li><strong>Project:</strong> Brand-Refresh, Spring-Menu, Website-Redesign, Studio-Ops, General.</li>
+      <li><strong>DocType:</strong> Contract, Proposal, Brief, Invoice, Receipt, Tax, Moodboard, Logo, Screenshot, Photo, Menu, Report, Notes, Checklist, Handbook, Social, Newsletter, Scan, File.</li>
+    </ul>
+    <ul>
+      <li><strong>Status:</strong> Draft, Review, Approved, Final, Sent, Signed, Paid, Archive.</li>
+      <li><strong>Version:</strong> <code>v01</code>, <code>v02</code>, … bump when content changes; never overwrite an older version.</li>
+      <li>No spaces. No <code>\ / : * ? " &lt; &gt; |</code>.</li>
+      <li>Underscores between tokens, hyphens inside tokens.</li>
+    </ul>
+  </div>
+
+  <h2>Weekly 10-minute routine</h2>
+  <ul>
+    <li>Empty <code>00_Inbox</code>: rename and move each file to its real folder.</li>
+    <li>Close out finished projects: move the whole project folder to <code>_Archive/&lt;Year&gt;/&lt;Client&gt;/</code>.</li>
+    <li>Skim the <code>Archive review date</code> column in <code>file-index.xlsx</code>; due items go to the quarterly keep/delete review.</li>
+    <li>Preview changes with the cleanup script in dry-run mode before applying anything.</li>
+  </ul>
+
+  <h2>Running the cleanup script</h2>
+  <div class="rule">python cleanup_organize.py --source "path/to/drive"</div>
+  <p class="example">Preview only (default, changes nothing). Add <code>--output dry-run-preview.txt</code> to save it, or <code>--apply --log cleanup-log.csv</code> after reviewing and backing up.</p>
+  <p class="example">The script skips <code>_Archive</code>, hidden files and protected files, and leaves conflicts or unmapped files untouched.</p>
+
+  <h2>Protected files (never rename or move)</h2>
+  <p class="example">Brand-Guidelines-Locked.pdf</p>
+
+  <div class="note"><strong>Sample data (fictional).</strong> Retention periods are practical housekeeping defaults, not legal, tax or compliance advice. Confirm your obligations with a qualified professional.</div>
+</div>
+</body>
+</html>

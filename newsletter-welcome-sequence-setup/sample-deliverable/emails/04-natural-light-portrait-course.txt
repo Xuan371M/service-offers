@@ -1,0 +1,18 @@
+Hi {{FIRST_NAME}},
+
+If the shot list has helped you find better light, you might be wondering what comes next. I have a self-paced course called The Natural Light Portrait Course ($149) that walks through how I plan, shoot and edit natural-light portraits without a lot of gear.
+
+It is six short modules: finding good light anywhere; metering for sky and skin; posing that feels natural; choosing a lens (and when a 50mm is enough); editing warm tones without making skin orange; and a full shoot checklist you can reuse.
+
+It is for hobbyist photographers who can already shoot in manual or semi-manual mode and want a repeatable process. It is not for you if you are looking for studio lighting, advanced retouching or business and marketing advice — I do not cover those.
+
+The course is open for enrollment and you can go through it at your own pace:
+
+See what is inside The Natural Light Portrait Course: {{CHECKOUT_URL}}
+
+Maya
+
+--
+You are receiving this email because you downloaded The Golden Hour Shot List from Harborlight Studio.
+Harborlight Studio · {{SENDER_ADDRESS}}
+Unsubscribe: {{UNSUBSCRIBE_URL}}

@@ -1,0 +1,68 @@
+{
+  "builtAt": "2027-01-01T01:09:59.506Z",
+  "generator": "markdown-batch-converter 1.0",
+  "config": {
+    "siteTitle": "Harbor & Pine Client Welcome Guide",
+    "contentDir": "content",
+    "outputDir": "output"
+  },
+  "documents": [
+    {
+      "source": "content/01-welcome.md",
+      "output": "welcome.html",
+      "title": "Welcome to Harbor & Pine Studio",
+      "description": "How this welcome guide works, what to expect in your first week, and who to contact when a question comes up.",
+      "order": 1,
+      "updated": "2026-11-18",
+      "words": 411,
+      "headings": 4
+    },
+    {
+      "source": "content/02-working-together.md",
+      "output": "working-together.html",
+      "title": "How We Work Together",
+      "description": "Communication, approvals, change requests and the shared project folder — the practical rules that keep a styling project calm.",
+      "order": 2,
+      "updated": "2026-11-18",
+      "words": 463,
+      "headings": 5
+    },
+    {
+      "source": "content/03-project-timeline.md",
+      "output": "project-timeline.html",
+      "title": "Project Timeline and Milestones",
+      "description": "A typical six-week styling project from welcome call to installation day, with the client decisions due at each milestone.",
+      "order": 3,
+      "updated": "2026-11-18",
+      "words": 440,
+      "headings": 7
+    },
+    {
+      "source": "content/04-faq.md",
+      "output": "faq.html",
+      "title": "Frequently Asked Questions",
+      "description": "Straight answers about budgets, shopping, returns, installation day and what happens after handover.",
+      "order": 4,
+      "updated": "2026-11-18",
+      "words": 270,
+      "headings": 3
+    }
+  ],
+  "outputs": [
+    "assets/styles.css",
+    "welcome.html",
+    "working-together.html",
+    "project-timeline.html",
+    "faq.html",
+    "index.html",
+    "combined.html",
+    "harbor-and-pine-welcome-guide.pdf"
+  ],
+  "pdf": {
+    "generated": true,
+    "fileName": "harbor-and-pine-welcome-guide.pdf",
+    "bytes": 115559,
+    "engine": "google-chrome",
+    "note": ""
+  }
+}

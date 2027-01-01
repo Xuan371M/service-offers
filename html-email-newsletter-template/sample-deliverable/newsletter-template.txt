@@ -1,0 +1,60 @@
+The Morning Pour — December 2026
+Tidewater Roasters · Issue 12
+
+View this email in your browser: {{WEB_VERSION_URL}}
+
+FROM THE ROASTERY
+
+A shorter roast for a sweeter cup
+
+Hi {{FIRST_NAME}},
+
+This month we pulled the roast a little earlier on our house espresso and the result surprised us: rounder sweetness, less bitterness and a finish that tastes like cocoa and orange peel. We are sharing the roast log, the new December lot and a date for the next public cupping.
+
+By Maya Calder · Head roaster · 4 min read
+
+WHAT'S BREWING THIS MONTH
+
+New on the bar
+- Harbor Blend, roast profile 3.2
+- Ethiopia Guji, washed, 250 g
+- Oat-milk cortado on the menu
+
+Café hours
+- Mon–Fri, 7:00–17:00
+- Sat–Sun, 8:00–16:00
+- Holiday hours from 22 December
+
+DECEMBER LOT
+
+Harbor Blend · 12 oz whole bean
+
+Cocoa, toasted almond and a clean orange finish. Roasted to order on Tuesdays and Fridays, packed in a recyclable bag with a one-way valve.
+
+$18.00 · free local pickup, shipping calculated at checkout
+
+Shop the December lot: {{SHOP_URL}}
+
+UPCOMING EVENT
+
+Sat 14 Dec · Public cupping: Ethiopia Guji
+
+10:00–11:30 at the roastery bar. Taste four fresh lots, ask questions and take home a 50 g sample. Free, no booking needed.
+
+See the cupping details: {{EVENT_URL}}
+
+A NOTE FROM THE ROASTERY
+
+If you try the shorter roast at home, reply and tell us how it tasted — we read every note and adjust the next batch from what you send. The café is closed on 25 December and reopens on 27 December with the holiday menu.
+
+Warmly,
+Maya & the Tidewater team
+
+--
+You are receiving The Morning Pour because you signed up at our website or in the café.
+Tidewater Coffee Roasters · {{SENDER_ADDRESS}}
+Email preferences: {{PREFERENCES_URL}}
+Unsubscribe: {{UNSUBSCRIBE_URL}}
+View in browser: {{WEB_VERSION_URL}}
+
+Sample template for a fictional coffee roastery. Replace all sample copy and placeholder tokens before sending.

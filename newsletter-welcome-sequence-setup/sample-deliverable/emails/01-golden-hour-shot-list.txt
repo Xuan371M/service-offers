@@ -1,0 +1,21 @@
+Hi {{FIRST_NAME}},
+
+Thank you for signing up for The Golden Hour Shot List. Here is your download — one page of twelve shot ideas for the twenty minutes before sunset.
+
+Download the Golden Hour Shot List: {{LEAD_MAGNET_URL}}
+
+Print it, save it to your phone, or copy the shots into your notes app. It is designed to be used in the twenty minutes before sunset, when the light changes fastest.
+
+Over the next week I will send four short notes: how to make the most of that short window, why sunset photos often look flat, and a calm approach to natural-light portraits. Each one has a single next step — no fluff, and you can unsubscribe at any time.
+
+Until then, one thing to check before you head out: set your camera's white balance to Daylight or Cloudy rather than Auto, and make sure your exposure compensation dial is at zero. It gives you a predictable starting point so you can read the light instead of fighting the camera.
+
+Happy shooting,
+
+Maya Calder
+Harborlight Studio
+
+--
+You are receiving this email because you downloaded The Golden Hour Shot List from Harborlight Studio.
+Harborlight Studio · {{SENDER_ADDRESS}}
+Unsubscribe: {{UNSUBSCRIBE_URL}}

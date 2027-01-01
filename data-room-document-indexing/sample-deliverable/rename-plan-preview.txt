@@ -1,0 +1,102 @@
+RENAME PLAN PREVIEW (dry run — no files were copied, renamed or deleted)
+Source: source-files/
+
+== COPY + RENAME (canonical documents) ==
+[COPY] Downloads/Certificate of Incorporation.pdf
+    -> 01_Corporate/DR-001_CORP_Certificate-of-Incorporation_cedarline_2023-03-14_executed_v01.pdf  (DR-001, 2023-03-14, executed)
+[COPY] Downloads/Bylaws draft v1.docx
+    -> 01_Corporate/DR-002_CORP_Bylaws_cedarline_2023-03-20_draft_v01.docx  (DR-002, 2023-03-20, draft)
+[COPY] Downloads/EIN confirmation letter.pdf
+    -> 01_Corporate/DR-003_CORP_EIN-Letter_cedarline_2023-03-20_executed_v01.pdf  (DR-003, 2023-03-20, executed)
+[COPY] Shared Drive/Old/Series Seed term sheet (superseded).pdf
+    -> 01_Corporate/DR-004_CORP_Term-Sheet_seed-2023_2023-08-01_superseded_v01.pdf  (DR-004, 2023-08-01, superseded)
+[COPY] Downloads/Articles of Amendment 2024-06-12.pdf
+    -> 01_Corporate/DR-005_CORP_Articles-of-Amendment_cedarline_2024-06-12_executed_v01.pdf  (DR-005, 2024-06-12, executed)
+[COPY] Shared Drive/Finance/SAFE - Angel Investor 1.pdf
+    -> 01_Corporate/DR-006_CORP_SAFE_angel-1_2025-05-20_executed_v01.pdf  (DR-006, 2025-05-20, executed)
+[COPY] Shared Drive/Finance/SAFE - Angel Investor 2.pdf
+    -> 01_Corporate/DR-007_CORP_SAFE_angel-2_2025-05-20_executed_v01.pdf  (DR-007, 2025-05-20, executed)
+[COPY] Desktop/cap table latest.xlsx
+    -> 01_Corporate/DR-008_CORP_Cap-Table_cedarline_2025-11-20_superseded_v01.xlsx  (DR-008, 2025-11-20, superseded)
+[COPY] Desktop/cap table 2026-01.xlsx
+    -> 01_Corporate/DR-009_CORP_Cap-Table_cedarline_2026-01-01_final_v01.xlsx  (DR-009, 2026-01-01, final)
+[COPY] Desktop/Cedarline Series A Deck FINAL v3.pdf
+    -> 01_Corporate/DR-010_CORP_Pitch-Deck_cedarline-series-a_2026-10-02_final_v03.pdf  (DR-010, 2026-10-02, final)
+[COPY] Shared Drive/Finance/2023 Financial Statements - draft.pdf
+    -> 02_Financials/DR-011_FIN_Financial-Statements_fy2023_2024-04-20_draft_v01.pdf  (DR-011, 2024-04-20, draft)
+[COPY] Shared Drive/Finance/2024 Financial Statements - reviewed.pdf
+    -> 02_Financials/DR-012_FIN_Financial-Statements_fy2024_2025-04-15_reviewed_v01.pdf  (DR-012, 2025-04-15, reviewed)
+[COPY] Downloads/bank statement sep 2026.pdf
+    -> 02_Financials/DR-013_FIN_Bank-Statement_2026-09_2026-09-01_final_v01.pdf  (DR-013, 2026-09-01, final)
+[COPY] Downloads/bank statement oct 2026.pdf
+    -> 02_Financials/DR-014_FIN_Bank-Statement_2026-10_2026-10-01_final_v01.pdf  (DR-014, 2026-10-01, final)
+[COPY] Downloads/Q3 2026 Financials final v2.xlsx
+    -> 02_Financials/DR-015_FIN_Financial-Statements_q3-2026_2026-10-05_final_v02.xlsx  (DR-015, 2026-10-05, final)
+[COPY] Shared Drive/Finance/AP aging 2026-11.csv
+    -> 02_Financials/DR-016_FIN_AP-Aging_2026-11_2026-11-01_final_v01.csv  (DR-016, 2026-11-01, final)
+[COPY] Shared Drive/Finance/AR aging 2026-11.csv
+    -> 02_Financials/DR-017_FIN_AR-Aging_2026-11_2026-11-01_final_v01.csv  (DR-017, 2026-11-01, final)
+[COPY] Shared Drive/Finance/Financial model v7.xlsx
+    -> 02_Financials/DR-018_FIN_Financial-Model_operating-model_2026-11-10_final_v07.xlsx  (DR-018, 2026-11-10, final)
+[COPY] Shared Drive/Product and Tech/Pricing sheet 2026.xlsx
+    -> 03_Commercial/DR-019_COM_Pricing-Sheet_2026_2026-01-10_final_v01.xlsx  (DR-019, 2026-01-10, final)
+[COPY] Shared Drive/Legal/MSA - Harbor Supply Co - executed.pdf
+    -> 03_Commercial/DR-020_COM_MSA_harbor-supply_2026-04-22_executed_v01.pdf  (DR-020, 2026-04-22, executed)
+[COPY] Shared Drive/Legal/NDA - Acme Retail - signed.pdf
+    -> 03_Commercial/DR-021_COM_NDA_acme-retail_2026-05-12_signed_v01.pdf  (DR-021, 2026-05-12, signed)
+[COPY] Shared Drive/Legal/MSA - Brightwave Logistics - redline.docx
+    -> 03_Commercial/DR-022_COM_MSA_brightwave-logistics_2026-09-18_redline_v01.docx  (DR-022, 2026-09-18, redline)
+[COPY] Shared Drive/Product and Tech/customer list 2026-11.csv
+    -> 03_Commercial/DR-023_COM_Customer-List_2026-11_2026-11-01_export_v01.csv  (DR-023, 2026-11-01, export)
+[COPY] Shared Drive/Founders/Founder IP Assignment - Maya Chen signed.pdf
+    -> 04_Technology_IP/DR-024_IP_Founder-IP-Assignment_maya-chen_2023-04-02_signed_v01.pdf  (DR-024, 2023-04-02, signed)
+[COPY] Shared Drive/Founders/Founder IP Assignment - Rohan Patel unsigned.pdf
+    -> 04_Technology_IP/DR-025_IP_Founder-IP-Assignment_rohan-patel_2023-04-02_unsigned_v01.pdf  (DR-025, 2023-04-02, unsigned)
+[COPY] Shared Drive/Product and Tech/Security policy 2025.pdf
+    -> 04_Technology_IP/DR-026_IP_Security-Policy_2025_2025-09-01_final_v01.pdf  (DR-026, 2025-09-01, final)
+[COPY] Shared Drive/Product and Tech/Architecture overview.md
+    -> 04_Technology_IP/DR-027_IP_Architecture-Overview_platform_2026-06-15_final_v01.md  (DR-027, 2026-06-15, final)
+[COPY] Shared Drive/Product and Tech/Pentest summary 2026-08.pdf
+    -> 04_Technology_IP/DR-028_IP_Pentest-Summary_2026-08_2026-08-01_final_v01.pdf  (DR-028, 2026-08-01, final)
+[COPY] Shared Drive/Product and Tech/Open source inventory.csv
+    -> 04_Technology_IP/DR-029_IP_Open-Source-Inventory_2026-11_2026-11-20_export_v01.csv  (DR-029, 2026-11-20, export)
+[COPY] Shared Drive/Founders/Maya Chen offer letter.pdf
+    -> 05_People/DR-030_PEOPLE_Offer-Letter_maya-chen_2023-02-15_signed_v01.pdf  (DR-030, 2023-02-15, signed)
+[COPY] Shared Drive/Founders/Rohan Patel offer letter.pdf
+    -> 05_People/DR-031_PEOPLE_Offer-Letter_rohan-patel_2023-03-01_signed_v01.pdf  (DR-031, 2023-03-01, signed)
+[COPY] Shared Drive/HR/Employee Handbook 2025.pdf
+    -> 05_People/DR-032_PEOPLE_Employee-Handbook_2025_2025-01-15_final_v01.pdf  (DR-032, 2025-01-15, final)
+[COPY] Shared Drive/HR/Employment Agreement - Jane Okafor - v2.docx
+    -> 05_People/DR-033_PEOPLE_Employment-Agreement_jane-okafor_2025-02-10_executed_v02.docx  (DR-033, 2025-02-10, executed)
+[COPY] Shared Drive/HR/Equity Grant - Jane Okafor - ISO 12,000.docx
+    -> 05_People/DR-034_PEOPLE_Equity-Grant_jane-okafor-iso-12000_2025-02-10_executed_v01.docx  (DR-034, 2025-02-10, executed)
+[COPY] Shared Drive/HR/Contractor Agreement - Brightwave Design - signed.pdf
+    -> 05_People/DR-035_PEOPLE_Contractor-Agreement_brightwave-design_2025-06-01_signed_v01.pdf  (DR-035, 2025-06-01, signed)
+[COPY] Downloads/2025 Federal Tax Return - DRAFT.docx
+    -> 06_Tax_Insurance/DR-036_TAX_Tax-Return_2025-federal_2026-04-10_draft_v01.docx  (DR-036, 2026-04-10, draft)
+[COPY] Shared Drive/Old/Board minutes 2024-03-15.docx
+    -> 07_Governance_Legal/DR-037_GOV_Board-Minutes_2024-03-15_2024-03-15_final_v01.docx  (DR-037, 2024-03-15, final)
+[COPY] Shared Drive/Old/Board consent - option pool 2025-01-10.pdf
+    -> 07_Governance_Legal/DR-038_GOV_Board-Consent_option-pool-2025_2025-01-10_executed_v01.pdf  (DR-038, 2025-01-10, executed)
+[COPY] Shared Drive/Legal/Privacy Policy - website (2025).pdf
+    -> 07_Governance_Legal/DR-039_GOV_Privacy-Policy_website-2025_2025-06-30_final_v01.pdf  (DR-039, 2025-06-30, final)
+[COPY] Shared Drive/Legal/Litigation summary 2026-11.docx
+    -> 07_Governance_Legal/DR-040_GOV_Litigation-Summary_cedarline_2026-11-01_final_v01.docx  (DR-040, 2026-11-01, final)
+
+== SKIP (exact duplicate copies — excluded from cleaned data room) ==
+[SKIP] Desktop/Cedarline Series A Deck FINAL v3 (1).pdf  (duplicate of Desktop/Cedarline Series A Deck FINAL v3.pdf, group DUP-01)
+[SKIP] Desktop/oss inventory export.csv  (duplicate of Shared Drive/Product and Tech/Open source inventory.csv, group DUP-05)
+[SKIP] Downloads/cert_of_incorporation_scan.pdf  (duplicate of Downloads/Certificate of Incorporation.pdf, group DUP-02)
+[SKIP] Downloads/contractor agreement brightwave copy.pdf  (duplicate of Shared Drive/HR/Contractor Agreement - Brightwave Design - signed.pdf, group DUP-03)
+[SKIP] Downloads/Q3 2026 Financials FINAL(2).xlsx  (duplicate of Downloads/Q3 2026 Financials final v2.xlsx, group DUP-06)
+[SKIP] Shared Drive/Legal/NDA - Acme Retail copy.pdf  (duplicate of Shared Drive/Legal/NDA - Acme Retail - signed.pdf, group DUP-04)
+[SKIP] Shared Drive/Old/SAFE Angel 1 (copy).pdf  (duplicate of Shared Drive/Finance/SAFE - Angel Investor 1.pdf, group DUP-07)
+
+== REVIEW (unmapped — needs manual confirmation) ==
+[REVIEW] Desktop/scratch notes.txt  -> 99_Unsorted/DR-041_REVIEW_Misc_scratch-notes_2026-11-28_review_v01.txt
+
+== SUMMARY ==
+files scanned: 48
+copy + rename: 40
+skip duplicates: 7
+manual review: 1

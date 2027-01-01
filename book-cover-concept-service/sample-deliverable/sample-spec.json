@@ -1,0 +1,154 @@
+{
+  "sample_title": "The Salt Road",
+  "sample_author": "Maren Okafor",
+  "sample_note": "Fictional title, author, blurb and place names created for this sample deliverable; the publisher name Fieldnote Press is a fictional sample imprint.",
+  "trim_in": [
+    6.0,
+    9.0
+  ],
+  "bleed_in": 0.125,
+  "print_size_in": [
+    6.25,
+    9.25
+  ],
+  "print_px": [
+    1875,
+    2775
+  ],
+  "trim_px": [
+    1800,
+    2700
+  ],
+  "dpi": 300,
+  "pages": 280,
+  "paper_in_per_page": 0.002252,
+  "spine_in": 0.631,
+  "spine_px": 189,
+  "wrap_px": [
+    3939,
+    2775
+  ],
+  "wrap_in": [
+    13.13,
+    9.25
+  ],
+  "concepts": [
+    {
+      "number": 1,
+      "slug": "concept-1-tide-line",
+      "name": "Tide Line",
+      "direction": "Minimal literary",
+      "title_font": "C059 Bold",
+      "title_px": 322,
+      "title_pt": 77.3,
+      "author_font": "Lato Medium",
+      "author_px": 58,
+      "author_pt": 13.9,
+      "title_color": "#10263F",
+      "background": "#F3EADB",
+      "contrast": 12.84,
+      "cap_ratio": 0.722,
+      "thumb_cap_px_160": 19.8,
+      "palette": [
+        {
+          "hex": "#10263F",
+          "name": "Deep tide navy"
+        },
+        {
+          "hex": "#F3EADB",
+          "name": "Warm paper"
+        },
+        {
+          "hex": "#D9654A",
+          "name": "Coral sun"
+        },
+        {
+          "hex": "#A8422C",
+          "name": "Burnt coral"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "slug": "concept-2-chart-and-compass",
+      "name": "Chart & Compass",
+      "direction": "Illustrated cartographic",
+      "title_font": "P052 Bold",
+      "title_px": 248,
+      "title_pt": 59.5,
+      "author_font": "Carlito Bold",
+      "author_px": 60,
+      "author_pt": 14.4,
+      "title_color": "#2A2825",
+      "background": "#EFE3CE",
+      "contrast": 11.58,
+      "cap_ratio": 0.684,
+      "thumb_cap_px_160": 14.5,
+      "palette": [
+        {
+          "hex": "#EFE3CE",
+          "name": "Chart parchment"
+        },
+        {
+          "hex": "#2A2825",
+          "name": "Ink"
+        },
+        {
+          "hex": "#9E4522",
+          "name": "Route terracotta"
+        },
+        {
+          "hex": "#BFD6D2",
+          "name": "Sea glass"
+        },
+        {
+          "hex": "#DFCBA4",
+          "name": "Land sand"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "slug": "concept-3-paper-cut",
+      "name": "Paper Cut",
+      "direction": "Bold contemporary",
+      "title_font": "Lato Black",
+      "title_px": 306,
+      "title_pt": 73.4,
+      "author_font": "C059 Italic",
+      "author_px": 78,
+      "author_pt": 18.7,
+      "title_color": "#0B2530",
+      "background": "#FBF1DC",
+      "contrast": 14.16,
+      "cap_ratio": 0.729,
+      "thumb_cap_px_160": 19.0,
+      "palette": [
+        {
+          "hex": "#FBF1DC",
+          "name": "Shell cream"
+        },
+        {
+          "hex": "#0B2530",
+          "name": "Midnight navy"
+        },
+        {
+          "hex": "#E4572E",
+          "name": "Coral sun"
+        },
+        {
+          "hex": "#1B8A9A",
+          "name": "Lagoon"
+        },
+        {
+          "hex": "#F2C14E",
+          "name": "Sand gold"
+        },
+        {
+          "hex": "#C43A15",
+          "name": "Badge coral"
+        }
+      ]
+    }
+  ]
+}

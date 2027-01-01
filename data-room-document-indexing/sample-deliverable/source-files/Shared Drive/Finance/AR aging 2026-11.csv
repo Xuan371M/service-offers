@@ -1,0 +1,7 @@
+AR Aging — 2026-11 (fictional)
+SAMPLE DATA — Fictional client Cedarline Analytics Inc. (fictional sample client). Not a real company, document or record.
+
+Customer,Invoice,Amount,days_past_due
+Sample Customer A,INV-1001,24000,12
+Sample Customer B,INV-1002,18000,38
+Sample Customer C,INV-1003,9500,0

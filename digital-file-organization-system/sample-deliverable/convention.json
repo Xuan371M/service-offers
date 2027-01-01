@@ -1,0 +1,378 @@
+{
+  "client": "Marlow & Finch Studio (fictional sample client)",
+  "note": "Sample configuration for a fictional 3-person branding studio. Replace clients, projects and document types with the client's own lists during intake.",
+  "reference_date": "2026-03-12",
+  "folders": {
+    "inbox": "00_Inbox",
+    "clients": "01_Clients",
+    "projects": "02_Projects",
+    "finance": "03_Finance",
+    "operations": "04_Operations",
+    "marketing": "05_Marketing",
+    "team": "06_Team",
+    "archive": "_Archive"
+  },
+  "skip_dirs": [
+    "_Archive",
+    "node_modules",
+    "__pycache__"
+  ],
+  "protect": [
+    "*Brand-Guidelines-Locked.pdf",
+    "01_Clients/*/Brand-Guidelines-Locked.pdf"
+  ],
+  "extensions": [
+    ".pdf",
+    ".docx",
+    ".xlsx",
+    ".pptx",
+    ".md",
+    ".txt",
+    ".csv",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".svg",
+    ".ai",
+    ".psd",
+    ".html",
+    ".zip"
+  ],
+  "clients": [
+    {
+      "name": "Arden-Bakery",
+      "aliases": [
+        "arden bakery",
+        "arden-bakery",
+        "arden"
+      ]
+    },
+    {
+      "name": "Copper-Kettle-Cafe",
+      "aliases": [
+        "copper kettle",
+        "copper-kettle",
+        "copper"
+      ]
+    },
+    {
+      "name": "Northgate-Dental",
+      "aliases": [
+        "northgate dental",
+        "northgate-dental",
+        "northgate"
+      ]
+    },
+    {
+      "name": "Studio",
+      "aliases": [
+        "studio",
+        "marlow",
+        "finch",
+        "invoice_march"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Brand-Refresh",
+      "aliases": [
+        "brand refresh",
+        "brand-refresh",
+        "brand",
+        "moodboard",
+        "logo",
+        "guidelines"
+      ]
+    },
+    {
+      "name": "Spring-Menu",
+      "aliases": [
+        "spring menu",
+        "spring-menu",
+        "menu"
+      ]
+    },
+    {
+      "name": "Website-Redesign",
+      "aliases": [
+        "website redesign",
+        "website-redesign",
+        "website",
+        "homepage"
+      ]
+    },
+    {
+      "name": "Studio-Ops",
+      "aliases": [
+        "onboarding",
+        "handbook",
+        "operations",
+        "team meeting",
+        "timesheet"
+      ]
+    },
+    {
+      "name": "General",
+      "aliases": []
+    }
+  ],
+  "document_types": [
+    {
+      "name": "Contract",
+      "aliases": [
+        "contract",
+        "agreement",
+        "msa",
+        "sow"
+      ]
+    },
+    {
+      "name": "Proposal",
+      "aliases": [
+        "proposal",
+        "quote",
+        "estimate"
+      ]
+    },
+    {
+      "name": "Brief",
+      "aliases": [
+        "brief",
+        "scope"
+      ]
+    },
+    {
+      "name": "Invoice",
+      "aliases": [
+        "invoice",
+        "bill"
+      ]
+    },
+    {
+      "name": "Receipt",
+      "aliases": [
+        "receipt",
+        "expense"
+      ]
+    },
+    {
+      "name": "Tax",
+      "aliases": [
+        "tax",
+        "tax-summary"
+      ]
+    },
+    {
+      "name": "Moodboard",
+      "aliases": [
+        "moodboard",
+        "mood-board",
+        "inspiration"
+      ]
+    },
+    {
+      "name": "Logo",
+      "aliases": [
+        "logo",
+        "mark",
+        "wordmark"
+      ]
+    },
+    {
+      "name": "Screenshot",
+      "aliases": [
+        "screen shot",
+        "screenshot",
+        "screen-shot"
+      ]
+    },
+    {
+      "name": "Photo",
+      "aliases": [
+        "photo",
+        "dsc_",
+        "img_"
+      ]
+    },
+    {
+      "name": "Menu",
+      "aliases": [
+        "menu"
+      ]
+    },
+    {
+      "name": "Report",
+      "aliases": [
+        "report",
+        "summary",
+        "analytics"
+      ]
+    },
+    {
+      "name": "Notes",
+      "aliases": [
+        "notes",
+        "meeting",
+        "minutes"
+      ]
+    },
+    {
+      "name": "Checklist",
+      "aliases": [
+        "checklist",
+        "template"
+      ]
+    },
+    {
+      "name": "Handbook",
+      "aliases": [
+        "handbook",
+        "manual",
+        "policy"
+      ]
+    },
+    {
+      "name": "Social",
+      "aliases": [
+        "instagram",
+        "social",
+        "post",
+        "pin"
+      ]
+    },
+    {
+      "name": "Newsletter",
+      "aliases": [
+        "newsletter",
+        "email"
+      ]
+    },
+    {
+      "name": "Scan",
+      "aliases": [
+        "scan"
+      ]
+    }
+  ],
+  "status_words": [
+    {
+      "name": "Signed",
+      "aliases": [
+        "signed"
+      ]
+    },
+    {
+      "name": "Paid",
+      "aliases": [
+        "paid"
+      ]
+    },
+    {
+      "name": "Approved",
+      "aliases": [
+        "approved"
+      ]
+    },
+    {
+      "name": "Sent",
+      "aliases": [
+        "sent"
+      ]
+    },
+    {
+      "name": "Final",
+      "aliases": [
+        "final"
+      ]
+    },
+    {
+      "name": "Review",
+      "aliases": [
+        "review",
+        "for review"
+      ]
+    },
+    {
+      "name": "Draft",
+      "aliases": [
+        "draft",
+        "wip"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "folder": "03_Finance",
+      "source_aliases": [
+        "old invoices",
+        "03_finance",
+        "finance",
+        "invoice",
+        "receipt",
+        "tax"
+      ]
+    },
+    {
+      "folder": "01_Clients",
+      "source_aliases": [
+        "client work",
+        "01_clients",
+        "arden",
+        "copper",
+        "northgate",
+        "contract",
+        "proposal",
+        "brief"
+      ]
+    },
+    {
+      "folder": "04_Operations",
+      "source_aliases": [
+        "operations",
+        "04_operations",
+        "onboarding",
+        "checklist",
+        "template"
+      ]
+    },
+    {
+      "folder": "05_Marketing",
+      "source_aliases": [
+        "marketing",
+        "05_marketing",
+        "instagram",
+        "social",
+        "newsletter",
+        "campaign"
+      ]
+    },
+    {
+      "folder": "06_Team",
+      "source_aliases": [
+        "team",
+        "06_team",
+        "handbook",
+        "timesheet",
+        "meeting notes"
+      ]
+    },
+    {
+      "folder": "02_Projects",
+      "source_aliases": [
+        "projects",
+        "02_projects",
+        "moodboard",
+        "logo",
+        "photo",
+        "dsc_"
+      ]
+    }
+  ],
+  "defaults": {
+    "client": "Studio",
+    "project": "General",
+    "document_type": "File",
+    "status": "Draft"
+  }
+}

@@ -1,0 +1,18 @@
+Hi {{FIRST_NAME}},
+
+Golden hour sounds generous, but the light you actually want — warm, low and soft — often lasts closer to twenty minutes. The trick is to arrive early and choose your shots before the light turns.
+
+Before you leave the house, pick three shots from The Golden Hour Shot List: one wide scene, one medium portrait and one detail. Write them down. When you get to your spot, walk the scene first and decide where you will stand for each one.
+
+Start with the shot that needs the brightest light, because the light drops faster than you expect. Once the sun touches the horizon, switch to the detail and portrait shots, which benefit from the softer, warmer glow.
+
+If you want the full field notes — including how I meter for the sky without losing the face — I wrote them up here:
+
+Read the field notes: {{BLOG_POST_URL}}
+
+Maya
+
+--
+You are receiving this email because you downloaded The Golden Hour Shot List from Harborlight Studio.
+Harborlight Studio · {{SENDER_ADDRESS}}
+Unsubscribe: {{UNSUBSCRIBE_URL}}

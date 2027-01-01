@@ -1,0 +1,18 @@
+Hi {{FIRST_NAME}},
+
+The most common reason a sunset portrait looks flat is not the camera or the lens — it is where the camera is metering. Point at the bright sky and the camera darkens everything else; point at the face and the sky turns into a white rectangle.
+
+A simple fix: expose for the brightest part of the sky you want to keep, then let the face sit slightly darker, and lift it gently when you edit. If your camera has spot metering or exposure compensation, use them to keep the sky's color instead of letting the camera average the whole frame.
+
+Three signs your meter is doing too much work: the sky has no color left, the subject's skin looks grey, or the background is brighter than the face and draws the eye first. Any of those means it is time to take a test frame, check the histogram and adjust.
+
+I put together a short behind-the-scenes walkthrough showing the settings I used on a recent shoot at the harbor, including the test frames I deleted:
+
+See the behind-the-scenes settings: {{BEHIND_SCENES_URL}}
+
+Maya
+
+--
+You are receiving this email because you downloaded The Golden Hour Shot List from Harborlight Studio.
+Harborlight Studio · {{SENDER_ADDRESS}}
+Unsubscribe: {{UNSUBSCRIBE_URL}}

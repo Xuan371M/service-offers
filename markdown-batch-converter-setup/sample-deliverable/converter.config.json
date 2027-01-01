@@ -1,0 +1,19 @@
+{
+  "siteTitle": "Harbor & Pine Client Welcome Guide",
+  "tagline": "Everything you need to know about working with Harbor & Pine Studio, from your first call to styling day.",
+  "eyebrow": "Client guide · Sample deliverable",
+  "author": "Harbor & Pine Studio",
+  "footer": "Harbor & Pine Studio",
+  "sampleBadge": "Sample guide · fictional client data",
+  "contentDir": "content",
+  "outputDir": "output",
+  "template": "templates/page.html",
+  "stylesheet": "styles/styles.css",
+  "printBrand": "Harbor & Pine Studio",
+  "printNote": "Fictional sample guide built with the Markdown Batch Converter. Names, dates, prices and policies are illustrative only.",
+  "pdf": {
+    "enabled": true,
+    "fileName": "harbor-and-pine-welcome-guide.pdf",
+    "subtitle": "Client Welcome Guide"
+  }
+}

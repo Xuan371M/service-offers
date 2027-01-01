@@ -1,0 +1,7 @@
+AP Aging — 2026-11 (fictional)
+SAMPLE DATA — Fictional client Cedarline Analytics Inc. (fictional sample client). Not a real company, document or record.
+
+Vendor,Bill,Amount,days_past_due
+Sample Vendor A,BILL-501,4200,5
+Sample Vendor B,BILL-502,1150,31
+Sample Vendor C,BILL-503,900,0

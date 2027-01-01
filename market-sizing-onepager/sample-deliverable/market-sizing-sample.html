@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market Sizing One-Pager — Monthly Bookkeeping for Independent Full-Service Restaurants (Sample)</title>
+<style>
+  @page { size: Letter; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9e5dc; }
+  body { font-family: "Segoe UI", -apple-system, Arial, sans-serif; color: #1f2937; line-height: 1.3; -webkit-font-smoothing: antialiased; }
+  .sheet { width: 8.5in; height: 11in; margin: 0 auto; background: #ffffff; padding: 0.3in 0.4in 0.24in; position: relative; overflow: hidden; }
+  .sample-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #fef3c7; color: #78350f; border: 1px solid #f5d68a; border-radius: 4px; padding: 3px 8px; font-size: 6.6pt; font-weight: 700; letter-spacing: .3px; margin-bottom: 6px; }
+  .sample-bar span:last-child { font-weight: 600; letter-spacing: 0; white-space: nowrap; }
+  header.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 2px solid #0f3d3a; padding-bottom: 5px; margin-bottom: 6px; }
+  .eyebrow { font-size: 6.6pt; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 800; color: #0f766e; margin-bottom: 2px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 16.5pt; line-height: 1.1; font-weight: 600; letter-spacing: -.2px; color: #0f3d3a; }
+  .subtitle { font-size: 7.4pt; color: #5b6472; margin-top: 2px; line-height: 1.3; }
+  .meta { text-align: right; font-size: 6.7pt; color: #5b6472; line-height: 1.4; flex: none; white-space: nowrap; }
+  .meta strong { color: #1f2937; display: block; font-size: 7pt; }
+  .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 6px; }
+  .kpi { background: #f7f4ef; border: 1px solid #e4dfd5; border-radius: 5px; padding: 4px 8px; }
+  .kpi.primary { background: #0f3d3a; border-color: #0f3d3a; color: #fff; }
+  .kpi .k { font-size: 6pt; letter-spacing: .9px; text-transform: uppercase; font-weight: 800; color: #5b6472; }
+  .kpi.primary .k { color: #99f6e4; }
+  .kpi .v { font-family: Georgia, "Times New Roman", serif; font-size: 13pt; font-weight: 600; line-height: 1.12; margin-top: 1px; }
+  .kpi .s { font-size: 6.3pt; color: #5b6472; line-height: 1.3; margin-top: 1px; }
+  .kpi.primary .s { color: #cfe9e4; }
+  section { margin-bottom: 5px; }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size: 9.4pt; font-weight: 600; color: #0f3d3a; margin-bottom: 2.5px; display: flex; align-items: baseline; gap: 5px; }
+  h2 .n { display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 12px; border-radius: 50%; background: #0f766e; color: #fff; font-family: "Segoe UI", Arial, sans-serif; font-size: 6.2pt; font-weight: 800; flex: none; transform: translateY(-1px); }
+  p { font-size: 7pt; color: #374151; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .box { background: #fbfaf7; border: 1px solid #e4dfd5; border-radius: 5px; padding: 4px 7px; }
+  .box h3 { font-size: 6.3pt; letter-spacing: .8px; text-transform: uppercase; font-weight: 800; color: #0f766e; margin-bottom: 2px; }
+  .box p, .box li { font-size: 6.7pt; color: #374151; line-height: 1.32; }
+  .box ul { margin-left: 9px; display: grid; gap: 1px; }
+  table { width: 100%; border-collapse: collapse; font-size: 6.7pt; line-height: 1.28; }
+  th, td { text-align: left; padding: 2px 4px; border-bottom: 1px solid #e4dfd5; vertical-align: top; }
+  th { background: #f1ede5; font-size: 5.9pt; letter-spacing: .4px; text-transform: uppercase; color: #5b6472; font-weight: 800; }
+  td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  tr.total td { font-weight: 700; background: #e8f3f1; border-top: 1.2px solid #0f3d3a; border-bottom: none; }
+  tr.sub td { font-weight: 600; }
+  .src { color: #5b6472; font-size: 6.1pt; }
+  .sensitivity td, .sensitivity th { text-align: center; padding: 2.5px 4px; }
+  .sensitivity td:first-child, .sensitivity th:first-child { text-align: left; font-weight: 600; }
+  .sensitivity td.base { background: #0f3d3a; color: #fff; font-weight: 700; }
+  .axis { font-size: 6pt; color: #5b6472; font-weight: 600; margin-top: 2px; }
+  .note { background: #fdf4e5; border-left: 2.5px solid #b45309; border-radius: 0 4px 4px 0; padding: 4px 7px; font-size: 6.6pt; line-height: 1.32; color: #5c3805; margin-top: 4px; }
+  .caveats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 14px; }
+  .caveats li { font-size: 6.5pt; color: #374151; line-height: 1.3; margin-left: 9px; }
+  .sources { border-top: 1px solid #e4dfd5; padding-top: 3px; margin-top: 4px; }
+  .sources h3 { font-size: 6.2pt; letter-spacing: .8px; text-transform: uppercase; font-weight: 800; color: #5b6472; margin-bottom: 1px; }
+  .sources ol { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 14px; }
+  .sources li { font-size: 5.8pt; color: #5b6472; line-height: 1.28; margin-left: 9px; }
+  .sources a { color: #0f3d3a; text-decoration: none; word-break: break-all; }
+  .footer { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-top: 4px; font-size: 5.9pt; color: #6b7280; border-top: 1px solid #e4dfd5; padding-top: 3px; }
+  .footer span:last-child { white-space: nowrap; flex: none; }
+  @media print {
+    html, body { background: #fff; }
+    .sheet { margin: 0; box-shadow: none; }
+  }
+  @media screen and (max-width: 760px) {
+    .sheet { width: 100%; height: auto; min-height: 0; padding: 16px 14px; overflow: visible; }
+    header.top, .cols { display: block; }
+    .meta { text-align: left; margin-top: 5px; white-space: normal; }
+    .kpi-row, .caveats, .sources ol { grid-template-columns: 1fr; }
+    .box + .box { margin-top: 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="sample-bar">
+    <span>SAMPLE DELIVERABLE · FICTIONAL CLIENT &amp; ILLUSTRATIVE ASSUMPTIONS</span>
+    <span>Official source figures checked 2026-12-31</span>
+  </div>
+
+  <header class="top">
+    <div>
+      <div class="eyebrow">Market Sizing One-Pager · U.S. Niche</div>
+      <h1>Monthly bookkeeping for independent full-service restaurants in the United States</h1>
+      <p class="subtitle">Prepared for Lime &amp; Ledger Bookkeeping (fictional sample client) to decide whether to build a restaurant-specific monthly bookkeeping package.</p>
+    </div>
+    <div class="meta">
+      <strong>Prepared 2026-12-31</strong>
+      Geography: United States<br>
+      Data vintage: 2022–2023<br>
+      Currency: USD, annual
+    </div>
+  </header>
+
+  <div class="kpi-row">
+    <div class="kpi primary">
+      <div class="k">Central estimate</div>
+      <div class="v">~$190M / yr</div>
+      <div class="s">Triangulated annual fees for monthly bookkeeping sold to U.S. independent full-service restaurants (range $130M–$270M)</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Target firms</div>
+      <div class="v">159,252</div>
+      <div class="s">U.S. employer firms in NAICS 722511 with fewer than 20 employees (SUSB 2022)</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Base-case clients</div>
+      <div class="v">39,813</div>
+      <div class="s">At an assumed 25% outsourcing penetration; $4,800 average annual fee per client</div>
+    </div>
+  </div>
+
+  <section>
+    <h2><span class="n">1</span> Market boundary</h2>
+    <div class="cols">
+      <div class="box">
+        <h3>In scope</h3>
+        <ul>
+          <li>U.S. employer firms in <strong>NAICS 722511 — Full-Service Restaurants</strong> with <strong>fewer than 20 employees</strong>, across all their establishments (a proxy for independent, owner-operated restaurants).</li>
+          <li>Annual fees paid to <strong>outside bookkeeping practices</strong> for a monthly package: bank and card reconciliation, sales and payroll support, monthly profit &amp; loss and close.</li>
+          <li>All 50 states and the District of Columbia; annual recurring revenue, not one-time setup fees.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Out of scope</h3>
+        <ul>
+          <li>Limited-service restaurants (722513), bars and taverns (722410), mobile food services (722330), caterers (722320) and drinking places.</li>
+          <li>Chains and multi-unit groups with 20 or more employees; nonemployer sole proprietors (not covered by SUSB); non-U.S. markets.</li>
+          <li>Tax preparation, payroll processing, CFO advisory, software subscriptions and one-time clean-up projects.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span> Top-down estimate with sources</h2>
+    <table>
+      <thead>
+        <tr><th>Step</th><th class="num">Figure</th><th>Source / calculation</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>A. Total U.S. full-service restaurant receipts (NAICS 722511, all employer firms)</td><td class="num">$381.80B</td><td class="src">U.S. Census Bureau, SUSB 2022, U.S. 6-digit NAICS table: $381,804,883 thousand</td></tr>
+        <tr><td>B. Receipts from firms with fewer than 20 employees</td><td class="num">$107.12B</td><td class="src">U.S. Census Bureau, SUSB 2022, detailed enterprise-size table: $107,123,367 thousand (28.06% of A)</td></tr>
+        <tr><td>C. Assumed outsourced bookkeeping spend as a share of segment revenue</td><td class="num">0.18% <span class="src">(0.12%–0.24%)</span></td><td class="src">Illustrative assumption: 25% of firms paying $4,800 ÷ $671,014 average revenue per establishment</td></tr>
+        <tr class="total"><td>D. Top-down annual market = B × C</td><td class="num">$192.8M <span class="src">($128.5M–$257.1M)</span></td><td class="src">Calculation: $107.12B × 0.18% (range at 0.12% and 0.24%)</td></tr>
+      </tbody>
+    </table>
+    <p class="src" style="margin-top:2px">Cross-check: the 2022 Economic Census reports $372.80B in receipts for NAICS 722511 (all establishments), 2.4% below the SUSB 2022 total; the size split comes directly from SUSB, so this difference does not change line B.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span> Bottom-up estimate with assumptions</h2>
+    <table>
+      <thead>
+        <tr><th>Input</th><th class="num">Low</th><th class="num">Base</th><th class="num">High</th><th>Basis</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>U.S. employer firms, NAICS 722511, fewer than 20 employees</td><td class="num">159,252</td><td class="num">159,252</td><td class="num">159,252</td><td class="src">SUSB 2022, U.S. detailed size table (held constant)</td></tr>
+        <tr><td>Share of those firms outsourcing monthly bookkeeping</td><td class="num">15%</td><td class="num">25%</td><td class="num">35%</td><td class="src">Assumption — not survey-measured</td></tr>
+        <tr class="sub"><td>Client firms = firms × penetration</td><td class="num">23,888</td><td class="num">39,813</td><td class="num">55,738</td><td class="src">Calculation</td></tr>
+        <tr><td>Average annual fee per client</td><td class="num">$3,000</td><td class="num">$4,800</td><td class="num">$7,200</td><td class="src">Assumption: $250 / $400 / $600 per month</td></tr>
+        <tr class="total"><td>Bottom-up annual market = clients × fee</td><td class="num">$71.7M</td><td class="num">$191.1M</td><td class="num">$401.3M</td><td class="src">Calculation</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span> Range and sensitivity table</h2>
+    <div class="cols" style="grid-template-columns:1.25fr .75fr; gap:7px">
+      <div>
+        <table class="sensitivity">
+          <thead>
+            <tr><th>Penetration ↓ / annual fee →</th><th class="num">$3,000</th><th class="num">$4,800</th><th class="num">$7,200</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>15% of 159,252 firms</td><td>$71.7M</td><td>$114.7M</td><td>$172.0M</td></tr>
+            <tr><td>25% of 159,252 firms</td><td>$119.4M</td><td class="base">$191.1M</td><td>$286.7M</td></tr>
+            <tr><td>35% of 159,252 firms</td><td>$167.2M</td><td>$267.5M</td><td>$401.3M</td></tr>
+          </tbody>
+        </table>
+        <p class="axis">Each cell = 159,252 firms × penetration × annual fee. Base case shaded.</p>
+      </div>
+      <div class="box">
+        <h3>Top-down band</h3>
+        <p><strong>$128.5M–$257.1M</strong> (0.12% / 0.18% / 0.24% of $107.12B independent-segment receipts).</p>
+        <p><strong>Triangulated core range: $130M–$270M / yr; central estimate ~$190M.</strong> The bottom-up extremes ($72M–$401M) show how quickly the estimate moves with penetration and fee assumptions.</p>
+      </div>
+    </div>
+    <div class="note"><strong>What this means for the offer:</strong> winning 0.5% of the 39,813 base-case client firms is about 199 restaurant clients and roughly $0.96M in annual fees at $4,800 per client — a real opportunity, but one that needs a focused, verifiable niche offer. Validate the 25% penetration and $4,800 fee assumptions with 10–15 owner interviews before committing to pricing.</div>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span> Caveats and confidence notes</h2>
+    <ul class="caveats">
+      <li><strong>Confidence: medium-low.</strong> Firm counts and receipts are official Census figures; the 25% outsource penetration and $4,800 average annual fee are illustrative, not survey-measured, which is why a range is shown.</li>
+      <li><strong>Data vintage.</strong> SUSB 2022 is the latest detailed enterprise-size table at write time (checked 2026-12-31). BLS QCEW 2023 shows 262,155 private establishments and 5,331,268 employees in NAICS 722511 (2022 SUSB: 257,282), so the 2022 base does not look overstated — but it is not a 2026 receipt update.</li>
+      <li><strong>Employer firms only.</strong> Nonemployer sole proprietors and restaurants without payroll are excluded, so the true number of independent restaurants is higher than 159,252.</li>
+      <li><strong>Size proxy.</strong> "Fewer than 20 employees" includes some small multi-unit groups and excludes some independent restaurants with 20 or more employees.</li>
+      <li><strong>Not everyone buys.</strong> Many restaurants use DIY software, in-house staff or CPA firms; the penetration and fee range is plausible but not a survey result.</li>
+      <li><strong>Scope limit.</strong> This sizes annual bookkeeping fees only, not tax preparation, payroll processing, advisory or software revenue. Not financial, legal or tax advice — validate with customer interviews before pricing decisions.</li>
+    </ul>
+  </section>
+
+  <div class="sources">
+    <h3>Sources (all checked 2026-12-31)</h3>
+    <ol>
+      <li>U.S. Census Bureau, SUSB 2022, <em>U.S. &amp; states detailed sizes</em> (release 2025-04-10): U.S., NAICS 722511, enterprise size &lt;20 employees — 159,252 firms, 159,644 establishments, 1,087,163 employees, annual payroll $30,466,720k, receipts $107,123,367k. <a href="https://www2.census.gov/programs-surveys/susb/tables/2022/us_state_naics_detailedsizes_2022.xlsx">us_state_naics_detailedsizes_2022.xlsx</a></li>
+      <li>U.S. Census Bureau, SUSB 2022, <em>6-digit NAICS by enterprise receipts size</em>: U.S., NAICS 722511 total — 224,680 firms, 257,282 establishments, annual payroll $140,091,983k, receipts $381,804,883k. <a href="https://www2.census.gov/programs-surveys/susb/tables/2022/us_6digitnaics_rcptsize_2022.xlsx">us_6digitnaics_rcptsize_2022.xlsx</a></li>
+      <li>U.S. Census Bureau, 2022 Economic Census, EC2200BASIC, U.S., NAICS 722511 (all establishments): 224,403 firms, 254,201 establishments, receipts $372,803,601k, payroll $128,316,838k. <a href="https://www2.census.gov/programs-surveys/economic-census/data/2022/sector00/EC2200BASIC.zip">EC2200BASIC.zip</a></li>
+      <li>U.S. Bureau of Labor Statistics, QCEW 2023 annual averages, private ownership, U.S. total, NAICS 722511: 262,155 establishments, 5,331,268 employees, total annual wages $158,462,581,696, average annual pay $29,723. <a href="https://data.bls.gov/cew/data/api/2023/a/industry/722511.csv">data.bls.gov/cew/data/api/2023/a/industry/722511.csv</a></li>
+      <li>U.S. Census Bureau, SUSB 2022, NAICS 541219 Other Accounting Services (all U.S. firms): 45,390 firms, 46,452 establishments, 247,793 employees, annual payroll $13,673,541k, receipts $28,969,536k — delivery-cost benchmark ($623,645 average receipts per establishment). <a href="https://www2.census.gov/programs-surveys/susb/tables/2022/us_6digitnaics_rcptsize_2022.xlsx">us_6digitnaics_rcptsize_2022.xlsx</a></li>
+    </ol>
+  </div>
+
+  <div class="footer">
+    <span>Sample deliverable for a fictional client (Lime &amp; Ledger Bookkeeping). Estimates from public Census/BLS tables and clearly labelled assumptions; not a forecast or guarantee.</span>
+    <span>Page 1 of 1</span>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+Open Source Inventory — 2026-11 (fictional)
+SAMPLE DATA — Fictional client Cedarline Analytics Inc. (fictional sample client). Not a real company, document or record.
+
+component,version,license
+sample-chart-lib,1.2.0,MIT
+sample-date-util,0.9.1,Apache-2.0
+sample-queue,3.4.2,BSD-3-Clause

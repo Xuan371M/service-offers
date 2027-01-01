@@ -1,0 +1,168 @@
+{
+  "name": "Sample convention \u2014 client folders sorted by client and document type",
+  "filename_template": "{date}_{client}_{type}_{description}{ext}",
+  "date_format": "%Y-%m-%d",
+  "numeric_date_order": "mdy",
+  "sort_folders": [
+    "client",
+    "type"
+  ],
+  "missing_date": "mtime",
+  "destination_root": "sample-output",
+  "unassigned_client": "Unassigned",
+  "default_type": "other",
+  "default_description": "document",
+  "max_description_length": 40,
+  "recursive": true,
+  "duplicate_policy": "skip",
+  "conflict_suffix": "__{n}",
+  "protected_prefixes": [
+    "_",
+    "~$"
+  ],
+  "protected_dirs": [
+    "protected",
+    "_archive"
+  ],
+  "system_files": [
+    "Thumbs.db",
+    "desktop.ini",
+    ".DS_Store"
+  ],
+  "clients": [
+    {
+      "name": "Northwind Cafe",
+      "aliases": [
+        "Northwind Cafe",
+        "northwind",
+        "nw cafe"
+      ]
+    },
+    {
+      "name": "Harbor Studio",
+      "aliases": [
+        "Harbor Studio",
+        "harbor",
+        "harbor studio"
+      ]
+    },
+    {
+      "name": "Maple & Main",
+      "aliases": [
+        "Maple & Main",
+        "maple and main",
+        "maple main",
+        "maple"
+      ]
+    },
+    {
+      "name": "Dr. Chen Clinic",
+      "aliases": [
+        "Dr. Chen Clinic",
+        "dr chen",
+        "chen clinic",
+        "chen"
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "invoice",
+      "keywords": [
+        "invoice",
+        "inv",
+        "bill"
+      ],
+      "extensions": []
+    },
+    {
+      "name": "contract",
+      "keywords": [
+        "contract",
+        "agreement",
+        "msa",
+        "nda"
+      ],
+      "extensions": []
+    },
+    {
+      "name": "receipt",
+      "keywords": [
+        "receipt",
+        "rcpt"
+      ],
+      "extensions": []
+    },
+    {
+      "name": "scan",
+      "keywords": [
+        "scan",
+        "scanned"
+      ],
+      "extensions": []
+    },
+    {
+      "name": "report",
+      "keywords": [
+        "report",
+        "summary",
+        "analysis"
+      ],
+      "extensions": []
+    },
+    {
+      "name": "presentation",
+      "keywords": [
+        "presentation",
+        "slides",
+        "deck",
+        "pitch"
+      ],
+      "extensions": [
+        "pptx",
+        "ppt",
+        "key",
+        "odp"
+      ]
+    },
+    {
+      "name": "spreadsheet",
+      "keywords": [
+        "spreadsheet",
+        "budget",
+        "tracker",
+        "forecast"
+      ],
+      "extensions": [
+        "xlsx",
+        "xls",
+        "csv",
+        "ods"
+      ]
+    },
+    {
+      "name": "photo",
+      "keywords": [
+        "photo",
+        "image",
+        "img",
+        "logo"
+      ],
+      "extensions": [
+        "jpg",
+        "jpeg",
+        "png",
+        "gif",
+        "heic",
+        "webp",
+        "tif",
+        "tiff"
+      ]
+    },
+    {
+      "name": "other",
+      "keywords": [],
+      "extensions": []
+    }
+  ]
+}
