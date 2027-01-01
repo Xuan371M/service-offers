@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cash Flow Forecast Spreadsheet Build | Fieldnote</title>
+<meta name="description" content="Fixed-price 12-month cash flow forecast workbook built from your revenue and expense categories, with Best/Base/Worst scenario toggles, dashboard summary and runway calculation.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://xuan371m.github.io/service-offers/cash-flow-forecast-spreadsheet/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1c24'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' text-anchor='middle' fill='%235fc7b8'%3EF%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fieldnote Services">
+<meta property="og:title" content="Cash Flow Forecast Spreadsheet Build | Fieldnote">
+<meta property="og:description" content="Fixed-price 12-month cash flow forecast workbook built from your revenue and expense categories, with Best/Base/Worst scenario toggles, dashboard summary and runway calculation.">
+<meta property="og:url" content="https://xuan371m.github.io/service-offers/cash-flow-forecast-spreadsheet/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cash Flow Forecast Spreadsheet Build | Fieldnote">
+<meta name="twitter:description" content="Fixed-price 12-month cash flow forecast workbook built from your revenue and expense categories, with Best/Base/Worst scenario toggles, dashboard summary and runway calculation.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Cash Flow Forecast Spreadsheet Build | Fieldnote", "serviceType": "Cash Flow Forecast Spreadsheet Build", "description": "Fixed-price 12-month cash flow forecast workbook built from your revenue and expense categories, with Best/Base/Worst scenario toggles, dashboard summary and runway calculation.", "url": "https://xuan371m.github.io/service-offers/cash-flow-forecast-spreadsheet/", "areaServed": {"@type": "Country", "name": "Canada"}, "provider": {"@type": "Organization", "name": "Fieldnote Services", "url": "https://xuan371m.github.io/service-offers/", "email": "user.taken.371@gmail.com"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://xuan371m.github.io/service-offers/cash-flow-forecast-spreadsheet/"}}</script>
+
+<style>
+  :root {
+    --ink: #1f2937;
+    --muted: #5b6472;
+    --teal: #0f766e;
+    --teal-dark: #115e59;
+    --teal-soft: #ccfbf1;
+    --paper: #f7f4ef;
+    --card: #ffffff;
+    --line: #e2dcd0;
+    --amber: #92400e;
+    --amber-soft: #fef3c7;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  a { color: var(--teal-dark); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  header.site { padding: 20px 0; }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .brand { font-weight: 800; letter-spacing: 3px; font-size: 13px; color: var(--teal); text-decoration: none; }
+  nav.top { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; font-weight: 600; }
+  nav.top a { color: var(--ink); text-decoration: none; }
+  nav.top a:hover { color: var(--teal); }
+  .hero { padding: 42px 0 34px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 42px; align-items: center; }
+  .eyebrow { font-size: 12px; letter-spacing: 2.2px; text-transform: uppercase; font-weight: 800; color: var(--teal); margin: 0 0 12px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 46px; line-height: 1.08; margin: 0 0 16px; font-weight: 600; letter-spacing: -0.5px; }
+  .lede { font-size: 18.5px; color: var(--muted); margin: 0 0 22px; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 24px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; border: 1.5px solid var(--ink); background: var(--ink); color: #fff; }
+  .btn:hover { opacity: .9; }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .btn.teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .fine { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .sheet-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 55px rgba(15, 23, 42, .14); padding: 20px 22px; }
+  .sheet-bar { display: flex; gap: 6px; margin-bottom: 12px; }
+  .sheet-bar span { width: 9px; height: 9px; border-radius: 50%; background: #d6d3cd; }
+  .sheet-title { font-family: Georgia, "Times New Roman", serif; font-size: 20px; line-height: 1.2; margin: 0 0 2px; }
+  .sheet-meta { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+  .mini-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .mini-table th { text-align: left; font-size: 9.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); font-weight: 800; padding: 5px 6px; border-bottom: 1px solid #e5e7eb; }
+  .mini-table td { padding: 6px 6px; border-bottom: 1px solid #f1f3f5; font-variant-numeric: tabular-nums; }
+  .mini-table th:not(:first-child), .mini-table td:not(:first-child) { text-align: right; }
+  .mini-table tr:last-child td { border-bottom: none; }
+  .mini-table td.neg { color: #991b1b; font-weight: 700; }
+  .mini-table tr.highlight td { background: #f4faf8; font-weight: 700; }
+  .mini-kpis { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .mini-stat { background: #f4faf8; border: 1px solid #cfe9e4; border-radius: 10px; padding: 8px 10px; }
+  .mini-stat .k { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); font-weight: 800; }
+  .mini-stat .v { font-family: Georgia, serif; font-size: 18px; font-weight: 600; color: var(--teal-dark); }
+  .mini-stat.warn { background: var(--amber-soft); border-color: #f1d99b; }
+  .mini-stat.warn .v { color: var(--amber); font-size: 14px; font-family: inherit; font-weight: 700; }
+  .sample-tag { display: inline-block; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; font-weight: 800; color: var(--muted); background: #f1ede5; border-radius: 999px; padding: 2px 8px; margin-bottom: 10px; }
+  section { padding: 34px 0; }
+  section.alt { background: #fffdf9; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size: 31px; line-height: 1.18; margin: 0 0 12px; font-weight: 600; }
+  .section-intro { color: var(--muted); max-width: 700px; margin: 0 0 22px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .problem-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .problem-list li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; font-size: 14.5px; }
+  .problem-list strong { color: var(--ink); }
+  .deliverables { display: grid; gap: 12px; }
+  .deliverable { display: grid; grid-template-columns: 38px 1fr; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .num { width: 30px; height: 30px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  .deliverable h3 { margin: 0 0 4px; font-size: 17px; }
+  .deliverable p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .step .k { font-size: 11px; letter-spacing: 1.5px; font-weight: 800; color: var(--teal); text-transform: uppercase; }
+  .step h3 { font-size: 16px; margin: 6px 0; }
+  .step p { margin: 0; color: var(--muted); font-size: 14px; }
+  .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+  .tier { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; }
+  .tier.featured { border: 2px solid var(--teal); box-shadow: 0 18px 40px rgba(15, 118, 110, .14); }
+  .tier .name { font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 800; color: var(--teal); }
+  .tier .price { font-family: Georgia, "Times New Roman", serif; font-size: 38px; font-weight: 600; margin: 8px 0 2px; }
+  .tier .price small { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .tier .turn { font-size: 13px; color: var(--muted); margin: 0 0 14px; font-weight: 600; }
+  .tier ul { margin: 0 0 18px; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; color: #374151; }
+  .tier .btn { margin-top: auto; width: 100%; }
+  .badge { display: inline-block; background: var(--teal-soft); color: var(--teal-dark); font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; width: fit-content; }
+  .note-box { background: var(--amber-soft); border-radius: 12px; padding: 14px 16px; font-size: 14px; color: #78350f; margin-top: 18px; }
+  details.faq { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+  details.faq summary { cursor: pointer; font-weight: 700; font-size: 15.5px; }
+  details.faq p { margin: 10px 0 0; color: var(--muted); font-size: 14.5px; }
+  .contact-card { background: var(--ink); color: #fff; border-radius: 20px; padding: 32px 34px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 26px; align-items: center; }
+  .contact-card h2 { color: #fff; }
+  .contact-card p { color: #d1d5db; margin: 0 0 16px; }
+  .contact-card .btn { background: #fff; color: var(--ink); border-color: #fff; }
+  .contact-card .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
+  .contact-lines { font-size: 14px; color: #d1d5db; line-height: 1.8; word-break: break-word; }
+  .contact-lines strong { color: #fff; }
+  footer.site { padding: 26px 0 40px; color: var(--muted); font-size: 13px; }
+  footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer.site p { margin: 0; max-width: 640px; }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 22px; }
+    h1 { font-size: 36px; }
+    h2 { font-size: 27px; }
+    .grid-2, .grid-3, .pricing, .process, .contact-card { grid-template-columns: 1fr; }
+    .contact-card { padding: 24px 22px; }
+  }
+  @media (max-width: 420px) {
+    h1 { font-size: 31px; }
+    .btn { width: 100%; }
+    .cta-row { flex-direction: column; align-items: stretch; }
+    .sheet-card { padding: 16px; }
+    .mini-kpis { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">FIELDNOTE · CASH FLOW FORECASTS</a>
+    <nav class="top" aria-label="Page sections">
+      <a href="#deliverables">What you get</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">12-month cash flow forecast build</p>
+        <h1>See next year's cash before you commit to it.</h1>
+        <p class="lede">A fixed-price, formula-driven Excel workbook built from your revenue and expense categories. Flip between Best, Base and Worst scenarios, watch opening and closing balances update, and read your burn rate and runway on one dashboard.</p>
+        <div class="cta-row">
+          <a class="btn teal" href="mailto:user.taken.371@gmail.com?subject=Cash%20flow%20forecast%20build">Request a fixed quote</a>
+          <a class="btn ghost" href="https://xuan371m.github.io/service-offers/cash-flow-forecast-spreadsheet/sample-deliverable/cash-flow-forecast-sample.xlsx">View the sample workbook</a>
+        </div>
+        <p class="fine">Fixed fee $250–$900 per model · 5–10 business days · One-time purchase, no subscription. The sample uses fictional data.</p>
+      </div>
+      <div class="sheet-card" aria-label="Sample dashboard preview with fictional data">
+        <span class="sample-tag">Sample data — fictional studio</span>
+        <div class="sheet-bar"><span></span><span></span><span></span></div>
+        <p class="sheet-title">Cash Flow Dashboard</p>
+        <p class="sheet-meta">Harbor &amp; Pine Studio (sample) · Scenario: Base · Jan 2027 – Dec 2027</p>
+        <table class="mini-table">
+          <thead>
+            <tr><th>Scenario</th><th>Net cash flow</th><th>Ending cash</th><th>Runway</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Best</td><td>$94,355</td><td>$136,355</td><td>Positive</td></tr>
+            <tr class="highlight"><td>Base</td><td>$36,100</td><td>$78,100</td><td>Positive</td></tr>
+            <tr><td>Worst</td><td class="neg">-$50,380</td><td class="neg">-$8,380</td><td>10.0 mo</td></tr>
+          </tbody>
+        </table>
+        <div class="mini-kpis">
+          <div class="mini-stat"><div class="k">Base net</div><div class="v">$36,100</div></div>
+          <div class="mini-stat"><div class="k">Base ending cash</div><div class="v">$78,100</div></div>
+          <div class="mini-stat warn"><div class="k">Worst runway</div><div class="v">10.0 months</div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="alt" id="problem">
+    <div class="wrap">
+      <p class="eyebrow">The problem</p>
+      <h2>A cash forecast should answer questions, not create more of them.</h2>
+      <p class="section-intro">Most small businesses can tell you this month's bank balance. Few can tell you what it will look like in July if sales slip 20% or a big client pays a month late.</p>
+      <ul class="problem-list">
+        <li><strong>Revenue and expenses live in different places.</strong> A spreadsheet for invoices, another for costs and a mental note about upcoming bills makes it hard to see net cash for a month.</li>
+        <li><strong>One scenario is not a plan.</strong> A single "best guess" hides the months where cash gets tight. You need to see the downside before it happens.</li>
+        <li><strong>Runway is guesswork.</strong> "About six months" is not useful when you are deciding whether to hire, sign a lease or take on a contractor.</li>
+        <li><strong>Templates are generic.</strong> A pre-made forecast with someone else's categories means rebuilding the rows before you can trust a single number.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="deliverables">
+    <div class="wrap">
+      <p class="eyebrow">What you get</p>
+      <h2>One workbook, five connected sheets.</h2>
+      <p class="section-intro">Built from your categories and assumptions, with blue input cells and live formulas everywhere else. Works in Microsoft Excel, LibreOffice Calc, Apple Numbers and Google Sheets (import).</p>
+      <div class="deliverables">
+        <div class="deliverable"><div class="num">1</div><div><h3>Inputs &amp; Scenarios</h3><p>Client name, forecast start month, opening cash balance, minimum cash buffer, an Active scenario dropdown (Best / Base / Worst), editable revenue and expense factors, and 12 months of base amounts for your inflow and outflow categories.</p></div></div>
+        <div class="deliverable"><div class="num">2</div><div><h3>Monthly Forecast</h3><p>Scenario-adjusted inflows and outflows by category, total inflows, total outflows, net cash flow, opening balance, closing balance, cumulative net cash flow, buffer headroom and a month-by-month buffer status flag.</p></div></div>
+        <div class="deliverable"><div class="num">3</div><div><h3>Scenario Comparison</h3><p>Three complete 12-month blocks (Best, Base, Worst) applying each scenario's factors to the same base amounts, each with annual totals, ending cash, lowest closing balance and runway.</p></div></div>
+        <div class="deliverable"><div class="num">4</div><div><h3>Dashboard</h3><p>Active-scenario KPIs (annual inflows and outflows, net cash flow, ending cash, lowest closing balance and its month, months below buffer, average monthly net, burn rate and runway), a three-scenario comparison table and monthly closing balances by scenario.</p></div></div>
+        <div class="deliverable"><div class="num">5</div><div><h3>Instructions &amp; worked example</h3><p>Sheet map, step-by-step usage, every formula defined in plain language, a worked January–February example you can check by hand, assumptions, limitations and a plain-language not-advice note.</p></div></div>
+      </div>
+      <div class="note-box"><strong>Deliverables at handover:</strong> the `.xlsx` workbook, a one-page Dashboard PDF proof, a short README (sheet map, how to edit inputs, assumptions, limitations) and a walkthrough call or recorded walkthrough.</div>
+    </div>
+  </section>
+
+  <section class="alt" id="process">
+    <div class="wrap">
+      <p class="eyebrow">Process</p>
+      <h2>From intake to handover in four clear stages.</h2>
+      <div class="process">
+        <div class="step"><div class="k">Stage 1</div><h3>Intake &amp; category map</h3><p>You send your categories, monthly base amounts, opening balance, cash buffer and the Best/Base/Worst factors you want to test. We confirm scope and send a fixed proposal.</p></div>
+        <div class="step"><div class="k">Stage 2</div><h3>Workbook build</h3><p>We build your Inputs, Monthly Forecast, Scenario Comparison, Dashboard and Instructions sheets from the tested template, using your category names and numbers.</p></div>
+        <div class="step"><div class="k">Stage 3</div><h3>Verification</h3><p>We recalculate the workbook in LibreOffice, compare cached and recalculated values, switch the scenario dropdown through Best/Base/Worst, check hand-computed totals, and render the Dashboard PDF for a visual check.</p></div>
+        <div class="step"><div class="k">Stage 4</div><h3>Handover</h3><p>You receive the workbook, Dashboard PDF proof, short README and a walkthrough. Included revision rounds cover fixes within the agreed scope.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <p class="eyebrow">Pricing</p>
+      <h2>Fixed price per forecast model.</h2>
+      <p class="section-intro">Quoted in writing from your intake form before any payment. A 50% deposit starts the work; the balance is due before final files are released.</p>
+      <div class="pricing">
+        <div class="tier">
+          <div class="name">Essential</div>
+          <div class="price">$250</div>
+          <p class="turn">5 business days · 1 revision round</p>
+          <ul>
+            <li>Up to 4 inflow and 6 outflow categories</li>
+            <li>12-month Monthly Forecast with opening, net and closing balances</li>
+            <li>Best / Base / Worst scenario toggle</li>
+            <li>Dashboard KPIs with runway calculation</li>
+            <li>Instructions with worked example</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/6oUfZi73jgzPfVW2VG3ZM1y">Pay $250 now — Essential</a><br><a class="deposit-link" href="https://buy.stripe.com/fZu3cw4Vb4R7256dAk3ZM1z" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $125</a>
+        </div>
+        <div class="tier featured">
+          <div class="badge">Most complete standard scope</div>
+          <div class="name">Standard</div>
+          <div class="price">$550</div>
+          <p class="turn">7 business days · 2 revision rounds</p>
+          <ul>
+            <li>Everything in Essential, up to 8 inflow and 10 outflow categories</li>
+            <li>Full Scenario Comparison sheet (three 12-month blocks)</li>
+            <li>Cash buffer headroom and month-by-month status flags</li>
+            <li>Monthly closing balances by scenario on the Dashboard</li>
+            <li>Dashboard PDF proof</li>
+          </ul>
+          <a class="btn teal" href="https://buy.stripe.com/3cI4gAevL2IZcJKcwg3ZM1A">Pay $550 now — Standard</a><br><a class="deposit-link" href="https://buy.stripe.com/14AaEY5ZfabrbFG67S3ZM1B" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $275</a>
+        </div>
+        <div class="tier">
+          <div class="name">Custom</div>
+          <div class="price">$900</div>
+          <p class="turn">10 business days · 3 revision rounds</p>
+          <ul>
+            <li>Everything in Standard, up to 12 inflow and 12 outflow categories</li>
+            <li>Up to 3 business units or cost centres</li>
+            <li>Consolidated multi-unit dashboard</li>
+            <li>Custom KPI rows and per-unit scenario factors</li>
+            <li>Walkthrough call</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/5kQ5kE5ZferH4de1RC3ZM1C">Pay $900 now — Custom</a><br><a class="deposit-link" href="https://buy.stripe.com/28E00k3R7bfv5hicwg3ZM1D" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $450</a>
+        </div>
+      </div>
+      <div class="note-box">Prices are in US dollars and exclude payment-processor fees. Larger category lists or extra business units are quoted individually before work begins. Rush delivery is available only when capacity allows, confirmed in writing first.</div>
+    </div>
+  </section>
+
+  <section class="alt" id="faq">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions before you send your numbers.</h2>
+      <details class="faq" open>
+        <summary>Do I need Microsoft Excel?</summary>
+        <p>The workbook is built for desktop Microsoft Excel and LibreOffice Calc. It also imports into Google Sheets and opens in Apple Numbers on a best-effort basis; heavy formatting or the dropdown may render differently in those apps.</p>
+      </details>
+      <details class="faq">
+        <summary>How are the Best, Base and Worst scenarios calculated?</summary>
+        <p>Each scenario has a revenue factor and an expense factor that you agree up front (for example Best 115% / 95%, Base 100% / 100%, Worst 80% / 110%). The factors multiply every monthly category amount, and the Scenario Comparison sheet shows all three side by side. You can change the factors at any time on the Inputs sheet.</p>
+      </details>
+      <details class="faq">
+        <summary>How is runway calculated?</summary>
+        <p>Runway uses the 12-month net cash flow: average monthly net cash flow = annual net ÷ 12. If that average is negative, monthly burn = the average outflow and runway = opening cash balance ÷ monthly burn. If the forecast is positive on average, runway shows "Cash-flow positive". It is a simple planning estimate, not a guarantee.</p>
+      </details>
+      <details class="faq">
+        <summary>Can you include taxes, loans or owner draws?</summary>
+        <p>You can add them as outflow categories with monthly amounts (for example "Owner pay" or "Loan repayment"). The workbook does not calculate income tax, sales tax, loan amortisation or depreciation automatically — it forecasts the cash amounts you enter. For tax and accounting advice, speak with a qualified professional.</p>
+      </details>
+      <details class="faq">
+        <summary>What do you need from me to start?</summary>
+        <p>The completed intake form: your inflow and outflow categories, 12 monthly base amounts for each, opening cash balance, minimum cash buffer, forecast start month, and the scenario factors you want. If you do not have all of it yet, we can confirm gaps on a short call.</p>
+      </details>
+      <details class="faq">
+        <summary>What if I need changes after delivery?</summary>
+        <p>Each tier includes a set number of revision rounds for fixes within the agreed scope during the 14 days after the first proof. New categories within your tier limit, factor changes and label or layout tweaks are covered. New business units or a different forecast structure are quoted separately.</p>
+      </details>
+      <details class="faq">
+        <summary>Is my financial data kept private?</summary>
+        <p>Yes. Your category amounts and business details are used only to build your workbook, are not published as a portfolio piece without written permission, and are deleted on request after the revision window. The public sample uses a fictional studio.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <p class="eyebrow" style="color:#99f6e4">Next step</p>
+          <h2>Send your categories and get a fixed quote.</h2>
+          <p>Email the intake details or ask a question. You will get a written proposal with scope, price, turnaround and revision rounds before any payment is due. A 50% deposit via the deposit link under your tier starts the build.</p>
+          <div class="cta-row">
+            <a class="btn" href="mailto:user.taken.371@gmail.com?subject=Cash%20flow%20forecast%20build%20—%20quote%20request">Email user.taken.371@gmail.com</a>
+            <span class="btn ghost"><a href="https://buy.stripe.com/fZu3cw4Vb4R7256dAk3ZM1z">Pay 50% deposit — Essential $125</a> · <a href="https://buy.stripe.com/14AaEY5ZfabrbFG67S3ZM1B">Pay 50% deposit — Standard $275</a> · <a href="https://buy.stripe.com/28E00k3R7bfv5hicwg3ZM1D">Pay 50% deposit — Custom $450</a></span>
+          </div>
+        </div>
+        <div class="contact-lines">
+          <p><strong>Contact:</strong> user.taken.371@gmail.com</p>
+          <p><strong>Payment / invoice link:</strong> use the Stripe tier buttons above</p>
+          <p><strong>Offer page:</strong> https://xuan371m.github.io/service-offers/cash-flow-forecast-spreadsheet/</p>
+          <p><strong>Sample workbook:</strong> https://xuan371m.github.io/service-offers/cash-flow-forecast-spreadsheet/sample-deliverable/cash-flow-forecast-sample.xlsx</p>
+          <p>No accounts or subscriptions are created on this page. Payment is processed securely by Stripe and questions go to user.taken.371@gmail.com.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><strong>Fieldnote · Cash Flow Forecast Spreadsheet Build.</strong> Fixed-price Excel forecasting service. The workbook is a planning tool, not accounting, tax, legal or financial advice; confirm assumptions with a qualified professional. Sample data in the preview is fictional.</p>
+    <p><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+</body>
+</html>

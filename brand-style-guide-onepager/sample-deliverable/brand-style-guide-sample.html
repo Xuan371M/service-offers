@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand Style Guide One-Pager — Larkspur Coffee Roasters (Sample)</title>
+<meta name="description" content="Fictional sample brand style guide one-pager for Larkspur Coffee Roasters: logo usage and clear space, color palette with hex and RGB values, typography hierarchy and fallbacks, voice and tone, and visual do and don't examples.">
+<style>
+  :root {
+    --indigo: #2F3A8F;
+    --espresso: #2B2118;
+    --oat: #F6F0E6;
+    --cream: #FFFBF4;
+    --honey: #D89A3D;
+    --sage: #6F8F6A;
+    --line: #DDD4C4;
+    --muted: #6B5E50;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: #E7E1D5; }
+  body { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: var(--espresso); -webkit-font-smoothing: antialiased; }
+  .page { width: 8.5in; height: 11in; background: var(--oat); margin: 20px auto; padding: 0.3in 0.32in 0.24in; box-shadow: 0 18px 50px rgba(43, 33, 24, .18); overflow: hidden; display: flex; flex-direction: column; gap: 9px; position: relative; }
+  .masthead { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 2.5px solid var(--indigo); padding-bottom: 8px; }
+  .sample-flag { display: inline-block; background: var(--honey); color: var(--espresso); font-size: 8.5px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; margin-bottom: 5px; }
+  .masthead h1 { font-family: "Fraunces", Georgia, "Times New Roman", serif; font-size: 27px; line-height: 1.05; letter-spacing: -0.4px; color: var(--indigo); font-weight: 600; }
+  .masthead .client { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .masthead .client strong { color: var(--espresso); }
+  .mast-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .mast-right .meta { font-size: 8.5px; letter-spacing: 0.5px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .grid-top { grid-template-columns: 0.94fr 1.06fr; }
+  .grid-mid { grid-template-columns: 1.02fr 0.98fr; }
+  .panel { background: var(--cream); border: 1px solid var(--line); border-radius: 11px; padding: 10px 12px; min-width: 0; }
+  .panel h2 { font-family: "Fraunces", Georgia, "Times New Roman", serif; font-size: 14px; line-height: 1.15; color: var(--indigo); font-weight: 600; display: flex; align-items: center; gap: 6px; margin-bottom: 7px; }
+  .panel h2 .num { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 50%; background: var(--indigo); color: var(--cream); font-family: "Inter", Arial, sans-serif; font-size: 9px; font-weight: 800; flex: none; }
+  .sub { font-size: 8.5px; color: var(--muted); line-height: 1.4; }
+  .rule-list { list-style: none; display: grid; gap: 3.5px; font-size: 9.2px; line-height: 1.38; }
+  .rule-list li { padding-left: 11px; position: relative; }
+  .rule-list li::before { content: ""; position: absolute; left: 0; top: 4px; width: 5px; height: 5px; border-radius: 50%; background: var(--honey); }
+  .rule-list strong { color: var(--indigo); }
+  .logo-stage { background: var(--oat); border: 1px dashed var(--indigo); border-radius: 8px; padding: 12px 14px 10px; display: flex; align-items: center; justify-content: center; position: relative; margin-bottom: 6px; }
+  .logo-stage svg { height: 50px; width: auto; display: block; }
+  .clear-label { position: absolute; font-size: 8px; font-weight: 800; color: var(--indigo); background: var(--cream); padding: 0 3px; }
+  .clear-label.top { top: 3px; left: 50%; transform: translateX(-50%); }
+  .clear-label.side { left: 5px; top: 50%; transform: translateY(-50%); }
+  .clear-label.right { right: 5px; top: 50%; transform: translateY(-50%); }
+  .clear-label.bottom { bottom: 2px; left: 50%; transform: translateX(-50%); }
+  .palette { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .swatch { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: grid; grid-template-columns: 34px 1fr; min-width: 0; }
+  .swatch .chip { min-height: 46px; }
+  .swatch .info { padding: 4px 7px 5px; background: var(--cream); min-width: 0; }
+  .swatch .name { font-size: 9.4px; font-weight: 800; color: var(--espresso); line-height: 1.2; }
+  .swatch .hex { font-size: 8.6px; font-weight: 700; color: var(--indigo); font-variant-numeric: tabular-nums; letter-spacing: 0.2px; }
+  .swatch .rgb { font-size: 8.1px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .swatch .use { font-size: 7.9px; color: var(--muted); line-height: 1.28; margin-top: 1px; }
+  .ratio-note { margin-top: 6px; font-size: 8.2px; line-height: 1.38; color: var(--muted); border-top: 1px solid var(--line); padding-top: 5px; }
+  .ratio-note strong { color: var(--espresso); }
+  .ratio-note .pass { color: #256B3A; font-weight: 800; }
+  .ratio-note .limited { color: #92400E; font-weight: 800; }
+  table.type { width: 100%; border-collapse: collapse; font-size: 8.7px; line-height: 1.32; }
+  table.type th { text-align: left; font-size: 7.5px; letter-spacing: 0.7px; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding: 0 4px 3px 0; font-weight: 800; }
+  table.type td { padding: 3.5px 4px 3.5px 0; border-bottom: 1px solid #EDE6DA; vertical-align: top; }
+  table.type tr:last-child td { border-bottom: none; }
+  table.type td.role { font-weight: 800; color: var(--indigo); white-space: nowrap; }
+  table.type td.fb { color: var(--muted); font-size: 8.1px; }
+  .type-sample { margin-top: 6px; padding: 6px 8px; background: var(--oat); border-radius: 8px; display: grid; gap: 1px; }
+  .type-sample .t1 { font-family: "Fraunces", Georgia, serif; font-size: 17px; font-weight: 600; color: var(--indigo); line-height: 1.1; }
+  .type-sample .t2 { font-size: 10px; font-weight: 700; color: var(--espresso); }
+  .type-sample .t3 { font-size: 8px; letter-spacing: 1.1px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .voice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 6px; }
+  .trait { background: var(--oat); border-radius: 7px; padding: 4px 7px; }
+  .trait .t { font-size: 8.9px; font-weight: 800; color: var(--indigo); }
+  .trait .d { font-size: 7.9px; color: var(--muted); line-height: 1.3; }
+  table.dodont { width: 100%; border-collapse: collapse; font-size: 8.1px; line-height: 1.32; }
+  table.dodont th { text-align: left; font-size: 7.3px; letter-spacing: 0.7px; text-transform: uppercase; padding: 2px 5px; font-weight: 800; }
+  table.dodont th.do { color: #256B3A; background: #E4F2E6; border-radius: 5px 0 0 0; }
+  table.dodont th.dont { color: #9B1C1C; background: #FBE9E7; border-radius: 0 5px 0 0; }
+  table.dodont td { padding: 3.5px 5px; border-bottom: 1px solid #EDE6DA; vertical-align: top; }
+  table.dodont td.ctx { font-weight: 800; color: var(--espresso); white-space: nowrap; font-size: 7.8px; }
+  table.dodont tr:last-child td { border-bottom: none; }
+  .words { margin-top: 5px; font-size: 8px; line-height: 1.35; color: var(--muted); }
+  .words strong { color: var(--espresso); }
+  .visual-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+  .tile { border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--cream); }
+  .tile .stage { height: 72px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .tile .stage svg { height: 34px; width: auto; display: block; }
+  .tile .cap { padding: 4px 7px 5px; font-size: 7.8px; line-height: 1.3; color: var(--muted); border-top: 1px solid var(--line); }
+  .tile .cap b { display: block; font-size: 8.4px; letter-spacing: 0.4px; text-transform: uppercase; margin-bottom: 1px; }
+  .tile.do .cap b { color: #256B3A; }
+  .tile.dont .cap b { color: #9B1C1C; }
+  .tile.do .stage { background: var(--oat); }
+  .tile .clear-box { border: 1px dashed var(--indigo); padding: 6px 10px; border-radius: 4px; }
+  .tile .clear-box svg { height: 26px; }
+  .tile .stretch svg { transform: scaleX(1.55); height: 26px; }
+  .tile .rotate svg { transform: rotate(-10deg); height: 26px; filter: drop-shadow(2px 2px 0 rgba(0,0,0,.35)); }
+  .tile .reverse-stage { background: var(--indigo); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .tile .busy-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(45deg, #B9A58C 0 7px, #8E7A60 7px 14px, #D8C7B0 14px 21px); }
+  .tile .x { position: absolute; font-size: 7px; font-weight: 800; color: var(--indigo); }
+  footer.foot { display: flex; justify-content: space-between; gap: 14px; align-items: center; border-top: 1px solid var(--line); padding-top: 6px; font-size: 7.6px; color: var(--muted); line-height: 1.35; }
+  footer.foot strong { color: var(--espresso); }
+  @media print {
+    @page { size: letter; margin: 0; }
+    html { background: #fff; }
+    .page { margin: 0; box-shadow: none; }
+  }
+  @media screen and (max-width: 900px) {
+    .page { width: 100%; height: auto; margin: 0; padding: 18px; }
+    .grid-2, .grid-top, .grid-mid, .visual-grid, .palette { grid-template-columns: 1fr; }
+    .masthead { flex-direction: column; align-items: flex-start; }
+    .mast-right { align-items: flex-start; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div>
+      <div class="sample-flag">Sample · Fictional brand for portfolio use</div>
+      <h1>Brand Style Guide — One-Pager</h1>
+      <div class="client"><strong>Larkspur Coffee Roasters</strong> · Cedar Hollow, OR · fictional sample brand</div>
+    </div>
+    <div class="mast-right">
+      <svg viewBox="0 0 430 100" width="196" height="46" role="img" aria-label="Larkspur Coffee Roasters sample logo">
+        <rect x="0" y="14" width="72" height="72" rx="18" fill="#2F3A8F"/>
+        <g fill="#FFFBF4">
+          <ellipse cx="36" cy="30" rx="8" ry="11"/><ellipse cx="24.5" cy="41" rx="7.5" ry="9.5" transform="rotate(-38 24.5 41)"/><ellipse cx="47.5" cy="41" rx="7.5" ry="9.5" transform="rotate(38 47.5 41)"/>
+          <rect x="34.9" y="49" width="2.2" height="23" rx="1.1"/><path d="M37 63c8-2 12-6 14-12-8 0-12 4-14 12z"/><path d="M35 70c-7-2-11-6-13-11 7 0 11 4 13 11z"/>
+        </g>
+        <text x="90" y="52" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="700" letter-spacing="2.4" fill="#2F3A8F">LARKSPUR</text>
+        <text x="92" y="73" font-family="Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="4.3" fill="#2B2118">COFFEE ROASTERS</text>
+      </svg>
+      <div class="meta">v1.0 · Sample prepared December 31, 2026</div>
+    </div>
+  </header>
+
+  <div class="grid-2 grid-top">
+    <section class="panel" aria-labelledby="logo-heading">
+      <h2 id="logo-heading"><span class="num">1</span>Logo usage &amp; clear space</h2>
+      <div class="logo-stage">
+        <span class="clear-label top">x</span><span class="clear-label side">x</span><span class="clear-label right">x</span><span class="clear-label bottom">x</span>
+        <svg viewBox="0 0 430 100" role="img" aria-label="Primary horizontal lockup with clear space">
+          <rect x="0" y="14" width="72" height="72" rx="18" fill="#2F3A8F"/>
+          <g fill="#FFFBF4">
+            <ellipse cx="36" cy="30" rx="8" ry="11"/><ellipse cx="24.5" cy="41" rx="7.5" ry="9.5" transform="rotate(-38 24.5 41)"/><ellipse cx="47.5" cy="41" rx="7.5" ry="9.5" transform="rotate(38 47.5 41)"/>
+            <rect x="34.9" y="49" width="2.2" height="23" rx="1.1"/><path d="M37 63c8-2 12-6 14-12-8 0-12 4-14 12z"/><path d="M35 70c-7-2-11-6-13-11 7 0 11 4 13 11z"/>
+          </g>
+          <text x="90" y="52" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="700" letter-spacing="2.4" fill="#2F3A8F">LARKSPUR</text>
+          <text x="92" y="73" font-family="Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="4.3" fill="#2B2118">COFFEE ROASTERS</text>
+        </svg>
+      </div>
+      <ul class="rule-list">
+        <li><strong>Clear space:</strong> keep at least <strong>x</strong> on all sides of the lockup, where x is the cap height of the wordmark (24 px in the primary digital lockup). Nothing enters this zone.</li>
+        <li><strong>Minimum size:</strong> horizontal lockup 120 px wide on screen / 28 mm in print; mark only 16 px for favicons and social avatars.</li>
+        <li><strong>Approved lockups:</strong> horizontal (primary), stacked (square spaces), mark only (avatar/favicon). Use the supplied SVG files — never retype or redraw the wordmark.</li>
+        <li><strong>Approved color:</strong> Larkspur Indigo on Oat Milk or Steam Cream; reverse (Steam Cream) on Larkspur Indigo or Roast Espresso. On photography, place the logo on a solid Steam Cream panel.</li>
+      </ul>
+    </section>
+
+    <section class="panel" aria-labelledby="palette-heading">
+      <h2 id="palette-heading"><span class="num">2</span>Color palette</h2>
+      <div class="palette">
+        <div class="swatch"><div class="chip" style="background:#2F3A8F"></div><div class="info"><div class="name">Larkspur Indigo</div><div class="hex">HEX #2F3A8F</div><div class="rgb">RGB 47, 58, 143</div><div class="use">Headlines, logo, links, primary UI</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#2B2118"></div><div class="info"><div class="name">Roast Espresso</div><div class="hex">HEX #2B2118</div><div class="rgb">RGB 43, 33, 24</div><div class="use">Body text and dark surfaces</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#F6F0E6"></div><div class="info"><div class="name">Oat Milk</div><div class="hex">HEX #F6F0E6</div><div class="rgb">RGB 246, 240, 230</div><div class="use">Default page background</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#FFFBF4"></div><div class="info"><div class="name">Steam Cream</div><div class="hex">HEX #FFFBF4</div><div class="rgb">RGB 255, 251, 244</div><div class="use">Cards, panels, reverse logo</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#D89A3D"></div><div class="info"><div class="name">Honey Accent</div><div class="hex">HEX #D89A3D</div><div class="rgb">RGB 216, 154, 61</div><div class="use">Small accents, tags, highlights</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#6F8F6A"></div><div class="info"><div class="name">Sage Leaf</div><div class="hex">HEX #6F8F6A</div><div class="rgb">RGB 111, 143, 106</div><div class="use">Supporting graphics and charts</div></div></div>
+      </div>
+      <div class="ratio-note">
+        <strong>Balance:</strong> 60% Oat Milk / Steam Cream · 30% Indigo / Espresso · 10% Honey / Sage. <strong>Contrast (WCAG 2.1):</strong>
+        Espresso on Oat Milk 13.89:1 <span class="pass">AA</span> · Indigo on Oat Milk 8.73:1 <span class="pass">AA</span> · Steam Cream on Indigo 9.59:1 <span class="pass">AA</span> · Espresso on Honey 6.46:1 <span class="pass">AA</span> · Espresso on Sage 4.36:1 <span class="limited">large text / UI only</span> · Steam Cream on Honey 2.36:1 <span class="limited">do not use for text</span>.
+      </div>
+    </section>
+  </div>
+
+  <div class="grid-2 grid-mid">
+    <section class="panel" aria-labelledby="type-heading">
+      <h2 id="type-heading"><span class="num">3</span>Typography hierarchy &amp; fallbacks</h2>
+      <table class="type">
+        <thead><tr><th>Role</th><th>Typeface</th><th>Size / leading</th><th>Fallback stack</th></tr></thead>
+        <tbody>
+          <tr><td class="role">Display / H1</td><td>Fraunces 600</td><td>40 px / 1.05, -0.5 px</td><td class="fb">Georgia, "Times New Roman", serif</td></tr>
+          <tr><td class="role">Section / H2</td><td>Fraunces 600</td><td>24 px / 1.15</td><td class="fb">Georgia, "Times New Roman", serif</td></tr>
+          <tr><td class="role">Subhead / H3</td><td>Inter 600</td><td>17 px / 1.3</td><td class="fb">-apple-system, "Segoe UI", Roboto, Arial, sans-serif</td></tr>
+          <tr><td class="role">Body</td><td>Inter 400</td><td>15 px / 1.55, 60–75 char lines</td><td class="fb">-apple-system, "Segoe UI", Roboto, Arial, sans-serif</td></tr>
+          <tr><td class="role">Label / eyebrow</td><td>Inter 700</td><td>10.5 px caps, 1.2 px tracking</td><td class="fb">-apple-system, "Segoe UI", Roboto, Arial, sans-serif</td></tr>
+          <tr><td class="role">Data / caption</td><td>Inter 400</td><td>11–12 px / 1.4, tabular figures</td><td class="fb">-apple-system, "Segoe UI", Roboto, Arial, sans-serif</td></tr>
+        </tbody>
+      </table>
+      <div class="type-sample">
+        <div class="t1">Roasted Tuesday and Friday.</div>
+        <div class="t2">Small batches, dated bags, no guesswork.</div>
+        <div class="t3">Cedar Hollow · Oregon · Est. 2026</div>
+      </div>
+      <p class="sub" style="margin-top:5px">Use only these two typefaces. Headlines are sentence case; never set paragraphs in all caps. Minimum body size: 15 px web / 9 pt print. Fraunces and Inter are open-source (SIL OFL); if they are not installed, the guide and templates render in the documented fallbacks.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="voice-heading">
+      <h2 id="voice-heading"><span class="num">4</span>Voice &amp; tone</h2>
+      <div class="voice-grid">
+        <div class="trait"><div class="t">Warm</div><div class="d">Like a barista who remembers your order — friendly, never familiar to a fault.</div></div>
+        <div class="trait"><div class="t">Plain-spoken</div><div class="d">Short words, concrete details. Explain origin and roast simply.</div></div>
+        <div class="trait"><div class="t">Craft-proud</div><div class="d">Specific about process and dates. Confident, never smug or preachy.</div></div>
+        <div class="trait"><div class="t">Calm</div><div class="d">No hype, no fake urgency, no exclamation-mark pileups.</div></div>
+      </div>
+      <table class="dodont">
+        <thead><tr><th>Context</th><th class="do">Do say</th><th class="dont">Don't say</th></tr></thead>
+        <tbody>
+          <tr><td class="ctx">Packaging</td><td>Roasted Tuesday and Friday in Cedar Hollow. Best within 6 weeks.</td><td>Artisanal micro-batch perfection crafted with passion.</td></tr>
+          <tr><td class="ctx">Website</td><td>Tell us how you brew and we'll help you pick a roast.</td><td>Unlock your ultimate coffee journey today!</td></tr>
+          <tr><td class="ctx">Social</td><td>New lot just landed: a washed Ethiopian with peach and black tea notes.</td><td>LAST CHANCE!! Don't miss out — order NOW!</td></tr>
+          <tr><td class="ctx">Service reply</td><td>Sorry your bag arrived late — we shipped a replacement today.</td><td>Unfortunately your experience did not meet our standards of excellence.</td></tr>
+        </tbody>
+      </table>
+      <div class="words"><strong>Words we use:</strong> fresh, small batch, roast date, brew, notes, neighborhood. <strong>Words we avoid:</strong> artisan, curated, game-changer, obsessed, hack, "guaranteed best".</div>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="visual-heading">
+    <h2 id="visual-heading"><span class="num">5</span>Visual do &amp; don't examples</h2>
+    <div class="visual-grid">
+      <div class="tile do">
+        <div class="stage">
+          <div class="clear-box">
+            <svg viewBox="0 0 430 100" role="img" aria-label="Logo with clear space — correct">
+              <rect x="0" y="14" width="72" height="72" rx="18" fill="#2F3A8F"/>
+              <g fill="#FFFBF4"><ellipse cx="36" cy="30" rx="8" ry="11"/><ellipse cx="24.5" cy="41" rx="7.5" ry="9.5" transform="rotate(-38 24.5 41)"/><ellipse cx="47.5" cy="41" rx="7.5" ry="9.5" transform="rotate(38 47.5 41)"/><rect x="34.9" y="49" width="2.2" height="23" rx="1.1"/><path d="M37 63c8-2 12-6 14-12-8 0-12 4-14 12z"/><path d="M35 70c-7-2-11-6-13-11 7 0 11 4 13 11z"/></g>
+              <text x="90" y="52" font-family="Georgia, serif" font-size="31" font-weight="700" letter-spacing="2.4" fill="#2F3A8F">LARKSPUR</text>
+              <text x="92" y="73" font-family="Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="4.3" fill="#2B2118">COFFEE ROASTERS</text>
+            </svg>
+          </div>
+        </div>
+        <div class="cap"><b>Do — clear space</b>Keep at least x on every side; the logo sits on a calm, solid background.</div>
+      </div>
+      <div class="tile dont">
+        <div class="stage">
+          <div class="stretch">
+            <svg viewBox="0 0 430 100" role="img" aria-label="Stretched logo — incorrect">
+              <rect x="0" y="14" width="72" height="72" rx="18" fill="#2F3A8F"/>
+              <g fill="#FFFBF4"><ellipse cx="36" cy="30" rx="8" ry="11"/><ellipse cx="24.5" cy="41" rx="7.5" ry="9.5" transform="rotate(-38 24.5 41)"/><ellipse cx="47.5" cy="41" rx="7.5" ry="9.5" transform="rotate(38 47.5 41)"/><rect x="34.9" y="49" width="2.2" height="23" rx="1.1"/><path d="M37 63c8-2 12-6 14-12-8 0-12 4-14 12z"/><path d="M35 70c-7-2-11-6-13-11 7 0 11 4 13 11z"/></g>
+              <text x="90" y="52" font-family="Georgia, serif" font-size="31" font-weight="700" letter-spacing="2.4" fill="#2F3A8F">LARKSPUR</text>
+              <text x="92" y="73" font-family="Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="4.3" fill="#2B2118">COFFEE ROASTERS</text>
+            </svg>
+          </div>
+        </div>
+        <div class="cap"><b>Don't — stretch or squash</b>Scale proportionally only; never change the lockup's aspect ratio.</div>
+      </div>
+      <div class="tile do">
+        <div class="stage">
+          <div class="reverse-stage">
+            <svg viewBox="0 0 430 100" role="img" aria-label="Reverse logo on indigo — correct">
+              <rect x="0" y="14" width="72" height="72" rx="18" fill="#FFFBF4"/>
+              <g fill="#2F3A8F"><ellipse cx="36" cy="30" rx="8" ry="11"/><ellipse cx="24.5" cy="41" rx="7.5" ry="9.5" transform="rotate(-38 24.5 41)"/><ellipse cx="47.5" cy="41" rx="7.5" ry="9.5" transform="rotate(38 47.5 41)"/><rect x="34.9" y="49" width="2.2" height="23" rx="1.1"/><path d="M37 63c8-2 12-6 14-12-8 0-12 4-14 12z"/><path d="M35 70c-7-2-11-6-13-11 7 0 11 4 13 11z"/></g>
+              <text x="90" y="52" font-family="Georgia, serif" font-size="31" font-weight="700" letter-spacing="2.4" fill="#FFFBF4">LARKSPUR</text>
+              <text x="92" y="73" font-family="Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="4.3" fill="#F6F0E6">COFFEE ROASTERS</text>
+            </svg>
+          </div>
+        </div>
+        <div class="cap"><b>Do — approved reverse</b>Use the supplied reverse SVG on Larkspur Indigo or Roast Espresso.</div>
+      </div>
+      <div class="tile dont">
+        <div class="stage">
+          <div class="busy-stage">
+            <div class="rotate">
+              <svg viewBox="0 0 430 100" role="img" aria-label="Rotated recolored logo on busy background — incorrect">
+                <rect x="0" y="14" width="72" height="72" rx="18" fill="#D89A3D"/>
+                <g fill="#2B2118"><ellipse cx="36" cy="30" rx="8" ry="11"/><ellipse cx="24.5" cy="41" rx="7.5" ry="9.5" transform="rotate(-38 24.5 41)"/><ellipse cx="47.5" cy="41" rx="7.5" ry="9.5" transform="rotate(38 47.5 41)"/><rect x="34.9" y="49" width="2.2" height="23" rx="1.1"/><path d="M37 63c8-2 12-6 14-12-8 0-12 4-14 12z"/><path d="M35 70c-7-2-11-6-13-11 7 0 11 4 13 11z"/></g>
+                <text x="90" y="52" font-family="Georgia, serif" font-size="31" font-weight="700" letter-spacing="2.4" fill="#D89A3D">LARKSPUR</text>
+                <text x="92" y="73" font-family="Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="4.3" fill="#2B2118">COFFEE ROASTERS</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="cap"><b>Don't — recolor, rotate, busy backgrounds</b>No off-palette colors, rotation, shadows or patterned photo backgrounds.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span><strong>Sample deliverable:</strong> Larkspur Coffee Roasters is a fictional brand created for portfolio demonstration. All names, colors, copy and examples are invented; no real client, testimonial or result is represented.</span>
+    <span>Brand Style Guide One-Pager · Sample v1.0 · Page 1 of 1</span>
+  </footer>
+</div>
+</body>
+</html>

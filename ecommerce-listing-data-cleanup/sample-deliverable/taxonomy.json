@@ -1,0 +1,106 @@
+{
+  "sample_data_notice": "Fictional sample taxonomy for the Fern & Field Home Goods sample catalog. Replace with the client's approved categories and attribute lists before running on a real export.",
+  "categories": [
+    {
+      "id": "home-living/kitchen-dining/drinkware",
+      "path": "Home & Living > Kitchen & Dining > Drinkware",
+      "aliases": ["Drinkware", "drinkware", "Mugs", "mugs", "Tumblers", "tumblers", "Drinkware > Tumblers", "espresso cups", "Kitchen > Mugs", "cups"]
+    },
+    {
+      "id": "home-living/kitchen-dining/serveware",
+      "path": "Home & Living > Kitchen & Dining > Serveware",
+      "aliases": ["Serveware", "serveware", "Serveware > Platters", "platters", "Serveware > Boards", "boards", "Serveware > Bowls", "bowls", "Kitchen > Serveware"]
+    },
+    {
+      "id": "home-living/kitchen-dining/cookware",
+      "path": "Home & Living > Kitchen & Dining > Cookware",
+      "aliases": ["Cookware", "cookware", "Cookware > Baking Dishes", "Baking Dishes", "baking dishes", "Kitchen > Cookware"]
+    },
+    {
+      "id": "home-living/bedding/throw-blankets",
+      "path": "Home & Living > Bedding > Throw Blankets",
+      "aliases": ["Blankets", "blankets", "Throw Blankets", "throw blankets", "Bedding > Throws", "throws", "Blankets > Throws"]
+    },
+    {
+      "id": "home-living/bedding/pillows",
+      "path": "Home & Living > Bedding > Pillows",
+      "aliases": ["Pillows", "pillows", "Bedding > Pillows", "pillow covers", "Pillow Covers"]
+    },
+    {
+      "id": "home-living/bath/towels",
+      "path": "Home & Living > Bath > Towels",
+      "aliases": ["Towels", "towels", "Bath Towels", "bath towels", "bath", "Bath", "hand towels", "Hand Towels"]
+    },
+    {
+      "id": "home-living/decor/candles",
+      "path": "Home & Living > Decor > Candles",
+      "aliases": ["Candles", "candles", "Home Decor > Candles", "Taper Candles", "taper candles", "Decor > Candles"]
+    },
+    {
+      "id": "home-living/decor/vases",
+      "path": "Home & Living > Decor > Vases",
+      "aliases": ["Vases", "vases", "vase", "Home Decor > Vases", "Decor > Vases"]
+    },
+    {
+      "id": "home-living/storage/baskets",
+      "path": "Home & Living > Storage > Baskets",
+      "aliases": ["Baskets", "baskets", "Storage > Baskets", "storage baskets", "storage", "Storage", "Storage Bins"]
+    },
+    {
+      "id": "home-living/tabletop/table-linens",
+      "path": "Home & Living > Tabletop > Table Linens",
+      "aliases": ["Table Linens", "table linens", "napkins", "Napkins", "table runners", "Table Runners", "Placemats", "placemats", "Linens"]
+    },
+    {
+      "id": "outdoor/garden/planters",
+      "path": "Outdoor > Garden > Planters",
+      "aliases": ["Planters", "planters", "garden planters", "Outdoor > Garden > Planters", "Garden > Planters", "Plant Stands"]
+    }
+  ],
+  "attributes": {
+    "size": {
+      "8 oz": ["8 oz", "8oz", "8 OZ", "8 fl oz"],
+      "12 oz": ["12 oz", "12oz", "12 OZ"],
+      "16 oz": ["16 oz", "16oz", "16 OZ"],
+      "4 oz": ["4 oz", "4oz", "4 OZ"],
+      "Small": ["Small", "small", "sm", "S"],
+      "Medium": ["Medium", "medium", "med", "M"],
+      "Large": ["Large", "large", "lg", "L"],
+      "Set of 2": ["Set of 2", "set of 2", "2-pack", "2 pack", "pair"],
+      "Set of 4": ["Set of 4", "set of 4", "4-pack", "4 pack"]
+    },
+    "color": {
+      "Charcoal": ["Charcoal", "charcoal", "charcoal grey", "Charcoal Grey", "charcoal gray", "Charcoal Gray", "grey", "gray"],
+      "Ivory": ["Ivory", "ivory", "off white", "off-white", "Off White", "Off-White", "cream"],
+      "Navy": ["Navy", "navy", "navy blue", "Navy Blue"],
+      "Sage": ["Sage", "sage", "sage green", "Sage Green"],
+      "Terracotta": ["Terracotta", "terracotta"],
+      "Natural": ["Natural", "natural"],
+      "Oatmeal": ["Oatmeal", "oatmeal", "oat"],
+      "Blush": ["Blush", "blush", "blush pink", "Blush Pink"],
+      "Clear": ["Clear", "clear"]
+    },
+    "material": {
+      "Ceramic": ["Ceramic", "ceramic"],
+      "Stoneware": ["Stoneware", "stoneware", "stone ware", "Stone ware"],
+      "Cotton": ["Cotton", "cotton", "organic cotton", "Organic cotton"],
+      "Linen": ["Linen", "linen"],
+      "Bamboo": ["Bamboo", "bamboo"],
+      "Glass": ["Glass", "glass"],
+      "Recycled PET": ["Recycled PET", "recycled pet", "rPET", "RPET"],
+      "Wool": ["Wool", "wool", "wool blend", "Wool blend"],
+      "Jute": ["Jute", "jute"],
+      "Stainless Steel": ["Stainless Steel", "stainless steel"],
+      "Soy Wax": ["Soy Wax", "soy wax"],
+      "Beeswax": ["Beeswax", "beeswax"]
+    },
+    "status": {
+      "active": ["active", "Active", "ACTIVE"],
+      "draft": ["draft", "Draft", "DRAFT"],
+      "archived": ["archived", "Archived", "ARCHIVED"]
+    },
+    "currency": {
+      "USD": ["USD", "usd", "Usd", "$"]
+    }
+  }
+}

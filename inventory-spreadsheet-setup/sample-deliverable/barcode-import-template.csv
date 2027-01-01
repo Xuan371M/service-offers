@@ -1,0 +1,13 @@
+Barcode,SKU,Description,Location,UOM,Reorder Point
+200100100011,CC-1001,"Amber Jar Candle — Cedar & Smoke, 8 oz",LOC-01,Each,24
+200100200028,CC-1002,"Amber Jar Candle — Fig & Bergamot, 8 oz",LOC-01,Each,24
+200100300035,CC-1003,Travel Tin Candle — Pine Trail,LOC-02,Each,36
+200100400042,CC-1004,Speckled Stoneware Mug — Oat,LOC-01,Each,16
+200100500059,CC-1005,Speckled Stoneware Mug — Moss,LOC-01,Each,16
+200100600066,CC-1006,Small Ceramic Bud Vase — Sand,LOC-01,Each,12
+200100700073,CC-1007,Linen Tea Towel — Stripe,LOC-01,Each,20
+200100800080,CC-1008,Cotton Market Tote — Natural,LOC-01,Each,20
+200100900097,CC-1009,Recycled Notebook — A5 Dot Grid,LOC-01,Each,30
+200101000010,CC-1010,Letterpress Card Set — Botanicals,LOC-02,Pack,16
+200101100027,CC-1011,Gift Box — Weekend Retreat,LOC-02,Box,8
+200101200034,CC-1012,Gift Box — New Home,LOC-03,Box,8

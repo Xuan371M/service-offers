@@ -1,0 +1,51 @@
+row_id,name,organization,address1,address2,city,state,zip,email,phone,notes
+1,MAYA CHEN,,1418 Juniper Street,apt 4B,Denver,Colorado,80211,MAYA.CHEN@EXAMPLE.ORG,(303) 555-0142,
+2,daniel okafor,,2287 willow avenue,,boulder,Co.,80302 ,daniel.okafor@example.org,303.555.0187,
+3,Priya Raman,,905 aspen court,,Fort Collins,CO,80521,priya.raman@example.org,970-555-0113,
+4,Thomas & Ellen Whitfield,,5520 Cedar Lane,,Colorado Springs,Colorado,80907,twhitfield@example.org,719-555-0164,
+5,sofia alvarez,,3178 Maple Drive,,Lakewood,CO,80215-1234,sofia.alvarez@example.org,303-555-0198,
+6,Larkspur Community Chorale,Larkspur Community Chorale,4821 Larkspur Way,,Larkspur,CO,80118,chorale.board@example.org,303-555-0101,c/o Ruth Ellison
+7,Ruth Ellison,,610 Oak Street,,Larkspur,co,80118,ruth.ellison@example.org,303-555-0122,
+8,Marcus Bell,,774 Birch Boulevard,,Littleton,CO,80120,marcus.bell@example.org,303-555-0139,
+9,Hannah Goldberg,,1302 Pine Street,#2,Denver,CO,80218,hannah.goldberg@example.org,303-555-0155,
+10,Luis Moreno,,89 Elm Street,,Pueblo,CO,81003,luis.moreno@example.org,719-555-0171,
+11,Grace Kim,,2440 Spruce Avenue,,Aurora,CO,80014,grace.kim@example.org,303-555-0183,
+12,Samuel Adeyemi,,518 Walnut Street,,Greeley,CO,80631,samuel.adeyemi@example.org,970-555-0129,
+13,eleanor fitzgerald,,392 Chestnut Lane,,Longmont,CO,80501,eleanor.fitzgerald@example.org,303-555-0146,
+14,Raj & Anita Patel,,1625 Sycamore Drive,,Broomfield,CO,80020,rajanita.patel@example.org,303-555-0158,
+15,Claire Dubois,,77 Poplar Street,,Golden,CO,80401,claire.dubois@example.org,303-555-0175,
+16,Friends of the Larkspur Library,friends of the larkspur library,201 Main Street,,Larkspur,CO,80118,library.friends@example.org,303-555-0108,Attn: Board
+17,Owen Nakamura,,1208 River Road,,Lyons,CO,80540,owen.nakamura@example.org,303-555-0191,
+18,Isabel Torres,,456 Highland Avenue,,Brighton,CO,80601,isabel.torres@example.org,303-555-0133,
+19,Peter Novak,,3390 Sunset Boulevard,,Westminster,CO,80031,peter.novak@example.org,303-555-0147,
+20,Aisha Bello,,88 Garden Street,,Louisville,CO,80027,aisha.bello@example.org,720-555-0162,
+21,Nathan Brooks,,2105 Park Avenue,,Montrose,CO,81401,nathan.brooks@example.org,970-555-0184,
+22,Mei Lin Zhao,,1414 Willow Street,Apartment 12,Fort Collins,CO,80524,meilin.zhao@example.org,970-555-0119,
+23,Riverside Garden Club,RIVERSIDE GARDEN CLUB,730 Riverbend Drive,,Durango,CO,81301,garden.club@example.org,970-555-0105,c/o Joan Mercer
+24,Joan Mercer,,730 Riverbend Drive,,Durango,CO,81301,joan.mercer@example.org,970-555-0121,
+25,David Rosenberg,,2541 Meadow Lane,,Grand Junction,CO,81503,david.rosenberg@example.org,970-555-0136,
+26,Fatima Al-Hassan,,6110 Cedar Avenue,,Thornton,CO,80229,fatima.alhassan@example.org,303-555-0152,
+27,Ben Carter,,403 Maple Court,,Arvada,CO,80003,ben.carter@example.org,303-555-0167,
+28,St. Aidan's Episcopal Church,st. aidan's episcopal church,915 Chapel Street,,Colorado Springs,CO,80903,staidans.office@example.org,719-555-0114,Attn: Office
+29,Leila Haddad,,1712 Linden Street,,Denver,CO,80205,leila.haddad@example.org,303-555-0178,
+30,Robert & Carol Jensen,,860 Pinecrest Drive,,Evergreen,CO,80439,rc.jensen@example.org,303-555-0189,
+31,Kofi Mensah,,335 Spruce Street,Unit 5,Boulder,CO,80302,kofi.mensah@example.org,720-555-0126,
+32,Natalie Ortiz,,1023 Alder Street,,Loveland,CO,80537,natalie.ortiz@example.org,970-555-0141,
+33,andrew macleod,,4980 Birchwood Lane,,Parker,CO,80134,andrew.macleod@example.org,303-555-0153,
+34,Yuki Tanaka,,2078 Cedar Court,,Boulder,CO,80301,yuki.tanaka@example.org,303-555-0169,
+35,Miriam Cohen,,1150 Holly Street,,Denver,CO,80220,miriam.cohen@example.org,303-555-0174,
+36,Gabriel Santos,,689 Vine Street,,Fort Collins,CO,80521,gabriel.santos@example.org,970-555-0186,
+37,Olivia Bennett,,3305 Oakridge Drive,,Castle Rock,CO,80104,olivia.bennett@example.org,303-555-0192,
+38,Hassan Farouk,,148 Maple Avenue,apt. 3,Manitou Springs,CO,80829,hassan.farouk@example.org,719-555-0197,
+39,Emily Carter,,5820 Crestview Drive,,Windsor,CO,80550,emily.carter@example.org,970-555-0144,
+40,Victor Petrov,,274 Poplar Avenue,,Cañon City,CO,81212,victor.petrov@example.org,719-555-0156,
+41,Wren Holloway,,945 Aspen Lane,,Salida,CO,81201,wren.holloway@example.org,719-555-0161,
+42,Thea Lindqvist,,1128 Meadowbrook Road,,Glenwood Springs,CO,81601,thea.lindqvist@example.org,970-555-0172,
+43,Derek Palmer,,,,Denver,CO,,derek.palmer@example.org,303-555-0104,Email only — no postal address on file
+44,Iris Vandenberg,,2044 Quail Run,,Fort Collins,CO,80525,iris.vandenberg@example.org,970-555-0131,Returned mail 09/2026 — do not mail until address verified
+45,Walter Quinn,,812 Locust Street,,Pueblo,CO,81004,walter.quinn@example.org,719-555-0149,Requested no postal mail
+46,MAYA CHEN,,1418 JUNIPER STREET,apt 4b,Denver,Colorado,80211,maya.chen@example.org,(303) 555-0142,
+47,Daniel Okafor,,2287 Willow Avenue,,Boulder,CO,80302,daniel.okafor@example.org,303.555.0187,
+48,Joan Mercer,,730 Riverbend Drive,,Durango,Colorado,81301,joan.mercer@example.org,,
+49,Raj Patel,,1625 Sycamore Drive,,Broomfield,CO,80020,raj.patel@example.org,,Same household as Raj & Anita Patel
+50,N. Brooks,,2105 Park Avenue,,Montrose,CO,81401,nathan.brooks@example.org,970-555-0184,

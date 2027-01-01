@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Slow Morning Handbook — Layout Sample</title>
+<meta name="author" content="Jordan Avery">
+<style>/* Fieldnote ebook layout stylesheet — sample for the Ebook PDF Layout & Typesetting service */
+@page { size: 8.5in 11in; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; color: #1F2937; }
+body { font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif; font-size: 9.5pt; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.page { position: relative; width: 8.5in; height: 11in; overflow: hidden; background: #FFFFFF; page-break-after: always; break-after: page; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+.page-inner { position: absolute; inset: 0; padding: 0.58in 0.72in 0.46in; display: flex; flex-direction: column; }
+.page-header { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; border-bottom: 0.75pt solid #E4DFD5; padding-bottom: 3.5pt; margin-bottom: 9pt; font-size: 6.9pt; letter-spacing: .9pt; text-transform: uppercase; color: #6B7280; font-weight: 700; }
+.page-header span:last-child { text-align: right; }
+.page-body { flex: 1 1 auto; min-height: 0; }
+.page-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: baseline; border-top: 0.75pt solid #E4DFD5; padding-top: 4pt; margin-top: 6pt; font-size: 7pt; color: #6B7280; letter-spacing: .25pt; }
+
+h1, h2 { font-family: "DejaVu Serif", Georgia, "Times New Roman", serif; font-weight: 700; color: #1F2937; }
+h1 { font-size: 18.5pt; line-height: 1.15; letter-spacing: -.2pt; margin: 0 0 6pt; padding-bottom: 4pt; border-bottom: 1.4pt solid #0F766E; color: #0F3D3A; }
+.chapter-open h1 { font-size: 21pt; line-height: 1.12; margin-bottom: 8pt; padding-bottom: 5pt; border-bottom: 2pt solid #0F766E; }
+.copyright-page h1 { font-size: 17pt; }
+h2 { font-size: 11.8pt; line-height: 1.24; margin: 7pt 0 2.5pt; color: #1F2937; }
+h3 { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 9.4pt; font-weight: 700; color: #0F766E; margin: 5.5pt 0 1.5pt; }
+p { margin: 0 0 4.4pt; overflow-wrap: break-word; }
+strong { font-weight: 700; }
+em { font-style: italic; }
+a { color: #0F3D3A; text-decoration: underline; overflow-wrap: anywhere; word-break: break-word; }
+ul, ol { margin: 0 0 4.6pt 13pt; padding: 0; }
+li { margin-bottom: 1.6pt; overflow-wrap: break-word; }
+ul.checklist { list-style: none; margin-left: 0; }
+ul.checklist li { display: flex; gap: 5pt; align-items: flex-start; margin-bottom: 2.4pt; }
+.checkbox { flex: 0 0 auto; display: inline-block; width: 7.6pt; height: 7.6pt; border: 0.9pt solid #6B7280; border-radius: 1.5pt; margin-top: 2pt; }
+
+table { width: 100%; border-collapse: collapse; margin: 3pt 0 6pt; font-size: 7.8pt; line-height: 1.28; }
+th { background: #1F2937; color: #FFFFFF; text-align: left; padding: 3pt 4pt; font-weight: 700; border: 0.5pt solid #1F2937; }
+td { border: 0.5pt solid #D8D2C6; padding: 2.7pt 4pt; vertical-align: top; overflow-wrap: break-word; }
+tbody tr:nth-child(even) td { background: #FAF8F4; }
+
+.callout { background: #E8F3F1; border-left: 3pt solid #0F766E; border-radius: 0 4pt 4pt 0; padding: 5pt 8pt; margin: 5pt 0; font-size: 8.7pt; line-height: 1.38; color: #134E4A; }
+.callout p { margin: 0 0 3pt; }
+.callout p:last-child { margin-bottom: 0; }
+.callout-tip { background: #DCFCE7; border-left-color: #15803D; color: #14532D; }
+.callout-note { background: #E8F3F1; border-left-color: #0F766E; color: #134E4A; }
+.callout-caution { background: #FEF3C7; border-left-color: #B45309; color: #5C3805; }
+
+code { font-family: "DejaVu Sans Mono", "Liberation Mono", monospace; font-size: 8pt; background: #F1EDE5; padding: 0 2.5pt; border-radius: 2pt; overflow-wrap: anywhere; }
+hr { border: none; border-top: 0.75pt solid #E4DFD5; margin: 8pt 0; }
+
+.copyright-page { font-size: 8.8pt; line-height: 1.45; }
+.copyright-page p { margin-bottom: 6pt; }
+.resources-page { font-size: 8.6pt; line-height: 1.34; }
+
+/* Worksheet pages */
+.worksheet .page-body { font-size: 9pt; }
+.worksheet h2 { font-size: 11pt; margin-top: 6pt; }
+.worksheet table { font-size: 7.9pt; margin-bottom: 5pt; }
+.worksheet td { height: 17pt; }
+.worksheet th { background: #0F3D3A; border-color: #0F3D3A; }
+.worksheet td:first-child { background: #F7F4EF; font-weight: 600; color: #1F2937; }
+.worksheet tbody tr:nth-child(even) td:not(:first-child) { background: #FFFFFF; }
+.worksheet .checklist li { margin-bottom: 3pt; }
+
+/* Cover */
+.cover-page { background: #F7F4EF; }
+.cover-inner { position: absolute; inset: 0; padding: 0.85in 0.82in 0.72in; display: flex; flex-direction: column; }
+.cover-brand { font-size: 11pt; letter-spacing: 5pt; font-weight: 700; color: #0F766E; }
+.cover-rule { width: 64pt; height: 4pt; background: #0F766E; margin: 0.55in 0 0.34in; border-radius: 2pt; }
+.cover-kicker { font-size: 10.5pt; letter-spacing: 2.4pt; text-transform: uppercase; color: #0F766E; font-weight: 700; margin-bottom: 12pt; }
+.cover-title { font-family: "DejaVu Serif", Georgia, serif; font-size: 46pt; line-height: 1.04; letter-spacing: -1pt; color: #1F2937; margin: 0 0 16pt; border: none; padding: 0; }
+.cover-sub { font-family: "DejaVu Serif", Georgia, serif; font-size: 16pt; line-height: 1.35; color: #374151; margin: 0 0 14pt; max-width: 5.5in; }
+.cover-tag { font-size: 10.5pt; color: #6B7280; max-width: 5in; line-height: 1.5; }
+.cover-art { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 20pt; }
+.cover-bars { display: flex; align-items: flex-end; gap: 5pt; height: 58pt; }
+.cover-bars span { display: block; width: 7pt; border-radius: 3pt; background: #0F766E; opacity: .85; }
+.cover-bars span:nth-child(1) { height: 18pt; opacity: .35; }
+.cover-bars span:nth-child(2) { height: 34pt; opacity: .5; }
+.cover-bars span:nth-child(3) { height: 52pt; opacity: .72; }
+.cover-bars span:nth-child(4) { height: 26pt; opacity: .45; }
+.cover-bars span:nth-child(5) { height: 44pt; opacity: .65; }
+.cover-bars span:nth-child(6) { height: 58pt; }
+.cover-bars span:nth-child(7) { height: 30pt; opacity: .5; }
+.cover-bars span:nth-child(8) { height: 20pt; opacity: .38; }
+.cover-points { display: flex; flex-wrap: wrap; gap: 5pt; margin-top: 14pt; max-width: 5.2in; }
+.cover-points span { border: 0.8pt solid #0F766E; border-radius: 999pt; padding: 3pt 8pt; font-size: 8.2pt; font-weight: 700; color: #0F3D3A; background: rgba(255,255,255,.6); }
+.cover-meta { text-align: right; font-size: 9.5pt; color: #6B7280; line-height: 1.55; }
+.cover-meta strong { color: #1F2937; }
+
+/* TOC */
+.toc-intro { font-size: 9.8pt; color: #4B5563; margin-bottom: 12pt; }
+.toc-list { display: flex; flex-direction: column; gap: 2pt; }
+.toc-row { display: flex; align-items: baseline; text-decoration: none; color: #1F2937; font-family: "DejaVu Serif", Georgia, serif; font-size: 10.4pt; padding: 5pt 0; border-bottom: 0.5pt solid #EFEAE0; }
+.toc-title { flex: 0 1 auto; }
+.toc-dots { flex: 1 1 auto; border-bottom: 0.9pt dotted #9CA3AF; margin: 0 6pt 2.5pt; min-width: 12pt; }
+.toc-num { flex: 0 0 auto; font-family: "DejaVu Sans", Arial, sans-serif; font-weight: 700; color: #0F766E; font-size: 9.6pt; font-variant-numeric: tabular-nums; }
+.toc-sub { font-size: 8.6pt; color: #6B7280; margin-top: 14pt; line-height: 1.5; }
+
+/* Back cover */
+.backcover-page { background: #0F3D3A; color: #F7F4EF; }
+.backcover-inner { position: absolute; inset: 0; padding: 0.95in 0.85in 0.8in; display: flex; flex-direction: column; justify-content: space-between; }
+.backcover-brand { font-size: 11pt; letter-spacing: 5pt; font-weight: 700; color: #99F6E4; }
+.backcover-title { font-family: "DejaVu Serif", Georgia, serif; font-size: 32pt; line-height: 1.1; color: #FFFFFF; margin: 0 0 12pt; border: none; padding: 0; }
+.backcover-sub { font-family: "DejaVu Serif", Georgia, serif; font-size: 13pt; line-height: 1.4; color: #CFE9E4; max-width: 5in; margin: 0 0 18pt; }
+.backcover-meta { font-size: 9pt; line-height: 1.6; color: #CFE9E4; }
+.backcover-meta strong { color: #FFFFFF; }
+.backcover-rule { width: 56pt; height: 3pt; background: #99F6E4; border-radius: 2pt; margin-bottom: 18pt; }
+</style>
+</head>
+<body>
+<section class="page cover-page" id="page-1">
+  <div class="cover-inner">
+    <div class="cover-brand">FIELDNOTE PRESS</div>
+    <div class="cover-rule"></div>
+    <div class="cover-kicker">Layout &amp; typesetting sample</div>
+    <h1 class="cover-title">The Slow Morning Handbook</h1>
+    <div class="cover-sub">A practical guide to calmer starts, lighter routines and mornings that fit real life</div>
+    <div class="cover-tag">A worked sample for the Fieldnote Ebook PDF Layout &amp; Typesetting service. Fictional manuscript, typeset end to end.</div>
+    <div class="cover-points"><span>26 pages</span><span>4 chapters</span><span>2 worksheets</span><span>Clickable TOC</span><span>Running headers</span><span>Source files</span></div>
+    <div class="cover-art">
+      <div class="cover-bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="cover-meta"><strong>Jordan Avery</strong><br>Layout sample · Fieldnote Press · 2026</div>
+    </div>
+  </div>
+</section>
+<section class="page copyright-page" id="page-2">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>Copyright and sample notice</span></div>
+    <div class="page-body">
+<h1>Copyright and sample notice</h1>
+<p><strong>The Slow Morning Handbook</strong> — A practical guide to calmer starts, lighter routines and mornings that fit real life.</p>
+<p>First edition, December 2026. Published by Fieldnote Press.</p>
+<p>© 2026 Jordan Avery. All rights reserved.</p>
+<p><strong>License:</strong> This is a fictional sample manuscript created to demonstrate ebook layout and typesetting. The text, author name, examples and worksheets are invented for illustration and are not a real published book or a real client project. You may print the sample pages to review the layout; do not resell or redistribute them as your own.</p>
+<p><strong>Sample notice:</strong> Every name, routine, time and example in this sample — including Sam, Priya and the households described — is fictional. No statistics, testimonials, client names or outcomes are presented as real. The sample demonstrates manuscript cleanup, chapter and heading styles, a clickable table of contents, page numbers, running headers, callout styles, worksheet templates, a print-ready PDF and reproducible source files.</p>
+<p><strong>Formatting notes:</strong> Set in DejaVu Serif and DejaVu Sans, 9.6 pt body text on a 0.72 in side margin, US Letter, with running headers, footer page numbers and internal PDF links in the table of contents. The reproducible build script and manuscript source are included with this sample.</p>
+<p><strong>Disclaimer:</strong> This sample is general lifestyle content for layout demonstration only, not medical, mental health, financial or legal advice. Any real client manuscript on health, money or legal topics should include its own review and disclaimers.</p>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 2 of 26</span></div>
+  </div>
+</section>
+<section class="page toc-page" id="page-3">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>Contents</span></div>
+    <div class="page-body">
+      <h1>Contents</h1>
+      <p class="toc-intro">This layout sample follows a fictional four-chapter manuscript from opening page to back cover. The table of contents below is clickable in the PDF; page numbers match the running footers.</p>
+      <div class="toc-list"><a class="toc-row" href="#page-4"><span class="toc-title">How to use this sample</span><span class="toc-dots"></span><span class="toc-num">4</span></a>
+<a class="toc-row" href="#page-5"><span class="toc-title">Chapter 1 — Start with last night</span><span class="toc-dots"></span><span class="toc-num">5</span></a>
+<a class="toc-row" href="#page-8"><span class="toc-title">Chapter 2 — A morning you can repeat</span><span class="toc-dots"></span><span class="toc-num">8</span></a>
+<a class="toc-row" href="#page-12"><span class="toc-title">Chapter 3 — When the plan meets a bad night</span><span class="toc-dots"></span><span class="toc-num">12</span></a>
+<a class="toc-row" href="#page-15"><span class="toc-title">Chapter 4 — Building your own morning menu</span><span class="toc-dots"></span><span class="toc-num">15</span></a>
+<a class="toc-row" href="#page-19"><span class="toc-title">Callout and worksheet templates</span><span class="toc-dots"></span><span class="toc-num">19</span></a>
+<a class="toc-row" href="#page-20"><span class="toc-title">Worksheet 1 — The evening reset</span><span class="toc-dots"></span><span class="toc-num">20</span></a>
+<a class="toc-row" href="#page-22"><span class="toc-title">Worksheet 2 — Your morning menu</span><span class="toc-dots"></span><span class="toc-num">22</span></a>
+<a class="toc-row" href="#page-24"><span class="toc-title">Resources and next steps</span><span class="toc-dots"></span><span class="toc-num">24</span></a>
+<a class="toc-row" href="#page-25"><span class="toc-title">About this sample</span><span class="toc-dots"></span><span class="toc-num">25</span></a></div>
+      <p class="toc-sub">Page numbers match the running footers. Chapter, worksheet and template titles are clickable in the PDF.</p>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 3 of 26</span></div>
+  </div>
+</section>
+<section class="page chapter-open" id="page-4">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>How to use this sample</span></div>
+    <div class="page-body">
+<h1>How to use this sample</h1>
+<p>This is a worked layout sample for the Fieldnote <strong>Ebook PDF Layout &amp; Typesetting</strong> service. It shows what a finished 25–50 page ebook looks like after the manuscript has been cleaned up, styled and typeset into a print-ready PDF with reproducible source files.</p>
+<p>The sample uses a fictional manuscript, <em>The Slow Morning Handbook</em> by Jordan Avery, about building a morning routine that survives real life. Everything in it — the author, the households, the times and the examples — is invented for demonstration. Nothing here is a real client project, a real testimonial or a claim about results.</p>
+<h2>What this sample demonstrates</h2>
+<ul><li><strong>Manuscript style cleanup plan</strong> — the editorial and typographic decisions applied to the raw manuscript before layout, delivered as a separate document.</li><li><strong>Chapter and heading styles</strong> — a consistent hierarchy of part openings, section headings, subheads and body text across four chapters.</li><li><strong>Table of contents, page numbers and running headers</strong> — a clickable contents page, running headers that follow the current chapter and footer page numbers on every interior page.</li><li><strong>Callout and worksheet templates</strong> — three callout styles for tips, notes and cautions, plus two fillable worksheets with tables, checklists and review prompts.</li><li><strong>Print-ready PDF and source files</strong> — a US Letter PDF with embedded fonts and vector text, plus the Markdown manuscript, CSS stylesheet and build script used to generate it.</li></ul>
+<h2>How the pages are organized</h2>
+<p>Each chapter opens on a fresh page with a chapter number, title and short framing paragraph, then moves through two or three focused sections. Callout boxes break up longer passages without interrupting the reading flow. The two worksheets at the end can be printed as-is or adapted to a client’s topic.</p>
+<div class="callout callout-note"><p><strong>Note:</strong> This sample is a layout proof, not a finished commercial book. A real client project would use the client’s own manuscript, their verified facts and their own cover artwork or supplied images.</p></div>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 4 of 26</span></div>
+  </div>
+</section>
+<section class="page chapter-open" id="page-5">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>Chapter 1 — Start with last night</span></div>
+    <div class="page-body">
+<h1>Chapter 1 — Start with last night</h1>
+<p><em>In this chapter: why the first hour of the day is decided before it begins, the three choices worth making the night before, and a ten-minute reset that makes the morning lighter.</em></p>
+<p>Most morning advice assumes you will wake up as a slightly better version of yourself: rested, decisive and eager to exercise before sunrise. Real mornings start with whatever energy and attention are left over from the day before. That is not a character flaw. It is simply how decisions work when you are tired, rushed and already thinking about the first thing on your calendar.</p>
+<p>The practical consequence is to move a few small decisions out of the morning and into the evening. You do not need a perfect evening routine or an elaborate planner. You need three choices made while you are still calm and able to think clearly, so that the morning version of you has less to decide.</p>
+<h2>Why mornings feel harder than they are</h2>
+<p>A morning rarely fails because of one big problem. It frays through a series of tiny decisions: what to wear, what to eat, where the keys went, whether there is time to stop for coffee, which task matters first. Each decision is small on its own, but they arrive in a cluster while you are still waking up and watching the clock.</p>
+<p>When those choices are already settled, the same morning feels noticeably calmer. You still have to get up and get going, but you are executing a short plan instead of inventing one in real time. The goal of an evening reset is not to control the morning. It is to remove the friction that makes ordinary mornings feel tight.</p>
+<div class="callout callout-tip"><p><strong>Tip:</strong> Pick the one decision that causes the most morning stress for you and settle only that one tonight. A single solved friction point is more useful than a long list you will abandon by Wednesday.</p></div>
+<h2>The three decisions worth making tonight</h2>
+<p>Three choices cover most of the morning friction for most people. First, decide <strong>what you will wear</strong> and put it where you will get dressed. Second, decide <strong>what you will eat for breakfast</strong> and make sure the ingredients are where they need to be. Third, decide <strong>what goes out the door with you</strong> — bag, keys, badge, lunch, water bottle, forms, laptop — and place it by the door.</p>
+<p>Each decision takes under a minute once it becomes a habit. The payoff is that the first twenty minutes of the morning no longer require judgment. You can move through them on autopilot while your attention comes back online.</p>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 5 of 26</span></div>
+  </div>
+</section>
+<section class="page" id="page-6">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>Chapter 1 — Start with last night</span></div>
+    <div class="page-body">
+<h2>A ten-minute evening reset</h2>
+<p>The reset does not need to be a formal ritual. It is a short sequence you run at the end of the day, ideally before you sit down to relax, so that you are not getting up again to hunt for a charger or a permission slip.</p>
+<ol><li><strong>Check tomorrow’s first commitment.</strong> Look at the calendar for the first appointment, school drop-off or call. Write the departure time on a sticky note or in your phone.</li><li><strong>Lay out clothes.</strong> Set out the full outfit, including socks and shoes. If the weather is uncertain, put an umbrella or jacket by the door too.</li><li><strong>Set up breakfast.</strong> Put the bowl, spoon, coffee filter or lunch container where you will see it first. Move anything that needs defrosting to the fridge.</li><li><strong>Pack the launch pile.</strong> Put bag, keys, wallet, badge, forms and anything else going out the door in one place. If you use a launch tray or a hook by the door, this step takes seconds.</li><li><strong>Write the first task.</strong> Leave one short note with the single thing you want to do first after you are up. It can be as small as &quot;open the curtains and fill the kettle&quot;.</li></ol>
+<p>Keep the reset visible for the first week. A checklist on the fridge or inside a cabinet door works better than an app you forget to open.</p>
+<h2>Example: Sam’s Tuesday reset</h2>
+<p>Sam, a fictional parent of two school-age children, used to start every weekday by searching for a missing shoe and deciding whether there was time to make breakfast. The morning usually ended with someone upset and Sam arriving at work already behind.</p>
+<p>Sam tried a shorter version of the reset: at 8:30 p.m., after the children were in bed, Sam spent ten minutes on the same three decisions. Clothes went on the chair, breakfast bowls went on the table, and bags, keys and school forms went into a plastic tray by the door. The note on the kettle said &quot;start the kettle, then wake the kids&quot;.</p>
+<p>The morning did not become magical. The children still needed reminders and the bus still came at the same time. But the cluster of small decisions was gone, and Sam stopped starting the day with a search. The reset became the part of the routine Sam protected most.</p>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 6 of 26</span></div>
+  </div>
+</section>
+<section class="page" id="page-7">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>Chapter 1 — Start with last night</span></div>
+    <div class="page-body">
+<h2>When evenings go sideways</h2>
+<p>Some evenings will not cooperate. A late meeting, a sick child, a missed train or simply exhaustion can wipe out the ten-minute reset. The useful response is to have a smaller fallback version rather than treating the whole system as broken.</p>
+<p>The fallback is called the <strong>two-minute reset</strong>. Set out clothes and pack the launch pile; skip breakfast setup and the note. If even that is too much, put the launch pile by the door and let the rest wait until morning. The point is to keep the habit alive on hard days, not to earn a perfect record.</p>
+<p>It also helps to attach the reset to something that already happens every evening — clearing the dinner table, brushing teeth, locking the front door. A habit attached to an existing cue is easier to remember than one that relies on a reminder alarm.</p>
+<div class="callout callout-caution"><p><strong>Caution:</strong> Do not turn the evening reset into a second job. If it grows past fifteen minutes or starts to feel like a nightly performance review, cut it back to the three decisions and the launch pile.</p></div>
+<h2>A short checklist for tonight</h2>
+<ul class="checklist"><li><span class="checkbox"></span><span>Check tomorrow’s first commitment and write the departure time.</span></li><li><span class="checkbox"></span><span>Lay out clothes, including shoes.</span></li><li><span class="checkbox"></span><span>Put breakfast items where you will see them first.</span></li><li><span class="checkbox"></span><span>Pack the launch pile by the door.</span></li><li><span class="checkbox"></span><span>Leave one short note for your first task.</span></li></ul>
+<p>If you only do one item, pack the launch pile. It is the step that removes the most scrambling and the one most likely to save you from turning back halfway to work.</p>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 7 of 26</span></div>
+  </div>
+</section>
+<section class="page chapter-open" id="page-8">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>Chapter 2 — A morning you can repeat</span></div>
+    <div class="page-body">
+<h1>Chapter 2 — A morning you can repeat</h1>
+<p><em>In this chapter: the difference between a routine and a plan, the four blocks of a repeatable morning, a simple way to budget time backward from departure and a checklist you can keep on the wall.</em></p>
+<p>A routine that only works on good days is not really a routine. It is a best-case script. The goal of this chapter is a morning pattern that still works when you are a little tired, running five minutes late or facing an unexpected detour.</p>
+<p>The way to get there is to design for repetition rather than perfection. That means fewer moving parts, generous buffers and a structure flexible enough to absorb a bad night without collapsing. A morning you can repeat is worth more than a morning that looks impressive on paper.</p>
+<h2>Routine versus plan</h2>
+<p>A <strong>plan</strong> is what you intend to do: wake at six, stretch, journal, eat a proper breakfast and leave by seven-thirty. A <strong>routine</strong> is the smaller set of actions you actually repeat most days, in roughly the same order, with enough slack to survive a disruption.</p>
+<p>Plans tend to be long and optimistic. Routines tend to be short and boring. The mistake most people make is treating the plan as the routine, then concluding they have no discipline when the plan fails. A better approach is to design the routine first, then keep the plan as a menu of optional extras.</p>
+<h2>The four blocks of a morning</h2>
+<p>Most repeatable mornings can be organized into four blocks. You do not need all four every day, and you do not need them to be long.</p>
+<ul><li><strong>Wake.</strong> The transition from bed to upright: curtains, water, a few minutes of quiet or a quick stretch.</li><li><strong>Move.</strong> Getting your body going: a shower, dressing, a short walk, stretching or a few minutes of exercise.</li><li><strong>Fuel.</strong> Breakfast and something to drink, set up the night before so it takes very little thought.</li><li><strong>Launch.</strong> The final sweep: launch pile, last look at the calendar, shoes on, out the door.</li></ul>
+<p>The blocks are a map, not a rulebook. Their value is that they make it obvious where time is going and which block tends to get squeezed when you are running late.</p>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 8 of 26</span></div>
+  </div>
+</section>
+<section class="page" id="page-9">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>Chapter 2 — A morning you can repeat</span></div>
+    <div class="page-body">
+<h2>Budgeting time backward from departure</h2>
+<p>The simplest way to make a morning routine realistic is to build it backward from the time you need to leave. Start with the departure time, subtract the fixed blocks, and see what is left. This turns a vague wish (&quot;I want a calmer morning&quot;) into a schedule you can actually test.</p>
+<p>Here is a worked example with fictional numbers. Departure is 7:40 a.m. The launch block — shoes, bag, coat, last check — needs ten minutes, so the rest of the morning must finish by 7:30. Breakfast and cleanup need twenty minutes, which means the fuel block starts by 7:10. Showering and dressing take twenty-five minutes, so the move block starts by 6:45. That leaves twenty minutes for the wake block and any buffer, which puts the alarm at 6:25.</p>
+<table><thead><tr><th>Block</th><th>Time needed</th><th>Must finish by</th><th>Starts by</th></tr></thead><tbody><tr><td>Launch</td><td>10 minutes</td><td>7:40 a.m.</td><td>7:30 a.m.</td></tr><tr><td>Fuel</td><td>20 minutes</td><td>7:30 a.m.</td><td>7:10 a.m.</td></tr><tr><td>Move</td><td>25 minutes</td><td>7:10 a.m.</td><td>6:45 a.m.</td></tr><tr><td>Wake</td><td>20 minutes</td><td>6:45 a.m.</td><td>6:25 a.m.</td></tr></tbody></table>
+<p>The table is illustrative, not a recommendation for how long any task should take. Your own numbers will differ. The exercise is useful because it shows whether the plan fits the available time before you try to live it on a weekday morning.</p>
+<div class="callout callout-tip"><p><strong>Tip:</strong> Add a five-minute buffer between the last block and departure. If the morning is running well, the buffer becomes a moment to breathe. If it is running badly, the buffer absorbs the delay.</p></div>
+<h2>Leave room for the morning you actually have</h2>
+<p>A schedule that uses every minute is fragile. The point of a buffer is not laziness; it is the difference between arriving on time and arriving flustered. If your backward budget leaves no slack, shorten a block rather than stealing time from sleep.</p>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 9 of 26</span></div>
+  </div>
+</section>
+<section class="page" id="page-10">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>Chapter 2 — A morning you can repeat</span></div>
+    <div class="page-body">
+<h2>Making the routine visible</h2>
+<p>A routine that lives only in your head is easy to renegotiate at 6:30 a.m. Making it visible — on a card, a wall checklist or the inside of a cabinet door — gives you something to follow without having to remember the order.</p>
+<p>A simple morning card lists the four blocks and the time each should start. It does not need to be pretty or permanent. A sheet of paper taped inside a kitchen cabinet is enough. The card should be short enough to read in ten seconds and specific enough to answer the question &quot;what do I do next?&quot;</p>
+<h2>Example: Priya’s four-block morning</h2>
+<p>Priya, a fictional graduate student, shared an apartment with two roommates and usually left for campus at eight. Her mornings kept collapsing because she tried to fit a long workout, a cooked breakfast and a full email review into the same hour.</p>
+<p>Priya cut the plan down to four blocks and wrote them on a card: wake at 6:50, stretch and dress by 7:10, eat cereal and fruit by 7:30, launch pile and out by 7:45. She moved the workout to two evenings a week and stopped checking email until she reached the library. The morning stopped feeling like a race, and the card made the order automatic even on mornings when she woke up late.</p>
+<p>The lesson is not that everyone should eat cereal or skip morning exercise. It is that the routine worked once it matched the time and energy Priya actually had.</p>
+<h2>Keep the card where the decision happens</h2>
+<p>Put the card where you will see it before you start negotiating with yourself: on the bedside table, the bathroom mirror or the kettle. Review it for a week and cross out anything you consistently skip. What remains is your real routine.</p>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 10 of 26</span></div>
+  </div>
+</section>
+<section class="page" id="page-11">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>Chapter 2 — A morning you can repeat</span></div>
+    <div class="page-body">
+<h2>A weekly check</h2>
+<p>A routine drifts when the week changes: a new class schedule, a different shift, a child’s activity, a later train. A five-minute check once a week keeps the routine matched to the week ahead.</p>
+<ul class="checklist"><li><span class="checkbox"></span><span>Look at the week’s calendar and note any morning that starts earlier than usual.</span></li><li><span class="checkbox"></span><span>Check the weather for anything that changes the launch pile or outfit.</span></li><li><span class="checkbox"></span><span>Confirm breakfast supplies for the week.</span></li><li><span class="checkbox"></span><span>Adjust the morning card if a block no longer fits.</span></li><li><span class="checkbox"></span><span>Choose one evening for the full reset and one fallback plan for the busiest night.</span></li></ul>
+<p>You do not need to plan every morning in detail. A quick look at the week is enough to catch the days that need a different version of the routine. Keep the card and the check where you can see them, and treat the routine as something you maintain rather than something you get right once.</p>
+<div class="callout callout-note"><p><strong>Note:</strong> A routine that works for one season may need to change in the next. A school year, a new job or a darker winter can all shift the time you have. Adjust the blocks instead of abandoning the habit.</p></div>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 11 of 26</span></div>
+  </div>
+</section>
+<section class="page chapter-open" id="page-12">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>Chapter 3 — When the plan meets a bad night</span></div>
+    <div class="page-body">
+<h1>Chapter 3 — When the plan meets a bad night</h1>
+<p><em>In this chapter: the minimum viable morning, a twenty-minute recovery plan, how to drop a block on purpose and how to get back on track without turning a missed day into a missed week.</em></p>
+<p>Every routine meets a night when sleep does not happen. A child wakes up, a neighbor’s dog barks, a deadline runs late or your body simply refuses to switch off. The question is not whether a bad night will happen, but what your morning does when it does.</p>
+<p>The worst response is usually all-or-nothing: sleep through the alarm, skip everything and decide the routine is ruined. A better response is to have a smaller version of the morning ready to go. It should take less time, require fewer decisions and still get you out the door with the essentials.</p>
+<h2>The minimum viable morning</h2>
+<p>The minimum viable morning is the shortest sequence that still counts as your routine. It keeps the three decisions from the evening reset — clothes, breakfast, launch pile — and drops the optional blocks. For many people it looks like this: get up, dress, eat something simple, grab the packed bag, leave.</p>
+<p>It is worth writing your own minimum version down before you need it. When you are exhausted at 6:45 a.m., you will not invent a sensible fallback. You will either do too much and run late or do nothing and feel bad. A short written fallback removes that choice.</p>
+<div class="callout callout-tip"><p><strong>Tip:</strong> Keep a backup breakfast in the cupboard that needs no preparation — a banana, a granola bar, instant porridge or a yogurt. The minimum morning works only if the fuel block is genuinely easy.</p></div>
+<h2>A twenty-minute recovery plan</h2>
+<p>When the night has gone badly, a twenty-minute recovery plan can rescue the start of the day. The idea is to compress the blocks rather than skip them all.</p>
+<ul><li><strong>Minutes 0–3: wake.</strong> Water, curtains, a quick stretch. Resist the urge to check your phone.</li><li><strong>Minutes 3–10: move.</strong> Wash and dress using the clothes laid out the night before. Skip anything optional.</li><li><strong>Minutes 10–16: fuel.</strong> Eat the simplest breakfast available and take water with you.</li><li><strong>Minutes 16–20: launch.</strong> Pick up the packed bag, check the calendar for the first commitment and walk out.</li></ul>
+<p>The plan is deliberately modest. Its purpose is to get you out the door on time and feeling like the morning still belonged to you, even if it was not the morning you planned.</p>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 12 of 26</span></div>
+  </div>
+</section>
+<section class="page" id="page-13">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>Chapter 3 — When the plan meets a bad night</span></div>
+    <div class="page-body">
+<h2>Dropping a block on purpose</h2>
+<p>There is a difference between skipping a block because the night went badly and dropping it on purpose. The first feels like failure; the second is a decision. If you know you will be up late, decide in advance that tomorrow is a minimum-morning day and drop the optional blocks deliberately.</p>
+<p>This keeps the routine intact in your mind. You are not someone who abandoned the routine; you are someone who chose the shorter version because it fit the day. That distinction matters more than it sounds, because it protects the habit from the story that you are bad at mornings.</p>
+<h2>Example: after a two a.m. wake-up</h2>
+<p>Devon, a fictional night-shift worker, had a carefully planned morning routine that assumed a full night’s sleep. After a week of broken sleep, the routine collapsed and Devon stopped using the card altogether.</p>
+<p>The fix was to write a second card for bad nights: water, dress, eat a granola bar, bag, out. Devon kept both cards in the same cabinet. On ordinary days the long card ran the morning; on hard days the short card did. The routine no longer depended on having had a good night.</p>
+<h2>Protecting the first ten minutes</h2>
+<p>The first ten minutes after waking set the tone for the rest of the morning. Keeping them low-decision and low-screen is easier when everything you need is already in one place. If you reach for your phone first, put it across the room or leave it on the kitchen counter until you have eaten.</p>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 13 of 26</span></div>
+  </div>
+</section>
+<section class="page" id="page-14">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>Chapter 3 — When the plan meets a bad night</span></div>
+    <div class="page-body">
+<h2>Resetting without guilt</h2>
+<p>Missing a day is normal. Missing a week usually happens because of what you tell yourself after the missed day. If one bad morning means &quot;I’m not a routine person,&quot; the next morning starts from a deficit before it begins.</p>
+<p>A more useful response is to treat the next morning as a fresh start with the smallest possible version of the routine. Do the two-minute reset tonight, set out clothes and pack the bag, and let tomorrow be a minimum morning. The routine does not need to be earned back. It only needs to be restarted.</p>
+<h2>A short reset script</h2>
+<p>When you notice the routine slipping, use this three-line script instead of a long post-mortem:</p>
+<ol><li><strong>What happened?</strong> Name the practical cause — late night, changed schedule, missing supplies.</li><li><strong>What is the smallest next step?</strong> Usually the two-minute reset or one item from the evening checklist.</li><li><strong>When will I do it?</strong> Attach it to a specific moment, such as after dinner or before locking the door.</li></ol>
+<p>The script takes a minute and keeps the focus on the next action rather than on self-criticism.</p>
+<div class="callout callout-note"><p><strong>Note:</strong> If bad nights are happening often, the routine may be too full for the season you are in. A shorter routine that survives a difficult month is better than a longer one that keeps breaking.</p></div>
+<h2>What to remember</h2>
+<ul><li>The minimum morning is a legitimate version of the routine, not a failure.</li><li>Write the short version down before you need it.</li><li>Restart with the smallest step instead of waiting for a perfect week.</li></ul>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 14 of 26</span></div>
+  </div>
+</section>
+<section class="page chapter-open" id="page-15">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>Chapter 4 — Building your own morning menu</span></div>
+    <div class="page-body">
+<h1>Chapter 4 — Building your own morning menu</h1>
+<p><em>In this chapter: why a menu works better than a rigid schedule, how to choose a few reliable options for breakfast, movement and launch, and how to test and review your routine over a month.</em></p>
+<p>By this point you have a structure: an evening reset, four blocks, a minimum morning for bad nights. The last piece is variety. Eating the same breakfast and following the same script every single day gets boring, and boredom is a quiet reason routines drift.</p>
+<p>A menu solves the boredom problem without bringing back the morning decision fatigue. Instead of one fixed plan, you choose a small set of pre-approved options for each block. The options are decided in advance, so the morning still requires very little thought.</p>
+<h2>Why a menu beats a rigid schedule</h2>
+<p>A rigid schedule says: breakfast is always oatmeal, movement is always a twenty-minute walk, launch is always the same sequence. It is simple, but it breaks the first time you are out of oats or the weather is bad.</p>
+<p>A menu says: breakfast is one of three options, movement is one of three options, launch is one of three options. You still choose quickly, because the list is short and everything on it is already approved. The menu gives you flexibility without opening the door to a long morning debate.</p>
+<h2>Choosing your options</h2>
+<p>For each block, pick three options that are genuinely easy in your real life. Keep them specific enough to act on.</p>
+<ul><li><strong>Breakfast:</strong> three things you can make or grab in under ten minutes with ingredients you usually have.</li><li><strong>Movement:</strong> three ways to get your body going, including one that needs no equipment and one that takes five minutes or less.</li><li><strong>Launch:</strong> three final checks or routes that fit your usual departure, such as walking to the bus, dropping a bag by the door or confirming the day’s first appointment.</li></ul>
+<p>Write the options on a single page and keep it with your morning card. The point is not to optimize the choices; it is to make the decision small.</p>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 15 of 26</span></div>
+  </div>
+</section>
+<section class="page" id="page-16">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>Chapter 4 — Building your own morning menu</span></div>
+    <div class="page-body">
+<h2>A sample menu</h2>
+<p>Here is a fictional menu for a household with two adults and one school-age child. The options are ordinary on purpose.</p>
+<table><thead><tr><th>Block</th><th>Option A</th><th>Option B</th><th>Option C</th></tr></thead><tbody><tr><td>Breakfast</td><td>Overnight oats from the fridge</td><td>Toast with peanut butter and fruit</td><td>Cereal and milk with a banana</td></tr><tr><td>Movement</td><td>Ten-minute walk after drop-off</td><td>Shower and dress with music on</td><td>Five-minute stretch by the window</td></tr><tr><td>Launch</td><td>Bag by the door, keys on the hook</td><td>Lunch packed the night before</td><td>First appointment checked on the calendar</td></tr></tbody></table>
+<p>The menu is not a rule that you must rotate through every option. It is a short list you can choose from without thinking. Some weeks you will use the same option every day; that is fine. The menu is there for the mornings when the usual choice is not available or when you need a change.</p>
+<h2>Making the menu work for a household</h2>
+<p>If you share mornings with other people, a menu is easier to agree on than a strict schedule. Each person can pick from the same short list, and the shared parts — breakfast supplies, the launch tray, the departure time — are visible to everyone.</p>
+<p>A short conversation at the start of the week can cover who needs to leave when, what breakfast items are stocked and whether anyone needs a different launch plan. Keep it brief; the goal is coordination, not a family meeting.</p>
+<div class="callout callout-tip"><p><strong>Tip:</strong> Put the menu on the fridge where everyone can see it. A shared list reduces the number of times someone asks what is for breakfast or where the keys are.</p></div>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 16 of 26</span></div>
+  </div>
+</section>
+<section class="page" id="page-17">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>Chapter 4 — Building your own morning menu</span></div>
+    <div class="page-body">
+<h2>Testing a menu for a week</h2>
+<p>A menu is a hypothesis. Test it for a week before deciding whether it works. Each day, make a quick note of which options you used, how the morning felt and whether anything ran late. At the end of the week, look for patterns.</p>
+<p>You do not need a detailed journal. A simple table with three columns — day, option used, one note — is enough. The note might be &quot;ran late finding shoes&quot; or &quot;breakfast was easy&quot;. Patterns show up quickly.</p>
+<h2>What to look for</h2>
+<ul><li><strong>Repeated friction:</strong> the same block causes trouble more than once. Change the option or move it to the evening reset.</li><li><strong>Options you never choose:</strong> they may be too much work or simply unappealing. Replace them with something easier.</li><li><strong>Mornings that felt calm:</strong> note what was different and keep it.</li><li><strong>Days that fell apart:</strong> check whether a minimum morning would have helped and whether the evening reset happened.</li></ul>
+<h2>Review and adjust monthly</h2>
+<p>Once a month, spend ten minutes reviewing the menu and the morning card. Update the breakfast options for the season, check the departure time against the month’s schedule and replace any option that has stopped working. The routine should evolve with your life rather than become another thing to feel guilty about.</p>
+<div class="callout callout-note"><p><strong>Note:</strong> A menu that works in September may need a small change in January. Reviewing it monthly is a sign the system is healthy, not a sign it failed.</p></div>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 17 of 26</span></div>
+  </div>
+</section>
+<section class="page" id="page-18">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>Chapter 4 — Building your own morning menu</span></div>
+    <div class="page-body">
+<h2>Putting it all together</h2>
+<p>The full system is small: a ten-minute evening reset, a morning card with four blocks, a minimum morning for bad nights and a short menu of options for breakfast, movement and launch. None of it requires special equipment or a perfectly quiet house.</p>
+<p>Start with the evening reset for one week. Add the morning card once the reset feels normal. Write the minimum morning before you need it, and build the menu when the basic routine is stable. Each piece supports the others, but you do not have to adopt them all at once.</p>
+<h2>A note on progress</h2>
+<p>Progress with mornings is rarely a straight line. Some weeks feel calm and organized; others feel like a scramble no matter what you planned. The measure that matters is not whether every morning is perfect. It is whether you have a small, repeatable system you can return to after a bad night or a busy week.</p>
+<p>Keep the checklist short, keep the fallback close and adjust the routine when your life changes. A calm morning is less about willpower than about removing a few decisions and giving yourself a little room.</p>
+<ul class="checklist"><li><span class="checkbox"></span><span>Evening reset in place for one week.</span></li><li><span class="checkbox"></span><span>Morning card written and posted where you will see it.</span></li><li><span class="checkbox"></span><span>Minimum morning written down for bad nights.</span></li><li><span class="checkbox"></span><span>Menu of three options per block drafted.</span></li><li><span class="checkbox"></span><span>Weekly check scheduled and monthly review on the calendar.</span></li></ul>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 18 of 26</span></div>
+  </div>
+</section>
+<section class="page chapter-open" id="page-19">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>Callout and worksheet templates</span></div>
+    <div class="page-body">
+<h1>Callout and worksheet templates</h1>
+<p>This page shows the reusable layout components used throughout the book. The same styles are available as HTML templates in <code>templates/callout-templates.html</code> and in the stylesheet <code>source/ebook.css</code>, so a client project can add callouts and worksheets without redrawing the page system.</p>
+<h2>Callout styles</h2>
+<div class="callout callout-tip"><p><strong>Tip:</strong> Use a tip callout for a small practical shortcut the reader can apply immediately. Keep it to one or two sentences and avoid stacking several tips in a row.</p></div>
+<div class="callout callout-note"><p><strong>Note:</strong> Use a note callout for context, a caveat or a reminder that supports the surrounding text without interrupting the main argument.</p></div>
+<div class="callout callout-caution"><p><strong>Caution:</strong> Use a caution callout for something that could go wrong — a common mistake, a safety point or a step that needs care. Use caution boxes sparingly so they keep their weight.</p></div>
+<h2>Worksheet components</h2>
+<table><thead><tr><th>Component</th><th>Purpose</th><th>Example label</th></tr></thead><tbody><tr><td>Short field</td><td>One-line answer</td><td>Tomorrow’s departure time</td></tr><tr><td>Open field</td><td>Two or three lines of reflection</td><td>What made this morning easier?</td></tr><tr><td>Checklist</td><td>Quick repeatable actions</td><td>Pack the launch pile</td></tr><tr><td>Rating row</td><td>1–5 self-check</td><td>How calm did the morning feel?</td></tr></tbody></table>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 19 of 26</span></div>
+  </div>
+</section>
+<section class="page chapter-open worksheet" id="page-20">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>Worksheet 1 — The evening reset</span></div>
+    <div class="page-body">
+<h1>Worksheet 1 — The evening reset</h1>
+<p>Print this page or copy the fields into a notebook. Fill it in the evening, before you sit down to relax. It should take about ten minutes.</p>
+<h2>Tomorrow at a glance</h2>
+<table><thead><tr><th>Question</th><th>Your answer</th></tr></thead><tbody><tr><td>First commitment tomorrow (time and place)</td><td></td></tr><tr><td>Departure time from home</td><td></td></tr><tr><td>Anything unusual about tomorrow (weather, appointment, early start)</td><td></td></tr><tr><td>Evening reset time tonight</td><td></td></tr></tbody></table>
+<h2>The three decisions</h2>
+<table><thead><tr><th>Decision</th><th>What I chose</th><th>Where it will be waiting</th></tr></thead><tbody><tr><td>Clothes (including shoes)</td><td></td><td></td></tr><tr><td>Breakfast</td><td></td><td></td></tr><tr><td>Launch pile (bag, keys, badge, lunch, forms)</td><td></td><td></td></tr></tbody></table>
+<h2>First task note</h2>
+<p>Write the one thing you want to do first after you wake up. Keep it small and concrete.</p>
+<table><thead><tr><th>My first task tomorrow</th></tr></thead><tbody><tr><td></td></tr><tr><td></td></tr></tbody></table>
+<h2>Tonight’s reset checklist</h2>
+<ul class="checklist"><li><span class="checkbox"></span><span>Calendar checked and departure time written down.</span></li><li><span class="checkbox"></span><span>Clothes laid out, including shoes.</span></li><li><span class="checkbox"></span><span>Breakfast items placed where I will see them first.</span></li><li><span class="checkbox"></span><span>Launch pile packed and placed by the door.</span></li><li><span class="checkbox"></span><span>First task note written and left where I will see it.</span></li><li><span class="checkbox"></span><span>Alarm set and phone placed away from the bed.</span></li></ul>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 20 of 26</span></div>
+  </div>
+</section>
+<section class="page worksheet" id="page-21">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>Worksheet 1 — The evening reset</span></div>
+    <div class="page-body">
+<h2>Fallback plan for a hard night</h2>
+<p>If tonight runs late or tomorrow starts badly, what is the smallest version of the morning I will use?</p>
+<table><thead><tr><th>Question</th><th>Your answer</th></tr></thead><tbody><tr><td>Two-minute reset: what can I still do tonight?</td><td></td></tr><tr><td>Backup breakfast that needs no preparation</td><td></td></tr><tr><td>Minimum morning departure time</td><td></td></tr><tr><td>One person I can ask for help (optional)</td><td></td></tr></tbody></table>
+<h2>Evening reset log</h2>
+<p>Use this table for one week. Tick the steps you completed and add a short note about what made the evening easier or harder.</p>
+<table><thead><tr><th>Day</th><th>Calendar</th><th>Clothes</th><th>Breakfast</th><th>Launch pile</th><th>First task</th><th>Note</th></tr></thead><tbody><tr><td>Mon</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Tue</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Wed</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Thu</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Fri</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Sat</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Sun</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+<h2>End-of-week reflection</h2>
+<table><thead><tr><th>Prompt</th><th>Your answer</th></tr></thead><tbody><tr><td>Which reset step made the biggest difference to my mornings?</td><td></td></tr><tr><td>Which step did I skip most often, and why?</td><td></td></tr><tr><td>What will I change next week?</td><td></td></tr></tbody></table>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 21 of 26</span></div>
+  </div>
+</section>
+<section class="page chapter-open worksheet" id="page-22">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>Worksheet 2 — Your morning menu</span></div>
+    <div class="page-body">
+<h1>Worksheet 2 — Your morning menu</h1>
+<p>Choose three options for each block and write them in the table. Keep the options easy and specific. You can change the menu at the start of each month.</p>
+<h2>My morning menu</h2>
+<table><thead><tr><th>Block</th><th>Option A</th><th>Option B</th><th>Option C</th></tr></thead><tbody><tr><td>Breakfast (under 10 minutes)</td><td></td><td></td><td></td></tr><tr><td>Movement (including one 5-minute option)</td><td></td><td></td><td></td></tr><tr><td>Launch (final checks or route)</td><td></td><td></td><td></td></tr></tbody></table>
+<h2>My morning card</h2>
+<p>Write the times you want each block to start. Work backward from your usual departure time and leave a five-minute buffer.</p>
+<table><thead><tr><th>Block</th><th>Start time</th><th>What happens</th></tr></thead><tbody><tr><td>Wake</td><td></td><td></td></tr><tr><td>Move</td><td></td><td></td></tr><tr><td>Fuel</td><td></td><td></td></tr><tr><td>Launch</td><td></td><td></td></tr><tr><td>Buffer</td><td></td><td></td></tr><tr><td>Departure</td><td></td><td></td></tr></tbody></table>
+<h2>Minimum morning card</h2>
+<p>For bad nights, write the short version of the morning here. Keep it to four steps or fewer.</p>
+<table><thead><tr><th>Step</th><th>What I do</th><th>Time needed</th></tr></thead><tbody><tr><td>1</td><td></td><td></td></tr><tr><td>2</td><td></td><td></td></tr><tr><td>3</td><td></td><td></td></tr><tr><td>4</td><td></td><td></td></tr></tbody></table>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 22 of 26</span></div>
+  </div>
+</section>
+<section class="page worksheet" id="page-23">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>Worksheet 2 — Your morning menu</span></div>
+    <div class="page-body">
+<h2>One-week menu test</h2>
+<p>Use this log for seven days. Write which option you chose for each block, rate how calm the morning felt from 1 to 5 and add one short note.</p>
+<table><thead><tr><th>Day</th><th>Breakfast</th><th>Movement</th><th>Launch</th><th>Calm (1–5)</th><th>Note</th></tr></thead><tbody><tr><td>Mon</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Tue</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Wed</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Thu</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Fri</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Sat</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Sun</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+<h2>Weekly review</h2>
+<table><thead><tr><th>Prompt</th><th>Your answer</th></tr></thead><tbody><tr><td>Which option did I choose most often?</td><td></td></tr><tr><td>Which option did I never choose, and should I replace it?</td><td></td></tr><tr><td>What caused the most friction this week?</td><td></td></tr><tr><td>What made a morning feel calm?</td><td></td></tr><tr><td>What is one change for next week?</td><td></td></tr></tbody></table>
+<h2>Monthly menu review</h2>
+<ul class="checklist"><li><span class="checkbox"></span><span>Check departure times against next month’s calendar.</span></li><li><span class="checkbox"></span><span>Replace any option that no longer fits the season or schedule.</span></li><li><span class="checkbox"></span><span>Confirm breakfast supplies and backup options.</span></li><li><span class="checkbox"></span><span>Update the minimum morning card if needed.</span></li><li><span class="checkbox"></span><span>Choose a date for next month’s review.</span></li></ul>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 23 of 26</span></div>
+  </div>
+</section>
+<section class="page resources-page chapter-open" id="page-24">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>Resources and next steps</span></div>
+    <div class="page-body">
+<h1>Resources and next steps</h1>
+<p>This sample manuscript is fictional, so its resource page is a template rather than a list of real organizations. In a client project, this page would carry the client’s own verified sources, further reading and links, checked at delivery time and typeset in the same style as the rest of the book.</p>
+<h2>What belongs on a client resources page</h2>
+<ul><li><strong>Verified links</strong> — organizations, public agencies or reference pages the client wants readers to consult, each checked on the date of delivery.</li><li><strong>Further reading</strong> — books or articles recommended by the client, with author and title set consistently.</li><li><strong>Templates and downloads</strong> — where readers can find printable worksheets or companion files, if the client offers them.</li><li><strong>Contact and next steps</strong> — how readers can reach the author or learn more, using the client’s own contact details.</li></ul>
+<h2>Next steps for your morning routine</h2>
+<p>If you have worked through the worksheets, keep the system small and return to it when mornings get busy again. Start with the evening reset for a week, add the morning card, then test the menu. Adjust the times and options as your schedule changes.</p>
+<h2>About the worksheets</h2>
+<p>The worksheets in this sample are designed to be printed on US Letter paper and filled in by hand. They can also be adapted into a client’s own workbook or companion PDF. The layout uses the same fonts, colours and margins as the main chapters so the printed pages feel like one book.</p>
+<div class="callout callout-note"><p><strong>Note:</strong> The sample manuscript contains no real statistics, testimonials or client names. A real project would include the client’s verified facts and any required disclaimers before delivery.</p></div>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 24 of 26</span></div>
+  </div>
+</section>
+<section class="page chapter-open" id="page-25">
+  <div class="page-inner">
+    <div class="page-header"><span>The Slow Morning Handbook</span><span>About this sample</span></div>
+    <div class="page-body">
+<h1>About this sample</h1>
+<p>This document is a layout sample for the <strong>Ebook PDF Layout &amp; Typesetting</strong> service. It was built from a Markdown manuscript and a CSS stylesheet with a reproducible Node build script, then printed to PDF with headless Chrome.</p>
+<h2>Layout specifications</h2>
+<table><thead><tr><th>Item</th><th>Specification</th></tr></thead><tbody><tr><td>Trim size</td><td>US Letter, 8.5 × 11 in, portrait</td></tr><tr><td>Page count</td><td>26 pages including cover, front matter, worksheets and back cover</td></tr><tr><td>Body text</td><td>DejaVu Sans, 9.6 pt, 1.42 line height</td></tr><tr><td>Headings</td><td>DejaVu Serif, two heading levels plus sans subheads</td></tr><tr><td>Margins</td><td>0.72 in left/right, 0.62 in top, 0.52 in bottom</td></tr><tr><td>Running headers</td><td>Book title on the left, current chapter or section on the right</td></tr><tr><td>Page numbers</td><td>Footer, &quot;Page X of 26&quot; on every interior page</td></tr><tr><td>Table of contents</td><td>Clickable entries with dotted leaders and page numbers</td></tr><tr><td>Callouts</td><td>Tip, note and caution styles with left rule and tinted background</td></tr><tr><td>Worksheets</td><td>Printable fields, checklists, tables and review prompts</td></tr><tr><td>Source files</td><td>Markdown manuscript, CSS stylesheet, build script and generated HTML</td></tr></tbody></table>
+<h2>What a client project includes</h2>
+<p>A real client project follows the same system with the client’s manuscript: a style cleanup plan, consistent chapter and heading styles, a clickable table of contents, running headers and page numbers, callout and worksheet templates where needed, a print-ready PDF and the source files.</p>
+<p>The sample is intentionally short enough to review in one sitting and complete enough to show every component promised in the service scope.</p>
+    </div>
+    <div class="page-footer"><span>The Slow Morning Handbook · Layout sample</span><span>Page 25 of 26</span></div>
+  </div>
+</section>
+<section class="page backcover-page" id="page-26">
+  <div class="backcover-inner">
+    <div>
+      <div class="backcover-brand">FIELDNOTE PRESS</div>
+      <div class="backcover-rule"></div>
+      <h1 class="backcover-title">The Slow Morning Handbook</h1>
+      <div class="backcover-sub">A practical guide to calmer starts, lighter routines and mornings that fit real life</div>
+    </div>
+    <div class="backcover-meta"><p>A practical guide to calmer starts, lighter routines and mornings that fit real life.</p>
+<p><strong>Layout sample · fictional manuscript</strong></p>
+<p>Prepared as a worked example for the Fieldnote Ebook PDF Layout &amp; Typesetting service. 26 pages · US Letter · clickable table of contents · running headers · page numbers · callout and worksheet templates.</p>
+<p>© 2026 Jordan Avery (fictional sample author). Sample layout by Fieldnote.</p></div>
+  </div>
+</section>
+</body>
+</html>

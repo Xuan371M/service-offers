@@ -1,0 +1,46 @@
+RecordID,RecordType,MergeName,FirstName,LastName,GreetingName,Organization,Address1,Address2,City,State,ZIP,CityStateZip,Email,Phone,MailStatus,SourceRows,Notes
+R001,Individual,Maya Chen,Maya,Chen,Maya,,1418 Juniper St,Apt 4B,Denver,CO,80211,"Denver, CO 80211",maya.chen@example.org,303-555-0142,Mailable,1;46,
+R002,Individual,Daniel Okafor,Daniel,Okafor,Daniel,,2287 Willow Ave,,Boulder,CO,80302,"Boulder, CO 80302",daniel.okafor@example.org,303-555-0187,Mailable,2;47,
+R003,Individual,Priya Raman,Priya,Raman,Priya,,905 Aspen Ct,,Fort Collins,CO,80521,"Fort Collins, CO 80521",priya.raman@example.org,970-555-0113,Mailable,3,
+R004,Individual,Thomas & Ellen Whitfield,Thomas,Whitfield,Thomas & Ellen,,5520 Cedar Ln,,Colorado Springs,CO,80907,"Colorado Springs, CO 80907",twhitfield@example.org,719-555-0164,Mailable,4,
+R005,Individual,Sofia Alvarez,Sofia,Alvarez,Sofia,,3178 Maple Dr,,Lakewood,CO,80215-1234,"Lakewood, CO 80215-1234",sofia.alvarez@example.org,303-555-0198,Mailable,5,
+R006,Organization,Larkspur Community Chorale,,,Larkspur Community Chorale,,4821 Larkspur Way,,Larkspur,CO,80118,"Larkspur, CO 80118",chorale.board@example.org,303-555-0101,Mailable,6,c/o Ruth Ellison
+R007,Individual,Ruth Ellison,Ruth,Ellison,Ruth,,610 Oak St,,Larkspur,CO,80118,"Larkspur, CO 80118",ruth.ellison@example.org,303-555-0122,Mailable,7,
+R008,Individual,Marcus Bell,Marcus,Bell,Marcus,,774 Birch Blvd,,Littleton,CO,80120,"Littleton, CO 80120",marcus.bell@example.org,303-555-0139,Mailable,8,
+R009,Individual,Hannah Goldberg,Hannah,Goldberg,Hannah,,1302 Pine St,Apt 2,Denver,CO,80218,"Denver, CO 80218",hannah.goldberg@example.org,303-555-0155,Mailable,9,
+R010,Individual,Luis Moreno,Luis,Moreno,Luis,,89 Elm St,,Pueblo,CO,81003,"Pueblo, CO 81003",luis.moreno@example.org,719-555-0171,Mailable,10,
+R011,Individual,Grace Kim,Grace,Kim,Grace,,2440 Spruce Ave,,Aurora,CO,80014,"Aurora, CO 80014",grace.kim@example.org,303-555-0183,Mailable,11,
+R012,Individual,Samuel Adeyemi,Samuel,Adeyemi,Samuel,,518 Walnut St,,Greeley,CO,80631,"Greeley, CO 80631",samuel.adeyemi@example.org,970-555-0129,Mailable,12,
+R013,Individual,Eleanor Fitzgerald,Eleanor,Fitzgerald,Eleanor,,392 Chestnut Ln,,Longmont,CO,80501,"Longmont, CO 80501",eleanor.fitzgerald@example.org,303-555-0146,Mailable,13,
+R014,Individual,Raj & Anita Patel,Raj,Patel,Raj & Anita,,1625 Sycamore Dr,,Broomfield,CO,80020,"Broomfield, CO 80020",rajanita.patel@example.org,303-555-0158,Mailable,14;49,Same household as Raj & Anita Patel
+R015,Individual,Claire Dubois,Claire,Dubois,Claire,,77 Poplar St,,Golden,CO,80401,"Golden, CO 80401",claire.dubois@example.org,303-555-0175,Mailable,15,
+R016,Organization,Friends of the Larkspur Library,,,Friends of the Larkspur Library,,201 Main St,,Larkspur,CO,80118,"Larkspur, CO 80118",library.friends@example.org,303-555-0108,Mailable,16,Attn: Board
+R017,Individual,Owen Nakamura,Owen,Nakamura,Owen,,1208 River Rd,,Lyons,CO,80540,"Lyons, CO 80540",owen.nakamura@example.org,303-555-0191,Mailable,17,
+R018,Individual,Isabel Torres,Isabel,Torres,Isabel,,456 Highland Ave,,Brighton,CO,80601,"Brighton, CO 80601",isabel.torres@example.org,303-555-0133,Mailable,18,
+R019,Individual,Peter Novak,Peter,Novak,Peter,,3390 Sunset Blvd,,Westminster,CO,80031,"Westminster, CO 80031",peter.novak@example.org,303-555-0147,Mailable,19,
+R020,Individual,Aisha Bello,Aisha,Bello,Aisha,,88 Garden St,,Louisville,CO,80027,"Louisville, CO 80027",aisha.bello@example.org,720-555-0162,Mailable,20,
+R021,Individual,Nathan Brooks,Nathan,Brooks,Nathan,,2105 Park Ave,,Montrose,CO,81401,"Montrose, CO 81401",nathan.brooks@example.org,970-555-0184,Mailable,21;50,
+R022,Individual,Mei Lin Zhao,Mei,Zhao,Mei,,1414 Willow St,Apt 12,Fort Collins,CO,80524,"Fort Collins, CO 80524",meilin.zhao@example.org,970-555-0119,Mailable,22,
+R023,Organization,Riverside Garden Club,,,Riverside Garden Club,,730 Riverbend Dr,,Durango,CO,81301,"Durango, CO 81301",garden.club@example.org,970-555-0105,Mailable,23,c/o Joan Mercer
+R024,Individual,Joan Mercer,Joan,Mercer,Joan,,730 Riverbend Dr,,Durango,CO,81301,"Durango, CO 81301",joan.mercer@example.org,970-555-0121,Mailable,24;48,
+R025,Individual,David Rosenberg,David,Rosenberg,David,,2541 Meadow Ln,,Grand Junction,CO,81503,"Grand Junction, CO 81503",david.rosenberg@example.org,970-555-0136,Mailable,25,
+R026,Individual,Fatima Al-Hassan,Fatima,Al-Hassan,Fatima,,6110 Cedar Ave,,Thornton,CO,80229,"Thornton, CO 80229",fatima.alhassan@example.org,303-555-0152,Mailable,26,
+R027,Individual,Ben Carter,Ben,Carter,Ben,,403 Maple Ct,,Arvada,CO,80003,"Arvada, CO 80003",ben.carter@example.org,303-555-0167,Mailable,27,
+R028,Organization,St. Aidan's Episcopal Church,,,St. Aidan's Episcopal Church,,915 Chapel St,,Colorado Springs,CO,80903,"Colorado Springs, CO 80903",staidans.office@example.org,719-555-0114,Mailable,28,Attn: Office
+R029,Individual,Leila Haddad,Leila,Haddad,Leila,,1712 Linden St,,Denver,CO,80205,"Denver, CO 80205",leila.haddad@example.org,303-555-0178,Mailable,29,
+R030,Individual,Robert & Carol Jensen,Robert,Jensen,Robert & Carol,,860 Pinecrest Dr,,Evergreen,CO,80439,"Evergreen, CO 80439",rc.jensen@example.org,303-555-0189,Mailable,30,
+R031,Individual,Kofi Mensah,Kofi,Mensah,Kofi,,335 Spruce St,Unit 5,Boulder,CO,80302,"Boulder, CO 80302",kofi.mensah@example.org,720-555-0126,Mailable,31,
+R032,Individual,Natalie Ortiz,Natalie,Ortiz,Natalie,,1023 Alder St,,Loveland,CO,80537,"Loveland, CO 80537",natalie.ortiz@example.org,970-555-0141,Mailable,32,
+R033,Individual,Andrew MacLeod,Andrew,MacLeod,Andrew,,4980 Birchwood Ln,,Parker,CO,80134,"Parker, CO 80134",andrew.macleod@example.org,303-555-0153,Mailable,33,
+R034,Individual,Yuki Tanaka,Yuki,Tanaka,Yuki,,2078 Cedar Ct,,Boulder,CO,80301,"Boulder, CO 80301",yuki.tanaka@example.org,303-555-0169,Mailable,34,
+R035,Individual,Miriam Cohen,Miriam,Cohen,Miriam,,1150 Holly St,,Denver,CO,80220,"Denver, CO 80220",miriam.cohen@example.org,303-555-0174,Mailable,35,
+R036,Individual,Gabriel Santos,Gabriel,Santos,Gabriel,,689 Vine St,,Fort Collins,CO,80521,"Fort Collins, CO 80521",gabriel.santos@example.org,970-555-0186,Mailable,36,
+R037,Individual,Olivia Bennett,Olivia,Bennett,Olivia,,3305 Oakridge Dr,,Castle Rock,CO,80104,"Castle Rock, CO 80104",olivia.bennett@example.org,303-555-0192,Mailable,37,
+R038,Individual,Hassan Farouk,Hassan,Farouk,Hassan,,148 Maple Ave,Apt 3,Manitou Springs,CO,80829,"Manitou Springs, CO 80829",hassan.farouk@example.org,719-555-0197,Mailable,38,
+R039,Individual,Emily Carter,Emily,Carter,Emily,,5820 Crestview Dr,,Windsor,CO,80550,"Windsor, CO 80550",emily.carter@example.org,970-555-0144,Mailable,39,
+R040,Individual,Victor Petrov,Victor,Petrov,Victor,,274 Poplar Ave,,Cañon City,CO,81212,"Cañon City, CO 81212",victor.petrov@example.org,719-555-0156,Mailable,40,
+R041,Individual,Wren Holloway,Wren,Holloway,Wren,,945 Aspen Ln,,Salida,CO,81201,"Salida, CO 81201",wren.holloway@example.org,719-555-0161,Mailable,41,
+R042,Individual,Thea Lindqvist,Thea,Lindqvist,Thea,,1128 Meadowbrook Rd,,Glenwood Springs,CO,81601,"Glenwood Springs, CO 81601",thea.lindqvist@example.org,970-555-0172,Mailable,42,
+R043,Individual,Derek Palmer,Derek,Palmer,Derek,,,,Denver,CO,,"Denver, CO",derek.palmer@example.org,303-555-0104,Email only — no postal address,43,Email only — no postal address on file
+R044,Individual,Iris Vandenberg,Iris,Vandenberg,Iris,,2044 Quail Run,,Fort Collins,CO,80525,"Fort Collins, CO 80525",iris.vandenberg@example.org,970-555-0131,Do not mail — returned,44,Returned mail 09/2026 — do not mail until address verified
+R045,Individual,Walter Quinn,Walter,Quinn,Walter,,812 Locust St,,Pueblo,CO,81004,"Pueblo, CO 81004",walter.quinn@example.org,719-555-0149,Do not mail — requested,45,Requested no postal mail

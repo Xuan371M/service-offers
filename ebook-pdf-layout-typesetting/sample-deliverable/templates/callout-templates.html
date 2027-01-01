@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ebook layout templates — callouts and worksheet components</title>
+<style>
+  :root {
+    --ink: #1F2937;
+    --muted: #6B7280;
+    --paper: #F7F4EF;
+    --teal: #0F766E;
+    --teal-dark: #0F3D3A;
+    --line: #E4DFD5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.55 "DejaVu Sans", "Segoe UI", Arial, sans-serif; }
+  .sheet { max-width: 860px; margin: 0 auto; padding: 36px 28px 56px; }
+  h1 { font-family: "DejaVu Serif", Georgia, serif; font-size: 30px; line-height: 1.15; margin: 0 0 8px; color: var(--teal-dark); }
+  h2 { font-family: "DejaVu Serif", Georgia, serif; font-size: 20px; margin: 30px 0 10px; color: var(--teal-dark); border-bottom: 1.5pt solid var(--teal); padding-bottom: 5px; }
+  h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--teal); margin: 20px 0 8px; }
+  p { margin: 0 0 10px; }
+  .lede { color: var(--muted); margin-bottom: 22px; }
+  .note-bar { background: #E8F3F1; border-left: 4px solid var(--teal); border-radius: 0 8px 8px 0; padding: 12px 16px; font-size: 13.5px; color: #134E4A; margin-bottom: 18px; }
+  .callout { background: #E8F3F1; border-left: 3pt solid var(--teal); border-radius: 0 4pt 4pt 0; padding: 12px 15px; margin: 10px 0 16px; font-size: 14px; line-height: 1.45; color: #134E4A; }
+  .callout p { margin: 0 0 5px; }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout-tip { background: #DCFCE7; border-left-color: #15803D; color: #14532D; }
+  .callout-note { background: #E8F3F1; border-left-color: #0F766E; color: #134E4A; }
+  .callout-caution { background: #FEF3C7; border-left-color: #B45309; color: #5C3805; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 8px 0 18px; background: #fff; }
+  th { background: #0F3D3A; color: #fff; text-align: left; padding: 8px 10px; font-weight: 700; border: 0.5pt solid #0F3D3A; }
+  td { border: 0.5pt solid #D8D2C6; padding: 8px 10px; vertical-align: top; height: 32px; }
+  td:first-child { background: var(--paper); font-weight: 600; }
+  ul.checklist { list-style: none; padding: 0; margin: 8px 0 18px; display: grid; gap: 7px; }
+  ul.checklist li { display: flex; gap: 9px; align-items: flex-start; }
+  .checkbox { flex: 0 0 auto; width: 13px; height: 13px; border: 1px solid #6B7280; border-radius: 2px; margin-top: 4px; background: #fff; }
+  pre { background: #1F2937; color: #F7F4EF; border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.5; margin: 8px 0 18px; }
+  code { font-family: "DejaVu Sans Mono", Consolas, monospace; }
+  .grid-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .component-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .component-card .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+  .rating { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+  .rating span { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 50%; background: #fff; font-weight: 700; color: var(--ink); }
+  @media (max-width: 640px) {
+    .sheet { padding: 24px 16px 40px; }
+    .grid-two { grid-template-columns: 1fr; }
+    h1 { font-size: 25px; }
+    table { font-size: 12.5px; }
+    td, th { padding: 7px 8px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .sheet { padding: 0; max-width: none; }
+    pre { display: none; }
+    .callout, table, .component-card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Callout and worksheet templates</h1>
+  <p class="lede">Copy-paste components for the Fieldnote ebook layout system. Each block below matches the styles used in <em>The Slow Morning Handbook</em> layout sample and <code>source/ebook.css</code>.</p>
+  <div class="note-bar">These templates use the same class names as the sample stylesheet: <code>.callout</code>, <code>.callout-tip</code>, <code>.callout-note</code>, <code>.callout-caution</code>, <code>.checklist</code>, <code>.checkbox</code> and standard tables inside a <code>.worksheet</code> page. Paste the HTML into the manuscript or the generated HTML and keep the matching CSS rules.</div>
+
+  <h2>1. Callout boxes</h2>
+  <p>Use three variants only: a tip for a practical shortcut, a note for context or a caveat, and a caution for something that could go wrong. Start every callout with its bold label and keep it to one or two short paragraphs.</p>
+
+  <h3>Tip callout</h3>
+  <div class="callout callout-tip"><p><strong>Tip:</strong> Pick the one decision that causes the most morning stress for you and settle only that one tonight. A single solved friction point is more useful than a long list you will abandon by Wednesday.</p></div>
+  <pre><code>&lt;div class="callout callout-tip"&gt;
+  &lt;p&gt;&lt;strong&gt;Tip:&lt;/strong&gt; Pick the one decision that causes the most morning stress for you and settle only that one tonight.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+  <h3>Note callout</h3>
+  <div class="callout callout-note"><p><strong>Note:</strong> This sample is a layout proof, not a finished commercial book. A real client project would use the client's own manuscript, their verified facts and their own cover artwork or supplied images.</p></div>
+  <pre><code>&lt;div class="callout callout-note"&gt;
+  &lt;p&gt;&lt;strong&gt;Note:&lt;/strong&gt; This sample is a layout proof, not a finished commercial book.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+  <h3>Caution callout</h3>
+  <div class="callout callout-caution"><p><strong>Caution:</strong> Do not turn the evening reset into a second job. If it grows past fifteen minutes or starts to feel like a nightly performance review, cut it back to the three decisions and the launch pile.</p></div>
+  <pre><code>&lt;div class="callout callout-caution"&gt;
+  &lt;p&gt;&lt;strong&gt;Caution:&lt;/strong&gt; Do not turn the evening reset into a second job.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+  <h2>2. Worksheet components</h2>
+  <p>Worksheet pages use the <code>.worksheet</code> class on the page section. Tables get a dark teal header row, a tinted first column for field labels and a minimum row height of 17 pt so the printed page is easy to fill in by hand.</p>
+
+  <div class="grid-two">
+    <div class="component-card">
+      <div class="label">Short field</div>
+      <table>
+        <tbody>
+          <tr><td>Tomorrow's departure time</td><td></td></tr>
+          <tr><td>First commitment tomorrow</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="component-card">
+      <div class="label">Open field</div>
+      <table>
+        <thead><tr><th>Prompt</th><th>Your answer</th></tr></thead>
+        <tbody>
+          <tr><td>What made this morning easier?</td><td></td></tr>
+          <tr><td>What will I change next week?</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3>Checklist component</h3>
+  <ul class="checklist">
+    <li><span class="checkbox"></span><span>Calendar checked and departure time written down.</span></li>
+    <li><span class="checkbox"></span><span>Clothes laid out, including shoes.</span></li>
+    <li><span class="checkbox"></span><span>Launch pile packed and placed by the door.</span></li>
+  </ul>
+  <pre><code>&lt;ul class="checklist"&gt;
+  &lt;li&gt;&lt;span class="checkbox"&gt;&lt;/span&gt;&lt;span&gt;Calendar checked and departure time written down.&lt;/span&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;span class="checkbox"&gt;&lt;/span&gt;&lt;span&gt;Clothes laid out, including shoes.&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+  <h3>Rating row component</h3>
+  <div class="component-card">
+    <div class="label">How calm did the morning feel? (1–5)</div>
+    <div class="rating"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span> &nbsp;Circle one</div>
+  </div>
+  <pre><code>&lt;table&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Calm (1–5)&lt;/th&gt;&lt;th&gt;Note&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+
+  <h2>3. Worksheet page wrapper</h2>
+  <pre><code>&lt;section class="page worksheet" id="page-20"&gt;
+  &lt;div class="page-inner"&gt;
+    &lt;div class="page-header"&gt;&lt;span&gt;Book title&lt;/span&gt;&lt;span&gt;Worksheet 1 — The evening reset&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="page-body"&gt;
+      &lt;h1&gt;Worksheet 1 — The evening reset&lt;/h1&gt;
+      &lt;p&gt;Print this page or copy the fields into a notebook.&lt;/p&gt;
+      &lt;!-- tables, checklists and fields here --&gt;
+    &lt;/div&gt;
+    &lt;div class="page-footer"&gt;&lt;span&gt;Book title · Layout sample&lt;/span&gt;&lt;span&gt;Page 20 of 26&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+
+  <div class="callout callout-note"><p><strong>Note:</strong> Replace the example labels with the client's own prompts and update the page numbers in the footer when the final page count is known. The sample build script generates headers, footers and page numbers automatically from the manuscript.</p></div>
+</div>
+</body>
+</html>

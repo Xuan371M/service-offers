@@ -1,0 +1,21 @@
+Inquiry Router — Apps Script local test harness
+Loaded src/Config.gs (3557 bytes), src/Code.gs (25655 bytes), appsscript.json (5 keys)
+
+PASS manifest: V8 runtime with the three required OAuth scopes
+PASS setup(): creates all sheets, default config, routing and 3 triggers
+  id=INQ-20261231-0001 tab=New Orders ack=Yes notify=Yes emails=2
+PASS onFormSubmit(): valid Custom Order routes to New Orders and sends both emails
+PASS routing: each inquiry type goes to its tab, unknown type falls back to Inbox
+PASS duplicate protection: repeat email + subject inside the window is ignored
+PASS invalid email: row saved as Needs Review, no acknowledgement, owner still notified
+PASS email failure: row is saved, failed email is queued, retry sends it
+PASS quota safety: low remaining quota queues emails instead of sending
+PASS retry limits: repeated failures stop at maxAttempts and mark Failed
+PASS batch limit: 25 queued emails process 20 per run, then 5 on the next run
+PASS dry run: logs would-be emails without sending and marks Ack Sent as Dry run
+  digest open=2 stale=1 subject="Daily inquiry digest — 2026-12-31"
+PASS daily digest: sends open/stale counts and skips when nothing to report
+PASS lock safety: busy script lock skips retry and digest cleanly
+PASS onOpen menu and runSampleTest sample submission
+
+14 passed, 0 failed

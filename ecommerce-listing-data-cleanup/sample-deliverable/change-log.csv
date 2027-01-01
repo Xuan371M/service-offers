@@ -1,0 +1,476 @@
+source_row,sku,field,before,after,rule,action
+2,FF-1001,category,Mugs,Home & Living > Kitchen & Dining > Drinkware,category-map,normalize
+2,FF-1001,color,charcoal grey,Charcoal,color-alias,normalize
+2,FF-1001,compare_at_price,$22.00,22.00,price-parse,normalize
+2,FF-1001,currency,usd,USD,currency-alias,normalize
+2,FF-1001,inventory_qty,34 units,34,qty-parse,normalize
+2,FF-1001,material,stone ware,Stoneware,material-alias,normalize
+2,FF-1001,price,$18.00,18.00,price-parse,normalize
+2,FF-1001,size,12oz,12 oz,size-alias,normalize
+2,FF-1001,status,Active,active,status-lower,normalize
+2,FF-1001,tags,Mug | Ceramic | Charcoal | Kitchen,"ceramic, charcoal, kitchen, mug",tags-normalize,normalize
+2,FF-1001,title,  STONEWARE   MUG  ,Stoneware Mug,title-case,normalize
+2,FF-1001,vendor,fern & field,Fern & Field,vendor-case,normalize
+2,FF-1001,weight_g,420g,420,weight-to-grams,normalize
+2,FF-1001,barcode,,barcode-invalid,validation,flag-review
+2,FF-1001,inventory_qty,,conflict-inventory_qty,validation,flag-review
+2,FF-1001,price,,conflict-price,validation,flag-review
+3,FF-1002,category,drinkware,Home & Living > Kitchen & Dining > Drinkware,category-map,normalize
+3,FF-1002,color,off white,Ivory,color-alias,normalize
+3,FF-1002,compare_at_price,22,22.00,price-parse,normalize
+3,FF-1002,price,18,18.00,price-parse,normalize
+3,FF-1002,size,12 OZ,12 oz,size-alias,normalize
+3,FF-1002,status,ACTIVE,active,status-lower,normalize
+3,FF-1002,tags,"mug, ceramic, ivory, kitchen","ceramic, ivory, kitchen, mug",tags-normalize,normalize
+3,FF-1002,title,stoneware mug,Stoneware Mug,title-case,normalize
+3,FF-1002,vendor,FERN & FIELD,Fern & Field,vendor-case,normalize
+3,FF-1002,weight_g,0.42 kg,420,weight-to-grams,normalize
+4,FF-1003,category,Tumblers,Home & Living > Kitchen & Dining > Drinkware,category-map,normalize
+4,FF-1003,color,clear,Clear,color-alias,normalize
+4,FF-1003,material,glass,Glass,material-alias,normalize
+4,FF-1003,price,USD 14.00,14.00,price-parse,normalize
+4,FF-1003,size,16oz,16 oz,size-alias,normalize
+4,FF-1003,tags,"tumbler, glass, clear, kitchen","clear, glass, kitchen, tumbler",tags-normalize,normalize
+5,FF-1001,category,Mugs,Home & Living > Kitchen & Dining > Drinkware,category-map,normalize
+5,FF-1001,color,charcoal grey,Charcoal,color-alias,normalize
+5,FF-1001,compare_at_price,$22.00,22.00,price-parse,normalize
+5,FF-1001,currency,usd,USD,currency-alias,normalize
+5,FF-1001,material,stone ware,Stoneware,material-alias,normalize
+5,FF-1001,price,$17.50,17.50,price-parse,normalize
+5,FF-1001,size,12oz,12 oz,size-alias,normalize
+5,FF-1001,sku,ff-1001 ,FF-1001,sku-normalize,normalize
+5,FF-1001,tags,Mug | Ceramic | Charcoal | Kitchen,"ceramic, charcoal, kitchen, mug",tags-normalize,normalize
+5,FF-1001,weight_g,420g,420,weight-to-grams,normalize
+5,FF-1001,*,source row 5 (sku FF-1001),merged into FF-1001,duplicate-sku,merge-duplicate
+5,FF-1001,inventory_qty,30,34,conflict,conflict-kept-primary
+5,FF-1001,price,17.50,18.00,conflict,conflict-kept-primary
+6,FF-1004,category,Drinkware > Tumblers,Home & Living > Kitchen & Dining > Drinkware,category-map,normalize
+6,FF-1004,compare_at_price,$56.00,56.00,price-parse,normalize
+6,FF-1004,currency,usd,USD,currency-alias,normalize
+6,FF-1004,price,$48.00,48.00,price-parse,normalize
+6,FF-1004,size,set of 4,Set of 4,size-alias,normalize
+6,FF-1004,tags,"Tumbler, Glass, Clear, Set","clear, glass, set, tumbler",tags-normalize,normalize
+6,FF-1004,title,NEW Ribbed Glass Tumbler Set of 4,Ribbed Glass Tumbler Set of 4,title-noise,normalize
+6,FF-1004,weight_g,1.24 kg,1240,weight-to-grams,normalize
+6,FF-1004,inventory_qty,,conflict-inventory_qty,validation,flag-review
+7,FF-1005,category,espresso cups,Home & Living > Kitchen & Dining > Drinkware,category-map,normalize
+7,FF-1005,color,sage green,Sage,color-alias,normalize
+7,FF-1005,material,ceramic ,Ceramic,material-alias,normalize
+7,FF-1005,price,$12.00,12.00,price-parse,normalize
+7,FF-1005,size,4oz,4 oz,size-alias,normalize
+7,FF-1005,tags,"espresso, cup, ceramic, sage","ceramic, cup, espresso, sage",tags-normalize,normalize
+7,FF-1005,vendor,fern & field,Fern & Field,vendor-case,normalize
+7,FF-1005,weight_g,180g,180,weight-to-grams,normalize
+7,FF-1005,barcode,,barcode-invalid,validation,flag-review
+7,FF-1005,review_flags,,title-length-review,validation,flag-review
+8,FF-1006,category,Drinkware,Home & Living > Kitchen & Dining > Drinkware,category-map,normalize
+8,FF-1006,color,navy blue,Navy,color-alias,normalize
+8,FF-1006,currency,usd,USD,currency-alias,normalize
+8,FF-1006,material,stainless steel,Stainless Steel,material-alias,normalize
+8,FF-1006,tags,"tumbler, travel, stainless steel, navy","navy, stainless-steel, travel, tumbler",tags-normalize,normalize
+8,FF-1006,title,Insulated Travel Tumbler w/ Lid,Insulated Travel Tumbler with Lid,title-abbreviation,normalize
+8,FF-1006,weight_g,380g,380,weight-to-grams,normalize
+8,FF-1006,barcode,,barcode-duplicate,validation,flag-review
+9,FF-1007,category,tumblers,Home & Living > Kitchen & Dining > Drinkware,category-map,normalize
+9,FF-1007,color,natural,Natural,color-alias,normalize
+9,FF-1007,material,bamboo,Bamboo,material-alias,normalize
+9,FF-1007,price,22,22.00,price-parse,normalize
+9,FF-1007,size,16 OZ,16 oz,size-alias,normalize
+9,FF-1007,status,DRAFT,draft,status-lower,normalize
+9,FF-1007,tags,"tumbler, bamboo, natural, kitchen","bamboo, kitchen, natural, tumbler",tags-normalize,normalize
+9,FF-1007,title,BAMBOO LID TUMBLER,Bamboo Lid Tumbler,title-case,normalize
+9,FF-1007,weight_g,340g,340,weight-to-grams,normalize
+10,FF-1010,category,Serveware > Platters,Home & Living > Kitchen & Dining > Serveware,category-map,normalize
+10,FF-1010,color,natural,Natural,color-alias,normalize
+10,FF-1010,compare_at_price,$48.00,48.00,price-parse,normalize
+10,FF-1010,material,stoneware,Stoneware,material-alias,normalize
+10,FF-1010,price,$42.00,42.00,price-parse,normalize
+10,FF-1010,size,lg,Large,size-alias,normalize
+10,FF-1010,tags,"platter, serveware, stoneware, natural","natural, platter, serveware, stoneware",tags-normalize,normalize
+10,FF-1010,weight_g,1.45 kg,1450,weight-to-grams,normalize
+10,FF-1010,inventory_qty,,conflict-inventory_qty,validation,flag-review
+11,FF-1002,category,drinkware,Home & Living > Kitchen & Dining > Drinkware,category-map,normalize
+11,FF-1002,color,off white,Ivory,color-alias,normalize
+11,FF-1002,compare_at_price,22,22.00,price-parse,normalize
+11,FF-1002,price,18,18.00,price-parse,normalize
+11,FF-1002,size,12 OZ,12 oz,size-alias,normalize
+11,FF-1002,tags,"mug, ceramic, ivory, kitchen","ceramic, ivory, kitchen, mug",tags-normalize,normalize
+11,FF-1002,vendor,FERN & FIELD,Fern & Field,vendor-case,normalize
+11,FF-1002,weight_g,0.42 kg,420,weight-to-grams,normalize
+11,FF-1002,*,source row 11 (sku FF-1002),merged into FF-1002,duplicate-sku,merge-duplicate
+12,FF-1011,category,platters,Home & Living > Kitchen & Dining > Serveware,category-map,normalize
+12,FF-1011,price,$34.00,34.00,price-parse,normalize
+12,FF-1011,size,med,Medium,size-alias,normalize
+12,FF-1011,tags,"platter, serveware, stoneware, natural","natural, platter, serveware, stoneware",tags-normalize,normalize
+12,FF-1011,weight_g,980g,980,weight-to-grams,normalize
+12,FF-1011,barcode,,barcode-duplicate,validation,flag-review
+13,FF-1012,category,serveware,Home & Living > Kitchen & Dining > Serveware,category-map,normalize
+13,FF-1012,currency,usd,USD,currency-alias,normalize
+13,FF-1012,material,bamboo,Bamboo,material-alias,normalize
+13,FF-1012,price,38,38.00,price-parse,normalize
+13,FF-1012,size,L,Large,size-alias,normalize
+13,FF-1012,tags,"board, serveware, bamboo, natural","bamboo, board, natural, serveware",tags-normalize,normalize
+13,FF-1012,vendor,fern & field,Fern & Field,vendor-case,normalize
+13,FF-1012,handle,,conflict-handle,validation,flag-review
+13,FF-1012,sku,,conflict-sku,validation,flag-review
+14,FF-1013,category,Serveware > Boards,Home & Living > Kitchen & Dining > Serveware,category-map,normalize
+14,FF-1013,color,natural,Natural,color-alias,normalize
+14,FF-1013,price,$24.00,24.00,price-parse,normalize
+14,FF-1013,size,sm,Small,size-alias,normalize
+14,FF-1013,tags,"board, serveware, bamboo, natural","bamboo, board, natural, serveware",tags-normalize,normalize
+14,FF-1013,title,Bamboo Serving Board Small  ,Bamboo Serving Board Small,title-standardize,normalize
+14,FF-1013,weight_g,420g,420,weight-to-grams,normalize
+15,FF-1014,category,Table Linens,Home & Living > Tabletop > Table Linens,category-map,normalize
+15,FF-1014,color,oat,Oatmeal,color-alias,normalize
+15,FF-1014,material,linen,Linen,material-alias,normalize
+15,FF-1014,price,$32.00,32.00,price-parse,normalize
+15,FF-1014,size,set of 4,Set of 4,size-alias,normalize
+15,FF-1014,tags,"Napkin, Linen, Oatmeal, Tabletop","linen, napkin, oatmeal, tabletop",tags-normalize,normalize
+15,FF-1014,weight_g,280g,280,weight-to-grams,normalize
+16,FF-1015,category,napkins,Home & Living > Tabletop > Table Linens,category-map,normalize
+16,FF-1015,color,sage green,Sage,color-alias,normalize
+16,FF-1015,price,$32.00,32.00,price-parse,normalize
+16,FF-1015,size,4-pack,Set of 4,size-alias,normalize
+16,FF-1015,status,Active,active,status-lower,normalize
+16,FF-1015,tags,"napkin, linen, sage, tabletop","linen, napkin, sage, tabletop",tags-normalize,normalize
+16,FF-1015,title,LINEN NAPKIN SET,Linen Napkin Set,title-case,normalize
+16,FF-1015,weight_g,280g,280,weight-to-grams,normalize
+17,FF-1010,category,Serveware > Platters,Home & Living > Kitchen & Dining > Serveware,category-map,normalize
+17,FF-1010,color,natural,Natural,color-alias,normalize
+17,FF-1010,compare_at_price,$48.00,48.00,price-parse,normalize
+17,FF-1010,material,stoneware,Stoneware,material-alias,normalize
+17,FF-1010,price,$42.00,42.00,price-parse,normalize
+17,FF-1010,size,lg,Large,size-alias,normalize
+17,FF-1010,sku, FF-1010,FF-1010,sku-normalize,normalize
+17,FF-1010,tags,"platter, serveware, stoneware, natural","natural, platter, serveware, stoneware",tags-normalize,normalize
+17,FF-1010,weight_g,1.45 kg,1450,weight-to-grams,normalize
+17,FF-1010,*,source row 17 (sku FF-1010),merged into FF-1010,duplicate-sku,merge-duplicate
+17,FF-1010,inventory_qty,12,14,conflict,conflict-kept-primary
+18,FF-1016,category,Serveware > Bowls,Home & Living > Kitchen & Dining > Serveware,category-map,normalize
+18,FF-1016,compare_at_price,$54.00,54.00,price-parse,normalize
+18,FF-1016,tags,"bowl, serveware, ceramic, ivory","bowl, ceramic, ivory, serveware",tags-normalize,normalize
+18,FF-1016,weight_g,1.62 kg,1620,weight-to-grams,normalize
+18,FF-1016,price,,missing-price,validation,flag-review
+19,FF-1020,category,Cookware > Baking Dishes,Home & Living > Kitchen & Dining > Cookware,category-map,normalize
+19,FF-1020,color,terracotta,Terracotta,color-alias,normalize
+19,FF-1020,material,stoneware,Stoneware,material-alias,normalize
+19,FF-1020,price,$58.00,58.00,price-parse,normalize
+19,FF-1020,tags,"baking dish, stoneware, terracotta, cookware","baking-dish, cookware, stoneware, terracotta",tags-normalize,normalize
+19,FF-1020,weight_g,2100g,2100,weight-to-grams,normalize
+20,FF-1021,category,cookware,Home & Living > Kitchen & Dining > Cookware,category-map,normalize
+20,FF-1021,price,$44.00,44.00,price-parse,normalize
+20,FF-1021,size,med,Medium,size-alias,normalize
+20,FF-1021,tags,"baking dish, stoneware, terracotta, cookware","baking-dish, cookware, stoneware, terracotta",tags-normalize,normalize
+20,FF-1021,title,stoneware baking dish,Stoneware Baking Dish,title-case,normalize
+20,FF-1021,weight_g,1.52 kg,1520,weight-to-grams,normalize
+21,FF-1022,category,Baking Dishes,Home & Living > Kitchen & Dining > Cookware,category-map,normalize
+21,FF-1022,currency,usd,USD,currency-alias,normalize
+21,FF-1022,material,ceramic,Ceramic,material-alias,normalize
+21,FF-1022,tags,"cloche, ceramic, ivory, cookware","ceramic, cloche, cookware, ivory",tags-normalize,normalize
+21,FF-1022,weight_g,2.25 kg,2250,weight-to-grams,normalize
+22,FF-1030,category,Blankets,Home & Living > Bedding > Throw Blankets,category-map,normalize
+22,FF-1030,color,oatmeal,Oatmeal,color-alias,normalize
+22,FF-1030,compare_at_price,$78.00,78.00,price-parse,normalize
+22,FF-1030,material,organic cotton,Cotton,material-alias,normalize
+22,FF-1030,price,$68.00,68.00,price-parse,normalize
+22,FF-1030,tags,"Blanket, Throw, Cotton, Oatmeal, Bedding","bedding, blanket, cotton, oatmeal, throw",tags-normalize,normalize
+22,FF-1030,weight_g,1180g,1180,weight-to-grams,normalize
+22,FF-1030,price,,conflict-price,validation,flag-review
+22,FF-1030,sku,,conflict-sku,validation,flag-review
+23,,category,Bedding > Throws,Home & Living > Bedding > Throw Blankets,category-map,normalize
+23,,color,sage,Sage,color-alias,normalize
+23,,material,cotton,Cotton,material-alias,normalize
+23,,price,$58.00,58.00,price-parse,normalize
+23,,size,M,Medium,size-alias,normalize
+23,,tags,"blanket, throw, cotton, sage, bedding","bedding, blanket, cotton, sage, throw",tags-normalize,normalize
+23,,weight_g,920g,920,weight-to-grams,normalize
+23,,sku,,missing-sku,validation,flag-review
+24,FF-9030,category,Blankets,Home & Living > Bedding > Throw Blankets,category-map,normalize
+24,FF-9030,color,oatmeal,Oatmeal,color-alias,normalize
+24,FF-9030,compare_at_price,$78.00,78.00,price-parse,normalize
+24,FF-9030,material,organic cotton,Cotton,material-alias,normalize
+24,FF-9030,price,$66.00,66.00,price-parse,normalize
+24,FF-9030,tags,"Blanket, Throw, Cotton, Oatmeal, Bedding","bedding, blanket, cotton, oatmeal, throw",tags-normalize,normalize
+24,FF-9030,weight_g,1180g,1180,weight-to-grams,normalize
+24,FF-9030,*,source row 24 (sku FF-9030),merged into FF-1030,duplicate-handle,merge-duplicate
+24,FF-9030,price,66.00,68.00,conflict,conflict-kept-primary
+24,FF-9030,sku,FF-9030,FF-1030,conflict,conflict-kept-primary
+25,FF-1032,category,throw blankets,Home & Living > Bedding > Throw Blankets,category-map,normalize
+25,FF-1032,color,ivory,Ivory,color-alias,normalize
+25,FF-1032,material,wool blend,Wool,material-alias,normalize
+25,FF-1032,price,$92.00,92.00,price-parse,normalize
+25,FF-1032,tags,"blanket, throw, wool, ivory, bedding","bedding, blanket, ivory, throw, wool",tags-normalize,normalize
+25,FF-1032,title,CHUNKY KNIT THROW BLANKET,Chunky Knit Throw Blanket,title-case,normalize
+25,FF-1032,vendor,fern & field,Fern & Field,vendor-case,normalize
+25,FF-1032,weight_g,1.84 kg,1840,weight-to-grams,normalize
+26,FF-1033,category,Pillows,Home & Living > Bedding > Pillows,category-map,normalize
+26,FF-1033,color,navy blue,Navy,color-alias,normalize
+26,FF-1033,material,linen,Linen,material-alias,normalize
+26,FF-1033,price,$36.00,36.00,price-parse,normalize
+26,FF-1033,tags,"pillow cover, linen, navy, bedding","bedding, linen, navy, pillow-cover",tags-normalize,normalize
+26,FF-1033,weight_g,240g,240,weight-to-grams,normalize
+27,FF-1034,category,Bedding > Pillows,Home & Living > Bedding > Pillows,category-map,normalize
+27,FF-1034,color,blush pink,Blush,color-alias,normalize
+27,FF-1034,price,$36.00,36.00,price-parse,normalize
+27,FF-1034,size,M,Medium,size-alias,normalize
+27,FF-1034,tags,"pillow cover, linen, blush, bedding","bedding, blush, linen, pillow-cover",tags-normalize,normalize
+27,FF-1034,weight_g,240g,240,weight-to-grams,normalize
+28,FF-1035,category,pillow covers,Home & Living > Bedding > Pillows,category-map,normalize
+28,FF-1035,color,natural,Natural,color-alias,normalize
+28,FF-1035,material,organic cotton,Cotton,material-alias,normalize
+28,FF-1035,price,$32.00,32.00,price-parse,normalize
+28,FF-1035,size,L,Large,size-alias,normalize
+28,FF-1035,tags,"pillow cover, cotton, natural, bedding","bedding, cotton, natural, pillow-cover",tags-normalize,normalize
+28,FF-1035,title,Cotton  Pillow  Cover,Cotton Pillow Cover,title-standardize,normalize
+28,FF-1035,weight_g,310g,310,weight-to-grams,normalize
+29,FF-1040,category,Bath Towels,Home & Living > Bath > Towels,category-map,normalize
+29,FF-1040,color,off-white,Ivory,color-alias,normalize
+29,FF-1040,compare_at_price,$34.00,34.00,price-parse,normalize
+29,FF-1040,material,organic cotton,Cotton,material-alias,normalize
+29,FF-1040,price,$28.00,28.00,price-parse,normalize
+29,FF-1040,tags,"bath towel, cotton, ivory, bath","bath, bath-towel, cotton, ivory",tags-normalize,normalize
+29,FF-1040,weight_g,540g,540,weight-to-grams,normalize
+29,FF-1040,sku,,conflict-sku,validation,flag-review
+30,FF-1041,category,bath,Home & Living > Bath > Towels,category-map,normalize
+30,FF-1041,color,sage green,Sage,color-alias,normalize
+30,FF-1041,material,cotton,Cotton,material-alias,normalize
+30,FF-1041,price,$28.00,28.00,price-parse,normalize
+30,FF-1041,size,lg,Large,size-alias,normalize
+30,FF-1041,tags,"bath towel, cotton, sage, bath","bath, bath-towel, cotton, sage",tags-normalize,normalize
+30,FF-1041,weight_g,540g,540,weight-to-grams,normalize
+31,FF-9040,category,Bath Towels,Home & Living > Bath > Towels,category-map,normalize
+31,FF-9040,color,off-white,Ivory,color-alias,normalize
+31,FF-9040,compare_at_price,$34.00,34.00,price-parse,normalize
+31,FF-9040,material,organic cotton,Cotton,material-alias,normalize
+31,FF-9040,price,$28.00,28.00,price-parse,normalize
+31,FF-9040,tags,"bath towel, cotton, ivory, bath","bath, bath-towel, cotton, ivory",tags-normalize,normalize
+31,FF-9040,weight_g,540g,540,weight-to-grams,normalize
+31,FF-9040,*,source row 31 (sku FF-9040),merged into FF-1040,duplicate-handle,merge-duplicate
+31,FF-9040,sku,FF-9040,FF-1040,conflict,conflict-kept-primary
+32,FF-1042,category,Towels,Home & Living > Bath > Towels,category-map,normalize
+32,FF-1042,color,oatmeal,Oatmeal,color-alias,normalize
+32,FF-1042,material,cotton,Cotton,material-alias,normalize
+32,FF-1042,price,$16.00,16.00,price-parse,normalize
+32,FF-1042,size,S,Small,size-alias,normalize
+32,FF-1042,tags,"hand towel, cotton, oatmeal, bath","bath, cotton, hand-towel, oatmeal",tags-normalize,normalize
+32,FF-1042,weight_g,210g,210,weight-to-grams,normalize
+32,FF-1042,status,,missing-status,validation,flag-review
+33,FF-1043,category,hand towels,Home & Living > Bath > Towels,category-map,normalize
+33,FF-1043,color,navy,Navy,color-alias,normalize
+33,FF-1043,material,cotton,Cotton,material-alias,normalize
+33,FF-1043,price,$16.00,16.00,price-parse,normalize
+33,FF-1043,tags,"hand towel, cotton, navy, bath","bath, cotton, hand-towel, navy",tags-normalize,normalize
+33,FF-1043,weight_g,210g,210,weight-to-grams,normalize
+34,FF-1050,category,Candles,Home & Living > Decor > Candles,category-map,normalize
+34,FF-1050,color,sage,Sage,color-alias,normalize
+34,FF-1050,material,soy wax,Soy Wax,material-alias,normalize
+34,FF-1050,price,$24.00,24.00,price-parse,normalize
+34,FF-1050,size,8oz,8 oz,size-alias,normalize
+34,FF-1050,tags,"Candle, Soy Wax, Sage, Decor","candle, decor, sage, soy-wax",tags-normalize,normalize
+34,FF-1050,weight_g,380g,380,weight-to-grams,normalize
+35,FF-1051,category,Home Decor > Candles,Home & Living > Decor > Candles,category-map,normalize
+35,FF-1051,color,navy blue,Navy,color-alias,normalize
+35,FF-1051,price,$24.00,24.00,price-parse,normalize
+35,FF-1051,size,8 OZ,8 oz,size-alias,normalize
+35,FF-1051,tags,"candle, soy wax, navy, decor","candle, decor, navy, soy-wax",tags-normalize,normalize
+35,FF-1051,weight_g,380g,380,weight-to-grams,normalize
+36,FF-1050,category,Candles,Home & Living > Decor > Candles,category-map,normalize
+36,FF-1050,color,sage,Sage,color-alias,normalize
+36,FF-1050,material,soy wax,Soy Wax,material-alias,normalize
+36,FF-1050,price,$24.00,24.00,price-parse,normalize
+36,FF-1050,size,8oz,8 oz,size-alias,normalize
+36,FF-1050,tags,"Candle, Soy Wax, Sage, Decor","candle, decor, sage, soy-wax",tags-normalize,normalize
+36,FF-1050,weight_g,380g,380,weight-to-grams,normalize
+36,FF-1050,*,source row 36 (sku FF-1050),merged into FF-1050,duplicate-sku,merge-duplicate
+37,FF-1052,category,candles,Home & Living > Decor > Candles,category-map,normalize
+37,FF-1052,color,terracotta,Terracotta,color-alias,normalize
+37,FF-1052,compare_at_price,$30.00,30.00,price-parse,normalize
+37,FF-1052,material,soy wax,Soy Wax,material-alias,normalize
+37,FF-1052,price,$32.00,32.00,price-parse,normalize
+37,FF-1052,tags,"candle, soy wax, terracotta, decor","candle, decor, soy-wax, terracotta",tags-normalize,normalize
+37,FF-1052,weight_g,560g,560,weight-to-grams,normalize
+37,FF-1052,compare_at_price,,compare-at-below-price,validation,flag-review
+38,FF-1053,category,Taper Candles,Home & Living > Decor > Candles,category-map,normalize
+38,FF-1053,color,natural,Natural,color-alias,normalize
+38,FF-1053,material,beeswax,Beeswax,material-alias,normalize
+38,FF-1053,price,$18.00,18.00,price-parse,normalize
+38,FF-1053,size,2-pack,Set of 2,size-alias,normalize
+38,FF-1053,tags,"candle, beeswax, natural, decor","beeswax, candle, decor, natural",tags-normalize,normalize
+38,FF-1053,weight_g,160g,160,weight-to-grams,normalize
+39,FF-1060,category,Vases,Home & Living > Decor > Vases,category-map,normalize
+39,FF-1060,color,blush pink,Blush,color-alias,normalize
+39,FF-1060,material,ceramic,Ceramic,material-alias,normalize
+39,FF-1060,price,$22.00,22.00,price-parse,normalize
+39,FF-1060,size,sm,Small,size-alias,normalize
+39,FF-1060,tags,"vase, ceramic, blush, decor","blush, ceramic, decor, vase",tags-normalize,normalize
+39,FF-1060,weight_g,360g,360,weight-to-grams,normalize
+40,FF-1061,category,Home Decor > Vases,Home & Living > Decor > Vases,category-map,normalize
+40,FF-1061,color,off white,Ivory,color-alias,normalize
+40,FF-1061,price,$28.00,28.00,price-parse,normalize
+40,FF-1061,tags,"vase, ceramic, ivory, decor","ceramic, decor, ivory, vase",tags-normalize,normalize
+40,FF-1061,weight_g,520g,520,weight-to-grams,normalize
+41,FF-1062,category,vases,Home & Living > Decor > Vases,category-map,normalize
+41,FF-1062,color,clear,Clear,color-alias,normalize
+41,FF-1062,material,glass,Glass,material-alias,normalize
+41,FF-1062,price,$30.00,30.00,price-parse,normalize
+41,FF-1062,size,M,Medium,size-alias,normalize
+41,FF-1062,tags,"vase, glass, clear, decor","clear, decor, glass, vase",tags-normalize,normalize
+41,FF-1062,weight_g,440g,440,weight-to-grams,normalize
+41,FF-1062,title,,missing-title,validation,flag-review
+42,FF-1060,category,Vases,Home & Living > Decor > Vases,category-map,normalize
+42,FF-1060,color,blush pink,Blush,color-alias,normalize
+42,FF-1060,material,ceramic,Ceramic,material-alias,normalize
+42,FF-1060,price,$22.00,22.00,price-parse,normalize
+42,FF-1060,size,sm,Small,size-alias,normalize
+42,FF-1060,tags,"vase, ceramic, blush, decor","blush, ceramic, decor, vase",tags-normalize,normalize
+42,FF-1060,weight_g,360g,360,weight-to-grams,normalize
+42,FF-1060,*,source row 42 (sku FF-1060),merged into FF-1060,duplicate-sku,merge-duplicate
+43,FF-1063,category,vase,Home & Living > Decor > Vases,category-map,normalize
+43,FF-1063,color,terracotta,Terracotta,color-alias,normalize
+43,FF-1063,material,stone ware,Stoneware,material-alias,normalize
+43,FF-1063,price,$54.00,54.00,price-parse,normalize
+43,FF-1063,size,lg,Large,size-alias,normalize
+43,FF-1063,tags,"vase, stoneware, terracotta, decor","decor, stoneware, terracotta, vase",tags-normalize,normalize
+43,FF-1063,title,Stoneware Table Vase SALE,Stoneware Table Vase,title-noise,normalize
+43,FF-1063,weight_g,1.38 kg,1380,weight-to-grams,normalize
+44,FF-1070,category,Baskets,Home & Living > Storage > Baskets,category-map,normalize
+44,FF-1070,color,natural,Natural,color-alias,normalize
+44,FF-1070,material,jute,Jute,material-alias,normalize
+44,FF-1070,price,$48.00,48.00,price-parse,normalize
+44,FF-1070,weight_g,890g,890,weight-to-grams,normalize
+44,FF-1070,handle,,conflict-handle,validation,flag-review
+44,FF-1070,price,,conflict-price,validation,flag-review
+44,FF-1070,sku,,conflict-sku,validation,flag-review
+45,FF-1071,category,Storage > Baskets,Home & Living > Storage > Baskets,category-map,normalize
+45,FF-1071,color,natural,Natural,color-alias,normalize
+45,FF-1071,price,$38.00,38.00,price-parse,normalize
+45,FF-1071,weight_g,620g,620,weight-to-grams,normalize
+46,FF-9101,category,serveware,Home & Living > Kitchen & Dining > Serveware,category-map,normalize
+46,FF-9101,currency,usd,USD,currency-alias,normalize
+46,FF-9101,material,bamboo,Bamboo,material-alias,normalize
+46,FF-9101,price,$38.00,38.00,price-parse,normalize
+46,FF-9101,size,L,Large,size-alias,normalize
+46,FF-9101,tags,"board, serveware, bamboo, natural","bamboo, board, natural, serveware",tags-normalize,normalize
+46,FF-9101,vendor,fern & field,Fern & Field,vendor-case,normalize
+46,FF-9101,*,source row 46 (sku FF-9101),merged into FF-1012,duplicate-title+variant,merge-duplicate
+46,FF-9101,handle,bamboo-serving-board-large,bamboo-serving-board-large-natural,conflict,conflict-kept-primary
+46,FF-9101,sku,FF-9101,FF-1012,conflict,conflict-kept-primary
+47,FF-1072,category,storage baskets,Home & Living > Storage > Baskets,category-map,normalize
+47,FF-1072,color,ivory,Ivory,color-alias,normalize
+47,FF-1072,material,organic cotton,Cotton,material-alias,normalize
+47,FF-1072,price,$44.00,44.00,price-parse,normalize
+47,FF-1072,size,L,Large,size-alias,normalize
+47,FF-1072,weight_g,980g,980,weight-to-grams,normalize
+48,FF-1073,category,storage,Home & Living > Storage > Baskets,category-map,normalize
+48,FF-1073,color,oat,Oatmeal,color-alias,normalize
+48,FF-1073,material,linen,Linen,material-alias,normalize
+48,FF-1073,price,$34.00,34.00,price-parse,normalize
+48,FF-1073,size,M,Medium,size-alias,normalize
+48,FF-1073,tags,"storage bin, linen, oatmeal, storage","linen, oatmeal, storage, storage-bin",tags-normalize,normalize
+48,FF-1073,title,Linen Storage Bin Bin,Linen Storage Bin,title-duplicate-word,normalize
+48,FF-1073,weight_g,480g,480,weight-to-grams,normalize
+49,FF-1080,category,Table Linens,Home & Living > Tabletop > Table Linens,category-map,normalize
+49,FF-1080,color,oatmeal,Oatmeal,color-alias,normalize
+49,FF-1080,material,linen,Linen,material-alias,normalize
+49,FF-1080,price,$42.00,42.00,price-parse,normalize
+49,FF-1080,tags,"table runner, linen, oatmeal, tabletop","linen, oatmeal, table-runner, tabletop",tags-normalize,normalize
+49,FF-1080,title,Linen Table Runner w/ Hemmed Edge,Linen Table Runner with Hemmed Edge,title-abbreviation,normalize
+49,FF-1080,weight_g,360g,360,weight-to-grams,normalize
+50,FF-1081,category,table runners,Home & Living > Tabletop > Table Linens,category-map,normalize
+50,FF-1081,color,sage green,Sage,color-alias,normalize
+50,FF-1081,price,$42.00,42.00,price-parse,normalize
+50,FF-1081,size,L,Large,size-alias,normalize
+50,FF-1081,tags,"table runner, linen, sage, tabletop","linen, sage, table-runner, tabletop",tags-normalize,normalize
+50,FF-1081,weight_g,360g,360,weight-to-grams,normalize
+51,FF-9102,category,Baskets,Home & Living > Storage > Baskets,category-map,normalize
+51,FF-9102,color,natural,Natural,color-alias,normalize
+51,FF-9102,material,jute,Jute,material-alias,normalize
+51,FF-9102,price,$46.00,46.00,price-parse,normalize
+51,FF-9102,weight_g,890g,890,weight-to-grams,normalize
+51,FF-9102,*,source row 51 (sku FF-9102),merged into FF-1070,duplicate-title+variant,merge-duplicate
+51,FF-9102,handle,woven-jute-basket-large,woven-jute-basket-large-natural,conflict,conflict-kept-primary
+51,FF-9102,price,46.00,48.00,conflict,conflict-kept-primary
+51,FF-9102,sku,FF-9102,FF-1070,conflict,conflict-kept-primary
+52,FF-1082,category,Placemats,Home & Living > Tabletop > Table Linens,category-map,normalize
+52,FF-1082,color,charcoal grey,Charcoal,color-alias,normalize
+52,FF-1082,material,cotton,Cotton,material-alias,normalize
+52,FF-1082,price,$28.00,28.00,price-parse,normalize
+52,FF-1082,size,set of 4,Set of 4,size-alias,normalize
+52,FF-1082,tags,"placemat, cotton, charcoal, tabletop","charcoal, cotton, placemat, tabletop",tags-normalize,normalize
+52,FF-1082,weight_g,320g,320,weight-to-grams,normalize
+53,FF-1083,category,table linens,Home & Living > Tabletop > Table Linens,category-map,normalize
+53,FF-1083,color,natural,Natural,color-alias,normalize
+53,FF-1083,price,$28.00,28.00,price-parse,normalize
+53,FF-1083,size,4-pack,Set of 4,size-alias,normalize
+53,FF-1083,tags,"placemat, cotton, natural, tabletop","cotton, natural, placemat, tabletop",tags-normalize,normalize
+53,FF-1083,weight_g,320g,320,weight-to-grams,normalize
+54,FF-1090,color,terracotta,Terracotta,color-alias,normalize
+54,FF-1090,material,ceramic,Ceramic,material-alias,normalize
+54,FF-1090,price,$26.00,26.00,price-parse,normalize
+54,FF-1090,tags,"planter, ceramic, terracotta, garden","ceramic, garden, planter, terracotta",tags-normalize,normalize
+54,FF-1090,weight_g,780g,780,weight-to-grams,normalize
+54,FF-1090,category,,missing-category,validation,flag-review
+54,FF-1090,category,,unmapped-category,validation,flag-review
+54,FF-1090,review_flags,,possible-duplicate:FF-1095,validation,flag-review
+55,FF-1091,color,off white,Ivory,color-alias,normalize
+55,FF-1091,price,$36.00,36.00,price-parse,normalize
+55,FF-1091,tags,"planter, ceramic, ivory, garden","ceramic, garden, ivory, planter",tags-normalize,normalize
+55,FF-1091,weight_g,1.12 kg,1120,weight-to-grams,normalize
+55,FF-1091,category,,missing-category,validation,flag-review
+55,FF-1091,category,,unmapped-category,validation,flag-review
+56,FF-1082,category,Placemats,Home & Living > Tabletop > Table Linens,category-map,normalize
+56,FF-1082,color,charcoal grey,Charcoal,color-alias,normalize
+56,FF-1082,material,cotton,Cotton,material-alias,normalize
+56,FF-1082,price,28,28.00,price-parse,normalize
+56,FF-1082,size,set of 4,Set of 4,size-alias,normalize
+56,FF-1082,sku,ff-1082,FF-1082,sku-normalize,normalize
+56,FF-1082,tags,"placemat, cotton, charcoal, tabletop","charcoal, cotton, placemat, tabletop",tags-normalize,normalize
+56,FF-1082,weight_g,320g,320,weight-to-grams,normalize
+56,FF-1082,*,source row 56 (sku FF-1082),merged into FF-1082,duplicate-sku,merge-duplicate
+57,FF-1092,category,planters,Outdoor > Garden > Planters,category-map,normalize
+57,FF-1092,color,natural,Natural,color-alias,normalize
+57,FF-1092,material,bamboo,Bamboo,material-alias,normalize
+57,FF-1092,price,$32.00,32.00,price-parse,normalize
+57,FF-1092,size,M,Medium,size-alias,normalize
+57,FF-1092,tags,"plant stand, bamboo, natural, garden","bamboo, garden, natural, plant-stand",tags-normalize,normalize
+57,FF-1092,weight_g,640g,640,weight-to-grams,normalize
+57,FF-1092,review_flags,,title-length-review,validation,flag-review
+58,FF-1093,category,garden planters,Outdoor > Garden > Planters,category-map,normalize
+58,FF-1093,color,charcoal grey,Charcoal,color-alias,normalize
+58,FF-1093,material,rPET,Recycled PET,material-alias,normalize
+58,FF-1093,price,$14.00,14.00,price-parse,normalize
+58,FF-1093,size,S,Small,size-alias,normalize
+58,FF-1093,tags,"planter, recycled pet, charcoal, garden","charcoal, garden, planter, recycled-pet",tags-normalize,normalize
+58,FF-1093,weight_g,220g,220,weight-to-grams,normalize
+58,FF-1093,currency,,missing-currency,validation,flag-review
+59,FF-1094,category,Planters,Outdoor > Garden > Planters,category-map,normalize
+59,FF-1094,color,sage green,Sage,color-alias,normalize
+59,FF-1094,compare_at_price,$58.00,58.00,price-parse,normalize
+59,FF-1094,material,stoneware,Stoneware,material-alias,normalize
+59,FF-1094,price,$48.00,48.00,price-parse,normalize
+59,FF-1094,tags,"planter, stoneware, sage, garden","garden, planter, sage, stoneware",tags-normalize,normalize
+59,FF-1094,weight_g,1.28 kg,1280,weight-to-grams,normalize
+60,FF-1094,category,Planters,Outdoor > Garden > Planters,category-map,normalize
+60,FF-1094,color,sage green,Sage,color-alias,normalize
+60,FF-1094,compare_at_price,$58.00,58.00,price-parse,normalize
+60,FF-1094,material,stoneware,Stoneware,material-alias,normalize
+60,FF-1094,price,$48.00,48.00,price-parse,normalize
+60,FF-1094,tags,"planter, stoneware, sage, garden","garden, planter, sage, stoneware",tags-normalize,normalize
+60,FF-1094,weight_g,1.28 kg,1280,weight-to-grams,normalize
+60,FF-1094,*,source row 60 (sku FF-1094),merged into FF-1094,duplicate-sku,merge-duplicate
+61,FF-1004,category,Drinkware > Tumblers,Home & Living > Kitchen & Dining > Drinkware,category-map,normalize
+61,FF-1004,compare_at_price,$56.00,56.00,price-parse,normalize
+61,FF-1004,currency,usd,USD,currency-alias,normalize
+61,FF-1004,price,$48.00,48.00,price-parse,normalize
+61,FF-1004,size,set of 4,Set of 4,size-alias,normalize
+61,FF-1004,sku,ff-1004 ,FF-1004,sku-normalize,normalize
+61,FF-1004,tags,"Tumbler, Glass, Clear, Set","clear, glass, set, tumbler",tags-normalize,normalize
+61,FF-1004,weight_g,1.24 kg,1240,weight-to-grams,normalize
+61,FF-1004,*,source row 61 (sku FF-1004),merged into FF-1004,duplicate-sku,merge-duplicate
+61,FF-1004,inventory_qty,16,18,conflict,conflict-kept-primary
+62,FF-1095,category,Planters,Outdoor > Garden > Planters,category-map,normalize
+62,FF-1095,color,terracotta,Terracotta,color-alias,normalize
+62,FF-1095,price,$27.00,27.00,price-parse,normalize
+62,FF-1095,tags,"planter, ceramic, terracotta, garden","ceramic, garden, planter, terracotta",tags-normalize,normalize
+62,FF-1095,weight_g,780g,780,weight-to-grams,normalize
+62,FF-1095,review_flags,,possible-duplicate:FF-1090,validation,flag-review

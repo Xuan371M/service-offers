@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "E-commerce clean import row",
+  "description": "Schema for clean-import.csv produced by clean_catalog.py. Rows with review_status = ready must satisfy every required field; rows with review_status = needs_review are flagged for client follow-up and may leave the flagged required field blank rather than guessing.",
+  "type": "object",
+  "required": ["sku", "handle", "title", "category_id", "category_path", "price", "currency", "status", "source_rows", "duplicate_count", "review_status"],
+  "unique": ["sku", "handle", "barcode"],
+  "properties": {
+    "sku": { "type": "string", "pattern": "^FF-[0-9]{4}$", "description": "Uppercase store SKU; unique." },
+    "handle": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "description": "URL slug; lowercase letters, digits and single hyphens; unique." },
+    "title": { "type": "string", "minLength": 10, "maxLength": 80, "description": "Standardized product title, 10 to 80 characters." },
+    "category_id": { "type": "string", "pattern": "^[a-z]+(?:-[a-z]+)*(?:/[a-z]+(?:-[a-z]+)*){2}$", "description": "Three-level canonical category ID from taxonomy.json." },
+    "category_path": { "type": "string", "minLength": 3, "description": "Human-readable canonical category path." },
+    "tags": { "type": "string", "nullable": true, "description": "Comma-separated lowercase tags, sorted, deduplicated." },
+    "price": { "type": "number", "exclusiveMinimum": 0, "description": "Selling price in the store currency, two decimals." },
+    "compare_at_price": { "type": "number", "exclusiveMinimum": 0, "nullable": true, "description": "Optional list price; when present must be greater than or equal to price." },
+    "currency": { "type": "string", "enum": ["USD"] },
+    "size": { "type": "string", "nullable": true, "enum": ["4 oz", "8 oz", "12 oz", "16 oz", "Small", "Medium", "Large", "Set of 2", "Set of 4"] },
+    "color": { "type": "string", "nullable": true, "enum": ["Charcoal", "Ivory", "Navy", "Sage", "Terracotta", "Natural", "Oatmeal", "Blush", "Clear"] },
+    "material": { "type": "string", "nullable": true, "enum": ["Ceramic", "Stoneware", "Cotton", "Linen", "Bamboo", "Glass", "Recycled PET", "Wool", "Jute", "Stainless Steel", "Soy Wax", "Beeswax"] },
+    "weight_g": { "type": "integer", "minimum": 0, "nullable": true, "description": "Product weight in grams." },
+    "barcode": { "type": "string", "pattern": "^[0-9]{13}$", "nullable": true, "description": "EAN-13 barcode with a valid check digit; unique when present." },
+    "status": { "type": "string", "enum": ["active", "draft", "archived"] },
+    "inventory_qty": { "type": "integer", "minimum": 0, "nullable": true },
+    "vendor": { "type": "string", "nullable": true },
+    "image_url": { "type": "string", "nullable": true, "description": "Image URL as supplied in the export; not checked for reachability in this sample." },
+    "description": { "type": "string", "nullable": true },
+    "source_rows": { "type": "string", "pattern": "^[0-9]+(?:;[0-9]+)*$", "description": "1-based source data row numbers (header is row 1) merged into this output row." },
+    "duplicate_count": { "type": "integer", "minimum": 1 },
+    "review_status": { "type": "string", "enum": ["ready", "needs_review"] },
+    "review_flags": { "type": "string", "nullable": true, "description": "Semicolon-separated flags; empty for ready rows." }
+  },
+  "custom_rules": [
+    "Rows with review_status = ready must have non-empty values for every field in required.",
+    "Rows with review_status = needs_review must list at least one flag in review_flags and must not be imported until the client resolves it.",
+    "compare_at_price, when present, must be greater than or equal to price.",
+    "barcode, when present, must pass the EAN-13 check digit test and be unique across rows.",
+    "sku, handle and barcode must be unique across rows when present."
+  ]
+}

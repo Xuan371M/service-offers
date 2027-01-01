@@ -1,0 +1,150 @@
+{
+  "set": "Saltmarsh Supply Co. \u2014 Coastal Outfitter UI Icons",
+  "client": "Saltmarsh Supply Co. (fictional sample brand)",
+  "grid": 24,
+  "stroke_width": 2,
+  "style": "stroke-only, currentColor, round caps and joins",
+  "license": "Sample deliverable: original artwork by Fieldnote, released to the fictional sample client for portfolio and evaluation use. See license-notes.md.",
+  "icons": [
+    {
+      "order": 1,
+      "name": "menu",
+      "file": "icons/menu.svg",
+      "category": "Navigation",
+      "metaphor": "Three-line menu"
+    },
+    {
+      "order": 2,
+      "name": "search",
+      "file": "icons/search.svg",
+      "category": "Navigation",
+      "metaphor": "Magnifier"
+    },
+    {
+      "order": 3,
+      "name": "home",
+      "file": "icons/home.svg",
+      "category": "Navigation",
+      "metaphor": "House with door"
+    },
+    {
+      "order": 4,
+      "name": "account",
+      "file": "icons/account.svg",
+      "category": "Navigation",
+      "metaphor": "Person"
+    },
+    {
+      "order": 5,
+      "name": "bag",
+      "file": "icons/bag.svg",
+      "category": "Commerce",
+      "metaphor": "Shopping bag"
+    },
+    {
+      "order": 6,
+      "name": "cart",
+      "file": "icons/cart.svg",
+      "category": "Commerce",
+      "metaphor": "Shopping cart"
+    },
+    {
+      "order": 7,
+      "name": "tag",
+      "file": "icons/tag.svg",
+      "category": "Commerce",
+      "metaphor": "Price tag"
+    },
+    {
+      "order": 8,
+      "name": "heart",
+      "file": "icons/heart.svg",
+      "category": "Commerce",
+      "metaphor": "Heart"
+    },
+    {
+      "order": 9,
+      "name": "star",
+      "file": "icons/star.svg",
+      "category": "Commerce",
+      "metaphor": "Five-point star"
+    },
+    {
+      "order": 10,
+      "name": "gift",
+      "file": "icons/gift.svg",
+      "category": "Commerce",
+      "metaphor": "Gift box with bow"
+    },
+    {
+      "order": 11,
+      "name": "truck",
+      "file": "icons/truck.svg",
+      "category": "Shipping & support",
+      "metaphor": "Delivery truck"
+    },
+    {
+      "order": 12,
+      "name": "package",
+      "file": "icons/package.svg",
+      "category": "Shipping & support",
+      "metaphor": "Parcel box"
+    },
+    {
+      "order": 13,
+      "name": "calendar",
+      "file": "icons/calendar.svg",
+      "category": "Shipping & support",
+      "metaphor": "Calendar page"
+    },
+    {
+      "order": 14,
+      "name": "clock",
+      "file": "icons/clock.svg",
+      "category": "Shipping & support",
+      "metaphor": "Clock face"
+    },
+    {
+      "order": 15,
+      "name": "chat",
+      "file": "icons/chat.svg",
+      "category": "Shipping & support",
+      "metaphor": "Speech bubble"
+    },
+    {
+      "order": 16,
+      "name": "map-pin",
+      "file": "icons/map-pin.svg",
+      "category": "Outdoors & trust",
+      "metaphor": "Location pin"
+    },
+    {
+      "order": 17,
+      "name": "compass",
+      "file": "icons/compass.svg",
+      "category": "Outdoors & trust",
+      "metaphor": "Compass rose"
+    },
+    {
+      "order": 18,
+      "name": "leaf",
+      "file": "icons/leaf.svg",
+      "category": "Outdoors & trust",
+      "metaphor": "Leaf with vein"
+    },
+    {
+      "order": 19,
+      "name": "shield-check",
+      "file": "icons/shield-check.svg",
+      "category": "Outdoors & trust",
+      "metaphor": "Shield with check"
+    },
+    {
+      "order": 20,
+      "name": "sun",
+      "file": "icons/sun.svg",
+      "category": "Outdoors & trust",
+      "metaphor": "Sun with rays"
+    }
+  ]
+}

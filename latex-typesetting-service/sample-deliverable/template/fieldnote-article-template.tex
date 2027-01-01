@@ -1,0 +1,102 @@
+\documentclass[11pt,letterpaper]{article}
+
+% ---------------------------------------------------------------------------
+% Fieldnote article template
+% ---------------------------------------------------------------------------
+% A clean single-column academic article template used as the starting point
+% for the LaTeX typesetting service.
+%
+% How to use:
+%   1. Replace the title, author block, abstract and body sections with the
+%      client's content.
+%   2. Keep equation labels and cross-references (\label / \ref / \eqref) so
+%      numbering stays automatic.
+%   3. Put cleaned bibliography entries in refs.bib and cite them with
+%      \citep{key} or \citet{key}; use \bibliographystyle{plainnat}.
+%   4. Compile with Tectonic (tectonic -X compile main.tex) or with
+%      pdflatex + bibtex + pdflatex + pdflatex.
+%
+% The preview text below is a style demonstration only. It compiles as-is.
+% ---------------------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true]{hyperref}
+
+\definecolor{teal}{HTML}{0F766E}
+\sisetup{detect-all,table-number-alignment=center}
+\captionsetup{font=small,labelfont=bf}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=4pt}
+
+\title{\bfseries Article Title Goes Here:\\[4pt]
+A Descriptive Subtitle}
+\author{First Author\thanks{Affiliation and funding notes go in this footnote.} \and Second Author\\[2pt]
+\small Department, Institution}
+\date{Month Year}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Replace this paragraph with the paper's abstract. The template keeps the abstract to a single justified paragraph, sets keywords below it, and uses numbered sections, automatic equation and table numbering, and clickable cross-references throughout the body.
+\end{abstract}
+
+\noindent\textbf{Keywords:} keyword one; keyword two; keyword three
+
+\section{Introduction}
+\label{sec:intro}
+
+Open with the problem, the gap and the contribution. Citations use \texttt{natbib} numeric style, for example a parenthetical citation \citep{example2024} or a textual one by \citet{example2024}. Cross-references such as Section~\ref{sec:method} and Equation~\eqref{eq:sample} update automatically.
+
+\section{Method}
+\label{sec:method}
+
+Display equations are centred and numbered on the right:
+\begin{equation}
+\label{eq:sample}
+y = \beta_0 + \beta_1 x + \varepsilon,
+\qquad \varepsilon \sim \mathcal{N}(0, \sigma^2).
+\end{equation}
+
+Tables use \texttt{booktabs} rules and \texttt{siunitx} alignment for numeric columns, as shown in Table~\ref{tab:sample}.
+
+\begin{table}[htbp]
+\centering
+\caption{A sample table with aligned numeric columns.}
+\label{tab:sample}
+\small
+\begin{tabular}{@{}l S[table-format=2.1] S[table-format=1.2]@{}}
+\toprule
+Group & {Mean} & {Score} \\
+\midrule
+Control & 12.4 & 0.82 \\
+Treatment & 14.9 & 0.91 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+
+Use this section for interpretation, limitations and practical implications. Keep claims tied to the reported results, and note any assumptions that affect generalisation.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Close with the main finding and one clear next step.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

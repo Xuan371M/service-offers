@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notion Database Setup &amp; Template Build — Fixed-Scope Workspace Service</title>
+<meta name="description" content="A fixed-scope Notion workspace build for small studios: connected client, project, task and invoice databases, views, page templates, an importable CSV bundle and a step-by-step setup guide. From $200 per workspace.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://xuan371m.github.io/service-offers/notion-database-setup-service/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1c24'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' text-anchor='middle' fill='%235fc7b8'%3EF%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fieldnote Services">
+<meta property="og:title" content="Notion Database Setup &amp; Template Build — Fixed-Scope Workspace Service">
+<meta property="og:description" content="A fixed-scope Notion workspace build for small studios: connected client, project, task and invoice databases, views, page templates, an importable CSV bundle and a step-by-step setup guide. From $200 per workspace.">
+<meta property="og:url" content="https://xuan371m.github.io/service-offers/notion-database-setup-service/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Notion Database Setup &amp; Template Build — Fixed-Scope Workspace Service">
+<meta name="twitter:description" content="A fixed-scope Notion workspace build for small studios: connected client, project, task and invoice databases, views, page templates, an importable CSV bundle and a step-by-step setup guide. From $200 per workspace.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Notion Database Setup & Template Build — Fixed-Scope Workspace Service", "serviceType": "Notion Database Setup & Template Build", "description": "A fixed-scope Notion workspace build for small studios: connected client, project, task and invoice databases, views, page templates, an importable CSV bundle and a step-by-step setup guide. From $200 per workspace.", "url": "https://xuan371m.github.io/service-offers/notion-database-setup-service/", "areaServed": {"@type": "Country", "name": "Canada"}, "provider": {"@type": "Organization", "name": "Fieldnote Services", "url": "https://xuan371m.github.io/service-offers/", "email": "user.taken.371@gmail.com"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://xuan371m.github.io/service-offers/notion-database-setup-service/"}}</script>
+<style>
+  :root {
+    --ink: #1f2937;
+    --muted: #5b6472;
+    --line: #e2ddd3;
+    --paper: #f7f4ef;
+    --card: #ffffff;
+    --accent: #1d4ed8;
+    --accent-soft: #e3ecfd;
+    --accent-dark: #1e3a8a;
+    --warm: #b4532a;
+    --warm-soft: #fbeee6;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--accent); }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  header.site {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(247, 244, 239, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+  .brand { font-weight: 800; letter-spacing: 0.16em; font-size: 13px; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+  .nav-links a:hover { color: var(--ink); }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff !important;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 13px 22px;
+    border-radius: 12px;
+    border: 1px solid var(--accent);
+    font-size: 15px;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .btn:hover { background: var(--accent-dark); }
+  .btn.ghost { background: transparent; color: var(--accent) !important; border-color: var(--accent); }
+  .btn.ghost:hover { background: var(--accent-soft); }
+  .btn.small { padding: 10px 16px; font-size: 14px; }
+  .hero { padding-top: 54px; padding-bottom: 42px; }
+  .eyebrow { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 800; color: var(--warm); margin-bottom: 14px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(34px, 6vw, 54px); line-height: 1.07; letter-spacing: -0.02em; margin: 0 0 18px; font-weight: 600; }
+  .lede { font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); max-width: 700px; margin: 0 0 26px; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+  .hero-note { font-size: 13.5px; color: var(--muted); }
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 30px 0 0; }
+  .strip .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 14px; }
+  .strip .stat strong { display: block; font-size: 22px; letter-spacing: -0.01em; }
+  .strip .stat span { font-size: 13px; color: var(--muted); }
+  section { padding: 42px 0; }
+  section + section { border-top: 1px solid var(--line); }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(26px, 4vw, 36px); line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 10px; font-weight: 600; }
+  .sub { color: var(--muted); max-width: 700px; margin: 0 0 26px; font-size: 16.5px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.3; }
+  .card p { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+  .card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+  .card li { margin-bottom: 6px; }
+  .card .kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .problem-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .problem-list li { background: var(--warm-soft); border: 1px solid #f0d9c9; border-radius: 14px; padding: 14px 16px; font-size: 15px; }
+  .deliverables { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .deliverable { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .num { flex: 0 0 34px; height: 34px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .deliverable h3 { margin: 2px 0 6px; font-size: 17px; }
+  .deliverable p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .sample-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .sample-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+  .sample-db { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .sample-db strong { display: block; font-size: 15px; }
+  .sample-db span { font-size: 13px; color: var(--muted); }
+  .sample-note { font-size: 13px; color: var(--muted); margin: 0; }
+  .steps { counter-reset: step; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; list-style: none; padding: 0; margin: 0; }
+  .steps li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 14px; font-size: 14px; color: var(--muted); }
+  .steps li::before { counter-increment: step; content: counter(step); display: inline-flex; width: 26px; height: 26px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 800; font-size: 13px; align-items: center; justify-content: center; margin-bottom: 8px; }
+  .steps strong { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
+  .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+  .tier { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; display: flex; flex-direction: column; }
+  .tier.featured { border: 2px solid var(--accent); box-shadow: 0 16px 40px rgba(29, 78, 216, 0.12); position: relative; }
+  .tier .tag { font-size: 11.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .tier h3 { margin: 0 0 4px; font-size: 21px; }
+  .tier .price { font-family: Georgia, serif; font-size: 40px; line-height: 1.1; margin: 8px 0 2px; }
+  .tier .price small { font-family: inherit; font-size: 14px; color: var(--muted); font-weight: 400; }
+  .tier .meta { color: var(--muted); font-size: 13.5px; margin-bottom: 14px; }
+  .tier ul { margin: 0 0 20px; padding-left: 18px; font-size: 14.5px; color: var(--muted); }
+  .tier li { margin-bottom: 6px; }
+  .tier .btn { margin-top: auto; }
+  .note-box { background: var(--accent-soft); border: 1px solid #cfe0fb; border-radius: 14px; padding: 16px 18px; margin-top: 18px; font-size: 14px; color: var(--accent-dark); }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-bottom: 10px; }
+  details summary { cursor: pointer; font-weight: 700; font-size: 16px; }
+  details p { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+  .cta-band { background: var(--ink); color: #fff; border-radius: 22px; padding: 34px 28px; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 22px; align-items: center; }
+  .cta-band h2 { color: #fff; margin-bottom: 8px; }
+  .cta-band p { color: #c7cdd6; margin: 0; font-size: 15.5px; }
+  .cta-actions { display: flex; flex-direction: column; gap: 10px; }
+  .cta-actions .btn.ghost { color: #fff !important; border-color: rgba(255,255,255,0.55); }
+  .cta-actions .btn.ghost:hover { background: rgba(255,255,255,0.1); }
+  footer { padding: 28px 0 40px; color: var(--muted); font-size: 13.5px; }
+  footer p { margin: 0 0 6px; }
+  @media (max-width: 860px) {
+    .strip { grid-template-columns: repeat(2, 1fr); }
+    .grid-3, .price-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .sample-grid { grid-template-columns: repeat(2, 1fr); }
+    .cta-band { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 620px) {
+    .problem-list, .deliverables, .grid-2 { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .sample-grid { grid-template-columns: 1fr; }
+    .hero { padding-top: 36px; }
+    .nav-links { gap: 12px; font-size: 13px; }
+    .tier .price { font-size: 34px; }
+  }
+</style>
+</head>
+<body id="top">
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top">NOTION WORKSPACE BUILD</a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#deliverables">Deliverables</a>
+      <a href="#sample">Sample</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn small" href="mailto:user.taken.371@gmail.com?subject=Notion%20workspace%20build%20enquiry">Ask a question</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="eyebrow">Notion database setup &amp; template build</div>
+      <h1 id="hero-title">A clean, connected Notion workspace — built around how your studio actually works</h1>
+      <p class="lede">Send a short intake form and a sample of your current spreadsheet. Get back a complete, importable Notion package: client, project, task and invoice databases with relations, views, page templates, a CSV bundle and a step-by-step setup guide. Fixed scope, fixed price, no subscriptions.</p>
+      <div class="hero-cta">
+        <a class="btn" href="mailto:user.taken.371@gmail.com?subject=Notion%20workspace%20build%20enquiry">Request the intake form</a>
+        <a class="btn ghost" href="#pricing">See package pricing</a>
+      </div>
+      <p class="hero-note">Packages from $200 per workspace · Starter 3 business days · Studio 5 business days · Custom Hub 7 business days</p>
+      <div class="strip" aria-label="At a glance">
+        <div class="stat"><strong>$200–$750</strong><span>flat price per workspace</span></div>
+        <div class="stat"><strong>2–5</strong><span>connected databases by tier</span></div>
+        <div class="stat"><strong>10</strong><span>views specified in Studio</span></div>
+        <div class="stat"><strong>1–2</strong><span>revision rounds included</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="problem" aria-labelledby="problem-title">
+    <div class="wrap">
+      <h2 id="problem-title">When the business lives in six tabs and a notes app</h2>
+      <p class="sub">You already know Notion could hold your client work. The hard part is designing the databases, relations and views so the workspace actually stays usable after week two.</p>
+      <ul class="problem-list">
+        <li>Clients in one spreadsheet, projects in another, tasks on sticky notes.</li>
+        <li>Nobody knows how many package hours are left or which invoice is still unpaid.</li>
+        <li>Every new project starts from a blank page instead of a repeatable brief.</li>
+        <li>Templates and dashboards take a weekend to build — and still need rethinking later.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="deliverables" aria-labelledby="deliverables-title">
+    <div class="wrap">
+      <h2 id="deliverables-title">What you get in every build</h2>
+      <p class="sub">Every package is delivered as files you import into your own Notion workspace, so you keep full ownership and control of your account and data.</p>
+      <div class="deliverables">
+        <div class="deliverable">
+          <div class="num">1</div>
+          <div>
+            <h3>Database schema</h3>
+            <p>Every database with exact property names, property types, select options, relations, rollups and formulas — ready to follow step by step.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="num">2</div>
+          <div>
+            <h3>Views and filters specification</h3>
+            <p>Each view's layout, filter logic, grouping, sort order and visible properties, written so you can recreate it in Notion without guessing.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="num">3</div>
+          <div>
+            <h3>Page templates with prompts</h3>
+            <p>Client brief, project brief, weekly client update and meeting notes templates with prompts and a worked example for each.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="num">4</div>
+          <div>
+            <h3>Importable CSV bundle</h3>
+            <p>One CSV per database with headers matching the schema and clearly labelled fictional sample rows, ready to import into Notion.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="num">5</div>
+          <div>
+            <h3>Step-by-step setup guide</h3>
+            <p>Import, convert property types, map relations, add rollups and formulas, build views and install templates — written for a first-time database builder.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="num">6</div>
+          <div>
+            <h3>Written walkthrough</h3>
+            <p>What the finished workspace should show with the sample data, with expected values for every view so you can confirm the setup in minutes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sample" aria-labelledby="sample-title">
+    <div class="wrap">
+      <h2 id="sample-title">See the sample workspace</h2>
+      <p class="sub">A complete Studio package sample is ready to share: a fictional four-person brand and web studio called Fern &amp; Field Studio, with four connected databases and ten views.</p>
+      <div class="sample-box">
+        <div class="sample-grid">
+          <div class="sample-db"><strong>Clients</strong><span>6 sample rows · status, tier, contact, source</span></div>
+          <div class="sample-db"><strong>Projects</strong><span>7 sample rows · budget, invoiced rollup, tasks count</span></div>
+          <div class="sample-db"><strong>Tasks</strong><span>12 sample rows · status, priority, due date, owner</span></div>
+          <div class="sample-db"><strong>Invoices</strong><span>7 sample rows · sent, paid, overdue, draft</span></div>
+        </div>
+        <p class="sample-note">All names, emails, dates and amounts in the sample are fictional. The sample bundle includes the schema, views specification, four page templates, CSV import bundle, setup guide and walkthrough. Ask for the sample when you enquire.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <h2 id="process-title">How the build works</h2>
+      <p class="sub">A short written process, no meetings required unless you choose the Custom Hub tier.</p>
+      <ol class="steps">
+        <li><strong>Intake</strong>Fill in the intake form: what you track today, must-have views, sample rows.</li>
+        <li><strong>Scope</strong>Approve the fixed-scope proposal: tier, price, deliverables and dates.</li>
+        <li><strong>Build</strong>Schema, views, templates, CSV bundle, setup guide and walkthrough are produced and checked.</li>
+        <li><strong>Delivery</strong>You receive the complete folder or zip with a short handover note.</li>
+        <li><strong>Revisions</strong>One or two revision rounds within 14 days, then it is yours to keep.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <h2 id="pricing-title">Flat pricing per workspace</h2>
+      <p class="sub">Prices are in USD and fixed for the scope listed. A 50% deposit reserves your start date; the balance is due on delivery. Out-of-scope additions are quoted in writing before any work starts.</p>
+      <div class="price-grid">
+        <div class="tier">
+          <div class="tag">Starter</div>
+          <h3>For solo freelancers</h3>
+          <div class="price">$200<small> / workspace</small></div>
+          <div class="meta">3 business days · 1 revision round</div>
+          <ul>
+            <li>2 databases: Clients and Projects</li>
+            <li>Up to 4 views with filters and sorts</li>
+            <li>2 page templates with prompts</li>
+            <li>CSV import bundle with fictional sample rows</li>
+            <li>Schema, views specification and setup guide</li>
+            <li>1 revision round within 14 days</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/4gM00kfzP97naBC2VG3ZM1K">Pay $200 now — Starter</a><br><a class="deposit-link" href="https://buy.stripe.com/fZu3cwcnD3N34deao83ZM1L" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $100</a>
+        </div>
+        <div class="tier featured">
+          <div class="tag">Most complete for studios</div>
+          <h3>Studio</h3>
+          <div class="price">$450<small> / workspace</small></div>
+          <div class="meta">5 business days · 2 revision rounds</div>
+          <ul>
+            <li>4 databases: Clients, Projects, Tasks and Invoices</li>
+            <li>Relations, 2 rollups and 2 formulas</li>
+            <li>Up to 10 views with filters, grouping and sorts</li>
+            <li>4 page templates with prompts</li>
+            <li>CSV import bundle, setup guide and written walkthrough</li>
+            <li>2 revision rounds within 14 days</li>
+          </ul>
+          <a class="btn" href="https://buy.stripe.com/9B68wQ3R7fvLfVWao83ZM1M">Pay $450 now — Studio</a><br><a class="deposit-link" href="https://buy.stripe.com/4gMfZi0EVdnDeRS9k43ZM1N" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $225</a>
+        </div>
+        <div class="tier">
+          <div class="tag">Custom Hub</div>
+          <h3>For teams with one extra workflow</h3>
+          <div class="price">$750<small> / workspace</small></div>
+          <div class="meta">7 business days · 2 revision rounds</div>
+          <ul>
+            <li>Everything in Studio</li>
+            <li>1 additional custom database</li>
+            <li>Up to 4 extra views</li>
+            <li>1 custom dashboard page layout</li>
+            <li>45-minute handover call (scheduled by email)</li>
+            <li>2 revision rounds within 14 days</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/8x28wQ5ZfdnD112eEo3ZM1O">Pay $750 now — Custom Hub</a><br><a class="deposit-link" href="https://buy.stripe.com/bJe5kE1IZabraBC1RC3ZM1P" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $375</a>
+        </div>
+      </div>
+      <div class="note-box">
+        <strong>Not sure which tier fits?</strong> Email a short list of what you track today to <a href="mailto:user.taken.371@gmail.com">user.taken.371@gmail.com</a> and you will get a recommendation and a fixed-scope proposal within one business day. Ready to start after your proposal is approved? <span class="btn ghost"><a href="https://buy.stripe.com/fZu3cwcnD3N34deao83ZM1L">Pay 50% deposit — Starter $100</a> · <a href="https://buy.stripe.com/4gMfZi0EVdnDeRS9k43ZM1N">Pay 50% deposit — Studio $225</a> · <a href="https://buy.stripe.com/bJe5kE1IZabraBC1RC3ZM1P">Pay 50% deposit — Custom Hub $375</a></span> for the 50% deposit.
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title">Questions people ask before starting</h2>
+      <details>
+        <summary>Do I need to give you access to my Notion account?</summary>
+        <p>No. The deliverable is a folder of Markdown and CSV files plus a setup guide that you import into your own Notion workspace. Nobody logs in to your account, and you keep full control of your data.</p>
+      </details>
+      <details>
+        <summary>Will this replace my accounting software?</summary>
+        <p>No. The Invoices database is a simple tracker for invoice status and follow-ups. It is not an accounting or tax record and does not provide accounting, tax or financial advice. Keep statutory records in your accounting system.</p>
+      </details>
+      <details>
+        <summary>Can you migrate my existing spreadsheet data?</summary>
+        <p>The package includes a CSV bundle with fictional sample rows that match your fields, plus instructions for importing your own rows with the same headers. Cleaning and mapping a large existing dataset is quoted separately before work starts.</p>
+      </details>
+      <details>
+        <summary>What if I want changes after delivery?</summary>
+        <p>Starter includes 1 revision round and Studio and Custom Hub include 2 rounds within 14 days of delivery. A round covers adjustments to the agreed scope such as renaming, reordering, changing select options or adjusting filters. New databases, views or automations are quoted as add-ons.</p>
+      </details>
+      <details>
+        <summary>How long does it take?</summary>
+        <p>Turnaround is 3 business days for Starter, 5 for Studio and 7 for Custom Hub, counted from when the completed intake form and 50% deposit are received. The clock pauses if information is missing.</p>
+      </details>
+      <details>
+        <summary>What is not included?</summary>
+        <p>Notion account or plan costs, integrations and automations, ongoing maintenance or training beyond the Custom Hub handover call, branding or copywriting, and any guarantee of revenue or time savings. The service delivers the documented workspace package on time.</p>
+      </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="cta-title">Ready for a workspace that fits how you work?</h2>
+          <p>Email the intake request or a quick note about what you track today. You will get a fixed-scope proposal with tier, price and dates within one business day.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn" href="mailto:user.taken.371@gmail.com?subject=Notion%20workspace%20build%20enquiry">Email user.taken.371@gmail.com</a>
+          <span class="btn ghost"><a href="https://buy.stripe.com/fZu3cwcnD3N34deao83ZM1L">Pay 50% deposit — Starter $100</a> · <a href="https://buy.stripe.com/4gMfZi0EVdnDeRS9k43ZM1N">Pay 50% deposit — Studio $225</a> · <a href="https://buy.stripe.com/bJe5kE1IZabraBC1RC3ZM1P">Pay 50% deposit — Custom Hub $375</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Notion Database Setup &amp; Template Build</strong> — a fixed-scope workspace service for small studios. · Contact: <a href="mailto:user.taken.371@gmail.com">user.taken.371@gmail.com</a></p>
+    <p>Notion is a trademark of Notion Labs, Inc. This service is independent and is not affiliated with or endorsed by Notion. Sample data shown or shared is fictional. Nothing on this page is accounting, tax, legal or financial advice.</p>
+  </div>
+</footer>
+</body>
+</html>

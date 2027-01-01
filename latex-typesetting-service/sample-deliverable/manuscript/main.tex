@@ -1,0 +1,322 @@
+\documentclass[11pt,letterpaper]{article}
+
+% ---------------------------------------------------------------------------
+% Fieldnote article template -- sample deliverable
+% Engine: XeTeX (Tectonic 0.17.0) or pdfLaTeX + BibTeX
+% Packages: all from the standard TeX Live / Tectonic bundle
+% ---------------------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true]{hyperref}
+
+\definecolor{teal}{HTML}{0F766E}
+\sisetup{detect-all,table-number-alignment=center}
+\captionsetup{font=small,labelfont=bf}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=4pt}
+
+\title{\bfseries Adaptive Headway Spacing for Urban Rail Platforms:\\[4pt]
+A Fluid Queue Approximation}
+\author{Avery L. Sample\thanks{Sample deliverable prepared for the Fieldnote LaTeX typesetting service. The manuscript, authors, data and references are fictional and are included only to demonstrate template setup, conversion, citation cleanup and compile checks.} \and Jordan K. Example\\[2pt]
+\small Northbridge Institute of Technology (fictional)}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Uneven headways on urban rail platforms produce long waits for some passengers and idle capacity for others, especially when demand shifts faster than a printed timetable can respond. This paper develops a one-parameter adaptive headway spacing rule built on a fluid queue approximation. The platform is modelled as a batch-service queue in which passenger arrivals are served by trains of fixed capacity at a controllable headway. From the fluid wait expression we derive the sensitivity of mean waiting time to headway, a local stability bound for the discrete feedback controller, and a closed-form fixed point for a target wait level. On a synthetic three-scenario testbed with demand of 40, 60 and 80 passengers per minute, the adaptive rule holds mean wait at 5.00 minutes in every scenario, whereas a fixed five-minute headway lets mean wait rise from 4.17 to 12.50 minutes. A short convergence study and a constrained cost comparison illustrate how the rule can be tuned and where its limits lie.
+\end{abstract}
+
+\noindent\textbf{Keywords:} urban rail; headway control; fluid queue; waiting time; adaptive timetable
+
+\section{Introduction}
+\label{sec:intro}
+
+Headway regularization is a long-standing concern in transit operations, and holding strategies have been studied for decades as a way to keep vehicles evenly spaced \citep{alvarez2019}. Waiting time on platforms is the part of a trip that passengers notice most directly, and perceived service quality is closely tied to how long and how predictably passengers wait \citep{dahl2020}. Crowding and capacity limits interact with headways in ways a fixed timetable cannot absorb: when demand rises, a train that was adequate at the design load can leave passengers behind, and the queue that follows feeds on itself \citep{grant2022}.
+
+Fluid approximations offer a compact way to reason about these effects. For batch-service platform queues, closed-form wait expressions can be derived from a small number of parameters and are easy to explain to planners and operators \citep{chen2021}. Practical summaries of fluid queue bounds are available for transit planning \citep{lopez2025}, and the regularity of passenger arrivals at busy platforms affects how well such approximations track observed waiting \citep{kowalski2020}. Feedback controllers for headways have also been analysed in discrete time, with stability conditions that depend on the sensitivity of the plant \citep{fernandez2018,ito2017}. Rolling-horizon timetabling and the data needed for real-time headway management have been discussed in recent work \citep{hassan2023,jensen2024}.
+
+This paper makes three contributions. First, it states a one-parameter adaptive headway spacing rule in which the next headway depends only on the current mean-wait estimate and a target wait level (Section~\ref{sec:model}). Second, it derives a local stability condition for the rule and a closed-form fixed point for the target wait (Section~\ref{sec:model} and Appendix~\ref{app:derivation}). Third, it compares the rule with fixed headways on a synthetic testbed and examines convergence and a constrained cost objective (Section~\ref{sec:experiments}). The analysis is deliberately stylised: the goal is a transparent baseline that practitioners can calibrate with their own data, not a validated operational tool.
+
+\section{Fluid Queue Model}
+\label{sec:model}
+
+\subsection{Notation and assumptions}
+
+We consider a single platform served by trains of fixed capacity $C$ passengers. Let $\lambda \ge 0$ be the passenger arrival rate in passengers per minute, $h \in [h_{\min}, h_{\max}]$ the headway in minutes, and $\mu = C/h$ the service rate in passengers per minute. The utilisation ratio is
+\begin{equation}
+\label{eq:utilization}
+\rho(h,\lambda) = \frac{\lambda}{\mu} = \frac{\lambda h}{C}.
+\end{equation}
+A steady queue exists only when $\rho < 1$. Table~\ref{tab:parameters} lists the notation and the baseline values used throughout the numerical examples. Arrivals are treated as a continuous fluid, trains are treated as batch service opportunities, and the analysis ignores within-train congestion, walking time and passenger heterogeneity.
+
+\begin{table}[htbp]
+\centering
+\caption{Notation and baseline parameter values for the sample testbed.}
+\label{tab:parameters}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Description & Baseline value \\
+\midrule
+$\lambda$ & Passenger arrival rate & 40, 60, 80 pax/min \\
+$C$ & Train capacity & 500 pax \\
+$h$ & Headway (decision variable) & $[3.0, 8.0]$ min \\
+$h_0$ & Initial headway & 5.0 min \\
+$W_{\mathrm{ref}}$ & Target mean wait & 5.0 min \\
+$\kappa$ & Controller gain & 0.35 \\
+$\alpha$ & Weight on waiting time in $J$ & 1.0 \\
+$\beta$ & Weight on service frequency in $J$ & 10.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Mean waiting time}
+
+Under uniform arrivals and a fluid queue that empties every cycle, the mean wait is the sum of half a headway and a congestion term that grows with utilisation:
+\begin{equation}
+\label{eq:wait}
+W(h,\lambda) = \frac{h}{2\left(1 - \rho(h,\lambda)\right)}
+             = \frac{h}{2\left(1 - \lambda h / C\right)},
+\qquad 0 \le \rho(h,\lambda) < 1.
+\end{equation}
+At low demand the wait approaches half a headway, which is the familiar average wait for uniformly spaced service. As $\rho$ approaches one, the denominator shrinks and waiting grows sharply. The derivative with respect to headway, derived in Appendix~\ref{app:derivation}, is
+\begin{equation}
+\label{eq:sensitivity}
+\frac{\partial W}{\partial h}(h,\lambda)
+= \frac{1}{2\left(1 - \lambda h / C\right)^{2}} > 0.
+\end{equation}
+Longer headways always increase mean wait, and the marginal effect grows as utilisation rises. This monotonicity is what makes a simple feedback rule attractive: the sign of the correction is unambiguous, and only the magnitude of the step has to be tuned.
+
+\subsection{Adaptive spacing rule}
+
+Let $n$ index discrete update epochs, for example successive train departures or control intervals. Given the current headway $h_n$ and the current wait estimate $W_n = W(h_n,\lambda_n)$, the controller updates
+\begin{equation}
+\label{eq:controller}
+h_{n+1} = \Pi_{[h_{\min}, h_{\max}]}\!\left(h_n - \kappa\left(W_n - W_{\mathrm{ref}}\right)\right),
+\end{equation}
+where $\Pi$ clips the result to the feasible headway range and $\kappa > 0$ is a dimensionless gain. When the estimated wait exceeds the target, the controller shortens the headway; when the wait is below target, it lengthens the headway. Clipping prevents the rule from commanding headways outside the operational range.
+
+At a fixed point with constant demand, $W(h^{*},\lambda) = W_{\mathrm{ref}}$ whenever the solution lies inside the feasible interval. Solving \eqref{eq:wait} gives
+\begin{equation}
+\label{eq:fixedpoint}
+h^{*}(\lambda) = \frac{2 W_{\mathrm{ref}}}{1 + 2 W_{\mathrm{ref}}\lambda/C}.
+\end{equation}
+The fixed point is decreasing in demand and increasing in the target wait, as expected. If $h^{*}$ falls outside $[h_{\min}, h_{\max}]$, the controller saturates at the nearest bound and the target wait is not reached; this is the regime in which the operator must add capacity or accept a higher wait.
+
+\subsection{Local stability}
+
+Linearising \eqref{eq:controller} around the fixed point gives $h_{n+1} - h^{*} \approx \left(1 - \kappa W'(h^{*})\right)\left(h_n - h^{*}\right)$, where $W'$ is the derivative in \eqref{eq:sensitivity}. The fixed point is locally stable when the absolute value of this multiplier is less than one, which yields
+\begin{equation}
+\label{eq:stability}
+0 < \kappa < \frac{2}{W'(h^{*},\lambda)}
+= 4\left(1 - \frac{\lambda h^{*}}{C}\right)^{2}.
+\end{equation}
+At higher demand the feasible gain interval shrinks because the wait curve becomes steeper. With $W_{\mathrm{ref}} = 5.0$ minutes and $C = 500$ passengers, the upper bound on $\kappa$ is approximately $1.235$ at $\lambda = 40$, $0.826$ at $\lambda = 60$, and $0.592$ at $\lambda = 80$. The baseline gain $\kappa = 0.35$ sits comfortably inside all three bounds.
+
+\subsection{A constrained cost objective}
+
+To compare the adaptive rule with fixed headways, we also evaluate a simple cost function that trades waiting time against service frequency:
+\begin{equation}
+\label{eq:objective}
+J(h,\lambda) = \alpha\, W(h,\lambda) + \frac{\beta}{h},
+\qquad h \in [h_{\min}, h_{\max}],
+\end{equation}
+where $\alpha > 0$ prices one minute of mean wait and $\beta > 0$ prices one unit of service frequency (more frequent service has a larger $1/h$ term). Differentiating and setting the derivative to zero gives
+\begin{equation}
+\label{eq:foc}
+\frac{\alpha}{2\left(1 - \lambda h / C\right)^{2}} = \frac{\beta}{h^{2}}.
+\end{equation}
+Equation \eqref{eq:foc} has a closed-form solution when the bound is not active, and otherwise the optimum sits at $h_{\min}$. Section~\ref{sec:experiments} reports both cases.
+
+\section{Numerical Experiments}
+\label{sec:experiments}
+
+\subsection{Synthetic testbed}
+
+The testbed uses the baseline values in Table~\ref{tab:parameters} and three demand levels: $\lambda = 40$, $60$ and $80$ passengers per minute. These levels correspond to utilisation ratios of $0.40$, $0.60$ and $0.80$ at the initial five-minute headway. All numbers in this section are computed directly from Equations \eqref{eq:wait}--\eqref{eq:foc} on synthetic data; no field measurements were used.
+
+\subsection{Fixed headways versus adaptive spacing}
+
+Table~\ref{tab:policies} compares three fixed headways with the adaptive rule after convergence. A fixed four-minute headway keeps waits low but requires the most frequent service. A fixed five-minute headway is adequate at $\lambda = 40$ but produces a mean wait of 12.50 minutes at $\lambda = 80$. A fixed six-minute headway is close to instability at $\lambda = 80$, where utilisation reaches $0.96$ and mean wait rises to 75.00 minutes. The adaptive rule instead selects $h^{*} = 5.556$, $4.545$ and $3.846$ minutes for the three demand levels and holds mean wait at 5.00 minutes in each case, staying inside the feasible interval $[3.0, 8.0]$ throughout.
+
+\begin{table}[htbp]
+\centering
+\caption{Mean waiting time (minutes) for fixed headways and the adaptive rule after convergence. Adaptive headways $h^{*}$ are in minutes; $W^{*} = 5.00$ minutes by construction.}
+\label{tab:policies}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}S[table-format=2.0] S[table-format=2.2] S[table-format=2.2] S[table-format=2.2] S[table-format=1.3] S[table-format=2.2]@{}}
+\toprule
+{$\lambda$} & {$W$ at $h=4$} & {$W$ at $h=5$} & {$W$ at $h=6$} & {Adaptive $h^{*}$} & {Adaptive $W^{*}$} \\
+\midrule
+40 & 2.94 & 4.17 & 5.77 & 5.556 & 5.00 \\
+60 & 3.85 & 6.25 & 10.71 & 4.545 & 5.00 \\
+80 & 5.56 & 12.50 & 75.00 & 3.846 & 5.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.7cm,y=0.30cm,font=\small]
+  \draw[->,thick] (0,0) -- (3.75,0) node[below right] {Demand $\lambda$ (pax/min)};
+  \draw[->,thick] (0,0) -- (0,14.6) node[above] {Mean wait $W$ (min)};
+  \foreach \y in {0,2,4,6,8,10,12,14} {
+    \draw[gray!60] (0,\y) -- (-0.06,\y);
+    \node[left,font=\scriptsize] at (-0.08,\y) {\y};
+  }
+  \foreach \x/\lab in {0.75/40,1.85/60,2.95/80} {
+    \draw[gray!60] (\x,0) -- (\x,-0.3);
+    \node[below,font=\scriptsize] at (\x,-0.35) {\lab};
+  }
+  % fixed h=5 bars
+  \fill[gray!55] (0.35,0) rectangle (0.68,4.17);
+  \fill[gray!55] (1.45,0) rectangle (1.78,6.25);
+  \fill[gray!55] (2.55,0) rectangle (2.88,12.50);
+  % adaptive bars
+  \fill[teal!75] (0.82,0) rectangle (1.15,5.00);
+  \fill[teal!75] (1.92,0) rectangle (2.25,5.00);
+  \fill[teal!75] (3.02,0) rectangle (3.35,5.00);
+  \node[above,font=\scriptsize] at (0.515,4.17) {4.17};
+  \node[above,font=\scriptsize] at (1.615,6.25) {6.25};
+  \node[above,font=\scriptsize] at (2.715,12.50) {12.50};
+  \node[above,font=\scriptsize] at (0.985,5.00) {5.00};
+  \node[above,font=\scriptsize] at (2.085,5.00) {5.00};
+  \node[above,font=\scriptsize] at (3.185,5.00) {5.00};
+  % legend below axis
+  \fill[gray!55] (0.25,-3.55) rectangle (0.42,-3.15);
+  \node[right,font=\scriptsize] at (0.44,-3.35) {Fixed $h=5$ min};
+  \fill[teal!75] (1.95,-3.55) rectangle (2.12,-3.15);
+  \node[right,font=\scriptsize] at (2.14,-3.35) {Adaptive rule};
+\end{tikzpicture}
+\caption{Mean waiting time at three demand levels for a fixed five-minute headway and the adaptive spacing rule. Bars are drawn from the values in Table~\ref{tab:policies}.}
+\label{fig:bars}
+\end{figure}
+
+Figure~\ref{fig:bars} visualises the comparison. The fixed five-minute policy tracks the adaptive rule at low demand but diverges sharply as utilisation rises, while the adaptive rule keeps mean wait flat by shortening the headway in the higher-demand scenarios.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=10mm and 12mm,font=\small,
+  box/.style={draw,rounded corners=3pt,align=center,minimum height=11mm,minimum width=27mm,fill=gray!8},
+  ctrl/.style={draw,rounded corners=3pt,align=center,minimum height=11mm,minimum width=31mm,fill=teal!12,draw=teal!70!black}]
+  \node[box] (arr) {Passenger arrivals\\$\lambda(t)$ pax/min};
+  \node[box,right=of arr] (queue) {Platform queue\\$Q(t)$};
+  \node[box,right=of queue] (train) {Batch service\\capacity $C$, headway $h(t)$};
+  \node[ctrl,below=14mm of train] (ctrl) {Adaptive controller\\$h_{n+1} = h_n - \kappa(W_n - W_{\mathrm{ref}})$};
+  \draw[-{Latex[length=2.4mm]},thick] (arr) -- (queue);
+  \draw[-{Latex[length=2.4mm]},thick] (queue) -- (train);
+  \draw[-{Latex[length=2.4mm]},thick] (train.south) -- node[right,font=\scriptsize] {wait estimate $W_n$} (ctrl.north);
+  \draw[-{Latex[length=2.4mm]},thick,teal!70!black] (ctrl.east) -- ++(1.0,0) |- node[pos=0.25,right,font=\scriptsize] {adjust $h$} (train.east);
+\end{tikzpicture}
+\caption{Closed-loop structure of the adaptive spacing rule. The controller reads the estimated mean wait implied by the current queue and service rate and adjusts the next headway within the feasible range.}
+\label{fig:loop}
+\end{figure}
+
+\subsection{Convergence of the controller}
+
+Table~\ref{tab:convergence} traces the controller at $\lambda = 80$ starting from the initial headway $h_0 = 5.0$ minutes with gain $\kappa = 0.35$. The first update clips at the lower bound $h_{\min} = 3.0$ because the initial wait estimate of 12.50 minutes produces a step larger than the feasible range. The next update overshoots slightly in the other direction, and the headway then settles to the fixed point $h^{*} = 3.846$ minutes within five updates. The oscillation is mild and dies out, consistent with the stability bound in \eqref{eq:stability}.
+
+\begin{table}[htbp]
+\centering
+\caption{Convergence of the adaptive controller at $\lambda = 80$ pax/min from $h_0 = 5.0$ min with $\kappa = 0.35$. The final column is the clipped next headway.}
+\label{tab:convergence}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}S[table-format=1.0] S[table-format=1.3] S[table-format=2.3] S[table-format=1.3]@{}}
+\toprule
+{$n$} & {$h_n$ (min)} & {$W(h_n,80)$ (min)} & {$h_{n+1}$ (min)} \\
+\midrule
+0 & 5.000 & 12.500 & 3.000 \\
+1 & 3.000 & 2.885 & 3.740 \\
+2 & 3.740 & 4.658 & 3.860 \\
+3 & 3.860 & 5.048 & 3.843 \\
+4 & 3.843 & 4.991 & 3.847 \\
+5 & 3.847 & 5.002 & 3.846 \\
+6 & 3.846 & 5.000 & 3.846 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Constrained cost comparison}
+
+Using $\alpha = 1$ and $\beta = 10$ in \eqref{eq:objective}, Table~\ref{tab:objective} reports the constrained optimum on $[3.0, 8.0]$. At $\lambda = 40$ the unconstrained solution $h = 3.294$ minutes lies inside the interval. At $\lambda = 60$ and $\lambda = 80$ the unconstrained optimum falls below the minimum headway, so the constrained optimum is the bound $h = 3.0$ minutes. The comparison shows the trade-off the adaptive rule sidesteps: a wait target can always be tracked inside the feasible range if capacity is sufficient, but a cost-optimal headway can saturate the lower bound at high demand, which is a signal to add train capacity rather than shorten headways further.
+
+\begin{table}[htbp]
+\centering
+\caption{Constrained cost optimum for $J(h,\lambda) = W(h,\lambda) + 10/h$ on $h \in [3.0, 8.0]$.}
+\label{tab:objective}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}S[table-format=2.0] S[table-format=1.3] S[table-format=1.3] S[table-format=1.3] l@{}}
+\toprule
+{$\lambda$} & {$h^{\dagger}$ (min)} & {$W$ (min)} & {$J$} & Regime \\
+\midrule
+40 & 3.294 & 2.236 & 5.272 & Interior \\
+60 & 3.000 & 2.344 & 5.677 & Bound $h_{\min}$ \\
+80 & 3.000 & 2.885 & 6.218 & Bound $h_{\min}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+
+Three practical points follow from the model. First, the adaptive rule is simple enough to audit: it has one gain, one target wait and two operational bounds, and each quantity has a clear interpretation for schedulers. Second, the stability bound \eqref{eq:stability} tightens as utilisation rises, so a gain chosen for off-peak demand should be checked against the busiest expected period before deployment. Third, the fixed-point formula \eqref{eq:fixedpoint} shows when a wait target becomes infeasible: if the required headway drops below $h_{\min}$, the target cannot be met by spacing alone and additional capacity or platform management is needed.
+
+The model also has clear limitations. The fluid approximation smooths out train arrivals and individual passenger behaviour, and it ignores connections, walking time and crowding inside vehicles. Arrival regularity can shift observed waits away from the uniform-arrival assumption \citep{kowalski2020}, and real controllers must cope with noisy estimates of demand and dwell time \citep{fernandez2018}. The synthetic scenarios in Section~\ref{sec:experiments} are intended to make the mechanics transparent; calibrating the parameters against operator data and validating the rule in simulation or a limited trial would be the natural next step \citep{jensen2024,hassan2023}. Finally, the cost weights $\alpha$ and $\beta$ are policy choices rather than empirical estimates, and different weights can change the preferred headway substantially.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper presented a fluid queue approximation for platform waiting time and used it to derive a one-parameter adaptive headway spacing rule with a closed-form fixed point and a local stability condition. In a synthetic three-scenario testbed the rule held mean wait at the target level across demand levels where fixed headways produced waits ranging from 4.17 to 75.00 minutes, while staying inside the feasible headway range. The rule is best read as a transparent baseline for headway control: it makes the trade-off between wait, frequency and capacity explicit and provides simple bounds that planners can check before tuning a controller on real data.
+
+\appendix
+
+\section{Derivation of the Sensitivity and Stability Bound}
+\label{app:derivation}
+
+Write $a = \lambda/C$ and $\rho = ah$. The waiting-time expression \eqref{eq:wait} is $W(h) = h / \left(2(1 - ah)\right)$. Applying the quotient rule,
+\begin{align}
+W'(h) &= \frac{2(1 - ah) - h\left(-2a\right)}{\left(2(1 - ah)\right)^{2}} \notag \\
+      &= \frac{2 - 2ah + 2ah}{4(1 - ah)^{2}}
+       = \frac{1}{2(1 - ah)^{2}},
+\end{align}
+which is Equation~\eqref{eq:sensitivity}. For the fixed point, set $W(h^{*}) = W_{\mathrm{ref}}$:
+\begin{align}
+\frac{h^{*}}{2(1 - ah^{*})} &= W_{\mathrm{ref}} \notag \\
+h^{*} &= 2W_{\mathrm{ref}} - 2W_{\mathrm{ref}} a h^{*} \notag \\
+h^{*}\left(1 + 2W_{\mathrm{ref}} a\right) &= 2W_{\mathrm{ref}},
+\end{align}
+which rearranges to Equation~\eqref{eq:fixedpoint}. For stability, the discrete update without clipping is $h_{n+1} = h_n - \kappa\left(W(h_n) - W_{\mathrm{ref}}\right)$. Expanding $W$ to first order around $h^{*}$ gives
+\begin{equation}
+h_{n+1} - h^{*} \approx \left(1 - \kappa W'(h^{*})\right)\left(h_n - h^{*}\right).
+\end{equation}
+Requiring $\left|1 - \kappa W'(h^{*})\right| < 1$ gives $0 < \kappa W'(h^{*}) < 2$, and substituting $W'(h^{*}) = 1/\left(2(1 - ah^{*})^{2}\right)$ yields
+\begin{equation}
+0 < \kappa < 4\left(1 - ah^{*}\right)^{2},
+\end{equation}
+which is Equation~\eqref{eq:stability}. At the boundary $\kappa = 4(1 - ah^{*})^{2}$ the multiplier equals $-1$ and the linearised system oscillates without decay; clipping and nonlinearities determine behaviour beyond the local analysis.
+
+\section{Reproducibility Notes}
+\label{app:repro}
+
+All numerical values in Tables~\ref{tab:policies}--\ref{tab:objective} follow directly from Equations \eqref{eq:wait}--\eqref{eq:foc} with the parameters in Table~\ref{tab:parameters}. The source is typeset with the standard \texttt{article} class and compiled with XeTeX (Tectonic) or pdfLaTeX with BibTeX. No external data files are required. The sample is fictional and is not associated with any real transit operator or dataset.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

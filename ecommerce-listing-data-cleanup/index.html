@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-commerce Product Listing Data Cleanup | Fixed-Price Catalog Cleanup in 3–5 Days</title>
+<meta name="description" content="A fixed-price product listing data cleanup service: standardize titles and attributes, map categories, merge duplicates, flag missing fields and deliver a schema-validated clean import CSV with a full change log.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://xuan371m.github.io/service-offers/ecommerce-listing-data-cleanup/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1c24'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' text-anchor='middle' fill='%235fc7b8'%3EF%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fieldnote Services">
+<meta property="og:title" content="E-commerce Product Listing Data Cleanup | Fixed-Price Catalog Cleanup in 3–5 Days">
+<meta property="og:description" content="A fixed-price product listing data cleanup service: standardize titles and attributes, map categories, merge duplicates, flag missing fields and deliver a schema-validated clean import CSV with a full change log.">
+<meta property="og:url" content="https://xuan371m.github.io/service-offers/ecommerce-listing-data-cleanup/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="E-commerce Product Listing Data Cleanup | Fixed-Price Catalog Cleanup in 3–5 Days">
+<meta name="twitter:description" content="A fixed-price product listing data cleanup service: standardize titles and attributes, map categories, merge duplicates, flag missing fields and deliver a schema-validated clean import CSV with a full change log.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "E-commerce Product Listing Data Cleanup | Fixed-Price Catalog Cleanup in 3–5 Days", "serviceType": "E-commerce Product Listing Data Cleanup", "description": "A fixed-price product listing data cleanup service: standardize titles and attributes, map categories, merge duplicates, flag missing fields and deliver a schema-validated clean import CSV with a full change log.", "url": "https://xuan371m.github.io/service-offers/ecommerce-listing-data-cleanup/", "areaServed": {"@type": "Country", "name": "Canada"}, "provider": {"@type": "Organization", "name": "Fieldnote Services", "url": "https://xuan371m.github.io/service-offers/", "email": "user.taken.371@gmail.com"}, "offers": {"@type": "Offer", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://xuan371m.github.io/service-offers/ecommerce-listing-data-cleanup/"}}</script>
+
+<style>
+  :root {
+    --ink: #1f2937;
+    --muted: #5b6472;
+    --teal: #0f766e;
+    --teal-dark: #115e59;
+    --teal-soft: #ccfbf1;
+    --paper: #f7f4ef;
+    --card: #ffffff;
+    --line: #e2dcd0;
+    --amber: #92400e;
+    --amber-soft: #fef3c7;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  a { color: var(--teal-dark); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  header.site { padding: 20px 0; }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .brand { font-weight: 800; letter-spacing: 3px; font-size: 13px; color: var(--teal); text-decoration: none; }
+  nav.top { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; font-weight: 600; }
+  nav.top a { color: var(--ink); text-decoration: none; }
+  nav.top a:hover { color: var(--teal); }
+  .hero { padding: 42px 0 34px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 42px; align-items: center; }
+  .eyebrow { font-size: 12px; letter-spacing: 2.2px; text-transform: uppercase; font-weight: 800; color: var(--teal); margin: 0 0 12px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 46px; line-height: 1.08; margin: 0 0 16px; font-weight: 600; letter-spacing: -0.5px; }
+  .lede { font-size: 18.5px; color: var(--muted); margin: 0 0 22px; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 24px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; border: 1.5px solid var(--ink); background: var(--ink); color: #fff; }
+  .btn:hover { opacity: .9; }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .btn.teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .fine { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .sheet-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 55px rgba(15, 23, 42, .14); padding: 20px 22px; }
+  .sheet-bar { display: flex; gap: 6px; margin-bottom: 12px; }
+  .sheet-bar span { width: 9px; height: 9px; border-radius: 50%; background: #d6d3cd; }
+  .sheet-title { font-family: Georgia, "Times New Roman", serif; font-size: 20px; line-height: 1.2; margin: 0 0 2px; }
+  .sheet-meta { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+  .line-item { display: grid; grid-template-columns: 1fr auto; gap: 8px; font-size: 13px; padding: 7px 0; border-bottom: 1px solid #efeae0; }
+  .line-item span:last-child { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .line-item.total { border-bottom: none; border-top: 2px solid var(--ink); margin-top: 4px; padding-top: 9px; font-weight: 700; font-size: 14px; }
+  .mini-stats { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mini-stat { background: #f4faf8; border: 1px solid #cfe9e4; border-radius: 10px; padding: 8px 10px; }
+  .mini-stat .k { font-size: 9.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); font-weight: 800; }
+  .mini-stat .v { font-family: Georgia, serif; font-size: 19px; font-weight: 600; color: var(--teal-dark); }
+  .mini-stat.warn { background: var(--amber-soft); border-color: #f1d99b; }
+  .mini-stat.warn .v { color: var(--amber); font-size: 13px; font-family: inherit; font-weight: 700; }
+  section { padding: 34px 0; }
+  section.alt { background: #fffdf9; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size: 31px; line-height: 1.18; margin: 0 0 12px; font-weight: 600; }
+  .section-intro { color: var(--muted); max-width: 700px; margin: 0 0 22px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .problem-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .problem-list li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; font-size: 14.5px; }
+  .problem-list strong { color: var(--ink); }
+  .deliverables { display: grid; gap: 12px; }
+  .deliverable { display: grid; grid-template-columns: 38px 1fr; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .num { width: 30px; height: 30px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  .deliverable h3 { margin: 0 0 4px; font-size: 17px; }
+  .deliverable p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .step .k { font-size: 11px; letter-spacing: 1.5px; font-weight: 800; color: var(--teal); text-transform: uppercase; }
+  .step h3 { font-size: 16px; margin: 6px 0; }
+  .step p { margin: 0; color: var(--muted); font-size: 14px; }
+  .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+  .tier { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; }
+  .tier.featured { border: 2px solid var(--teal); box-shadow: 0 18px 40px rgba(15, 118, 110, .14); }
+  .tier .name { font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 800; color: var(--teal); }
+  .tier .price { font-family: Georgia, "Times New Roman", serif; font-size: 38px; font-weight: 600; margin: 8px 0 2px; }
+  .tier .price small { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .tier .turn { font-size: 13px; color: var(--muted); margin: 0 0 14px; font-weight: 600; }
+  .tier ul { margin: 0 0 18px; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; color: #374151; }
+  .tier .btn { margin-top: auto; width: 100%; }
+  .badge { display: inline-block; background: var(--teal-soft); color: var(--teal-dark); font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; width: fit-content; }
+  .note-box { background: var(--amber-soft); border-radius: 12px; padding: 14px 16px; font-size: 14px; color: #78350f; margin-top: 18px; }
+  details.faq { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+  details.faq summary { cursor: pointer; font-weight: 700; font-size: 15.5px; }
+  details.faq p { margin: 10px 0 0; color: var(--muted); font-size: 14.5px; }
+  .contact-card { background: var(--ink); color: #fff; border-radius: 20px; padding: 32px 34px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 26px; align-items: center; }
+  .contact-card h2 { color: #fff; }
+  .contact-card p { color: #d1d5db; margin: 0 0 16px; }
+  .contact-card .btn { background: #fff; color: var(--ink); border-color: #fff; }
+  .contact-card .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
+  .contact-lines { font-size: 14px; color: #d1d5db; line-height: 1.8; word-break: break-word; }
+  .contact-lines strong { color: #fff; }
+  .check-list { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14.5px; color: #374151; }
+  footer.site { padding: 26px 0 40px; color: var(--muted); font-size: 13px; }
+  footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer.site p { margin: 0; max-width: 640px; }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 22px; }
+    h1 { font-size: 36px; }
+    h2 { font-size: 27px; }
+    .grid-2, .grid-3, .pricing, .process, .contact-card { grid-template-columns: 1fr; }
+    .contact-card { padding: 24px 22px; }
+  }
+  @media (max-width: 420px) {
+    h1 { font-size: 31px; }
+    .btn { width: 100%; }
+    .cta-row { flex-direction: column; align-items: stretch; }
+    .sheet-card { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">FIELDNOTE SERVICES</a>
+    <nav class="top" aria-label="Page sections">
+      <a href="#problem">Problem</a>
+      <a href="#deliverables">Deliverables</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Product data cleanup · Fixed price</p>
+        <h1 id="hero-title">Your product catalog, cleaned and ready to import — in 3–5 business days.</h1>
+        <p class="lede">A fixed-price cleanup for messy store exports: standardized titles and attributes, categories mapped to your taxonomy, duplicates merged, missing fields flagged, and a schema-validated clean import CSV with a line-by-line change log.</p>
+        <div class="cta-row">
+          <a class="btn teal" href="mailto:user.taken.371@gmail.com?subject=Catalog%20cleanup%20quote">Request a fixed quote</a>
+          <a class="btn ghost" href="#deliverables">See what you get</a>
+        </div>
+        <p class="fine">$200–$700 per catalog, quoted in writing before you pay. No subscription, no account, no new software.</p>
+      </div>
+      <div class="sheet-card" aria-label="Sample cleanup summary">
+        <div class="sheet-bar"><span></span><span></span><span></span></div>
+        <p class="sheet-title">Sample cleanup · 61-row export</p>
+        <p class="sheet-meta">Fictional sample catalog · ready-to-import CSV + 5 reports</p>
+        <div class="line-item"><span>Rows in source export</span><span>61</span></div>
+        <div class="line-item"><span>Duplicate rows merged (12 groups)</span><span>12</span></div>
+        <div class="line-item"><span>Output rows in clean import CSV</span><span>49</span></div>
+        <div class="line-item"><span>Ready to import</span><span>29</span></div>
+        <div class="line-item"><span>Flagged for client review</span><span>20</span></div>
+        <div class="line-item total"><span>Change-log entries</span><span>475</span></div>
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="k">Categories mapped</div><div class="v">11</div></div>
+          <div class="mini-stat"><div class="k">Schema checks passed</div><div class="v">9 / 9</div></div>
+          <div class="mini-stat"><div class="k">Unmapped categories</div><div class="v">2 flagged</div></div>
+          <div class="mini-stat warn"><div class="k">Nothing guessed</div><div class="v">Every gap flagged</div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="problem" class="alt">
+    <div class="wrap">
+      <h2>The catalog mess that blocks your next import</h2>
+      <p class="section-intro">Most stores do not have a data problem — they have twenty small inconsistencies that multiply every time a product is re-listed, migrated or copied from a spreadsheet. Any one of these can break an import, a feed or a filter.</p>
+      <ul class="problem-list">
+        <li><strong>Titles that do not match.</strong> Some are ALL CAPS, some lowercase, some carry "NEW" or "SALE", some have double spaces or repeated words, and a few are far too long for your storefront.</li>
+        <li><strong>Attributes written five ways.</strong> The same color appears as "charcoal grey", "Charcoal Gray" and "grey"; sizes as "12oz", "12 OZ" and "12 oz"; weights as "420g", "420" and "0.42 kg".</li>
+        <li><strong>Categories that do not map.</strong> Raw category strings from old exports point to names your new taxonomy has never heard of — and guessing where they belong is how products disappear from navigation.</li>
+        <li><strong>Duplicate listings.</strong> The same mug exists under two SKUs, one with the old handle and a different price; another product is an exact copy from a re-import. Merging by eye misses conflicts.</li>
+        <li><strong>Missing required fields.</strong> A blank price, status or title, a missing currency, or an unmapped category — each one stops the row from importing, and every row needs a clear decision rather than a silent guess.</li>
+        <li><strong>No audit trail.</strong> Even after a manual spreadsheet session, nobody can say what changed, what was merged or which rows still need a human look.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="deliverables">
+    <div class="wrap">
+      <h2>What you get back</h2>
+      <p class="section-intro">Every project is delivered as a complete package: the import file, the reports that prove what happened to every row, and the schema used to validate it.</p>
+      <div class="deliverables">
+        <div class="deliverable">
+          <div class="num">1</div>
+          <div>
+            <h3>Data audit and missing-field report</h3>
+            <p>A column-by-column audit of your export, the format issues found in each field, every missing required and optional field with source rows and SKUs, a flag summary and concrete follow-up actions. Blank or unmappable values are never invented.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="num">2</div>
+          <div>
+            <h3>Standardized titles and attribute values</h3>
+            <p>Titles cleaned with documented rules and attributes mapped to your approved canonical lists: size, color, material, weight in grams, price to two decimals, currency, status, inventory quantity, tags, vendor and SKU/handle format — with before → after examples for every rule.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="num">3</div>
+          <div>
+            <h3>Category mapping and duplicate handling</h3>
+            <p>Every raw category mapped to your taxonomy (unmapped values flagged, not guessed). Duplicate rows merged on normalized SKU, handle and title + variant; blanks filled from duplicates; conflicting prices, inventory or SKUs kept from the primary row and flagged for your decision; possible duplicates flagged and left unmerged.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="num">4</div>
+          <div>
+            <h3>Clean import CSV + change log</h3>
+            <p>The cleaned rows in the agreed column order with <code>source_rows</code>, <code>duplicate_count</code>, <code>review_status</code> and <code>review_flags</code>, plus a line-by-line change log recording every normalization, merge, blank fill, conflict and flag with the source row, field, before value, after value, rule and action.</p>
+          </div>
+        </div>
+        <div class="deliverable">
+          <div class="num">5</div>
+          <div>
+            <h3>Validation summary against a schema</h3>
+            <p>A machine-readable import schema and the results of checking the clean CSV against it: required fields on ready rows, types, patterns, enums, lengths, uniqueness of SKU, handle and barcode, EAN-13 check digits, compare-at price rules and row reconciliation (input rows = output rows + merged duplicates).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="alt">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="section-intro">Five stages, one fixed quote and a clear review point before anything is final.</p>
+      <div class="process">
+        <div class="step">
+          <div class="k">Stage 1</div>
+          <h3>Intake and rule map</h3>
+          <p>You send a 20-row preview and the intake form. We confirm columns, required fields, your taxonomy, attribute lists, title rules and duplicate match keys — and list any assumptions to confirm before cleaning starts.</p>
+        </div>
+        <div class="step">
+          <div class="k">Stage 2</div>
+          <h3>Audit</h3>
+          <p>Every column is profiled: populated and blank counts, distinct values, format variants, duplicate candidates and barcode problems. You get the audit note within one business day.</p>
+        </div>
+        <div class="step">
+          <div class="k">Stage 3</div>
+          <h3>Standardize, map, dedupe</h3>
+          <p>Agreed rules are applied consistently. Values that match an approved alias are normalized; everything else is kept as-is and flagged. Duplicates merge on documented match keys with conflicts logged.</p>
+        </div>
+        <div class="step">
+          <div class="k">Stage 4</div>
+          <h3>Validate and hand over</h3>
+          <p>The clean CSV is validated against the schema, reports are written, and you review the draft. Included revision rounds are applied, then final files are released on payment of the balance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Fixed pricing per catalog</h2>
+      <p class="section-intro">Choose a tier from the row and column counts of your export. The exact price is confirmed in a written proposal before any work starts. 50% deposit to begin, balance before final files are released.</p>
+      <div class="pricing">
+        <div class="tier">
+          <div class="badge">One catalog, small</div>
+          <div class="name">Audit Lite</div>
+          <div class="price">$200 <small>fixed</small></div>
+          <p class="turn">Up to 150 rows · 15 columns · 3 business days</p>
+          <ul>
+            <li>Data audit and missing-field report</li>
+            <li>Standardized titles and attributes</li>
+            <li>Category mapping (up to 10 categories)</li>
+            <li>Duplicate detection and merge</li>
+            <li>Clean import CSV + change log</li>
+            <li>Validation summary against the schema</li>
+            <li>1 revision round</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/fZu5kEbjzerHeRS8g03ZM22">Pay $200 now — Audit Lite</a><br><a class="deposit-link" href="https://buy.stripe.com/4gMfZigDT0AR39a8g03ZM23" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $100</a>
+        </div>
+        <div class="tier featured">
+          <div class="badge">Most common</div>
+          <div class="name">Standard</div>
+          <div class="price">$400 <small>fixed</small></div>
+          <p class="turn">Up to 1,000 rows · 25 columns · 4 business days</p>
+          <ul>
+            <li>Everything in Audit Lite</li>
+            <li>Up to 25 categories</li>
+            <li>EAN-13 barcode validation</li>
+            <li>Weighted title rules and possible-duplicate review</li>
+            <li>Machine-readable <code>import-schema.json</code></li>
+            <li>Reusable pipeline script for your next export</li>
+            <li>2 revision rounds</li>
+          </ul>
+          <a class="btn teal" href="https://buy.stripe.com/bJe6oIdrHcjz11267S3ZM24">Pay $400 now — Standard</a><br><a class="deposit-link" href="https://buy.stripe.com/cNi4gA73j6Zf5hi0Ny3ZM25" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $200</a>
+        </div>
+        <div class="tier">
+          <div class="badge">Multi-file or large</div>
+          <div class="name">Multi-store</div>
+          <div class="price">$700 <small>fixed</small></div>
+          <p class="turn">Up to 3 CSVs or 5,000 rows · 40 columns · 5 business days</p>
+          <ul>
+            <li>Everything in Standard</li>
+            <li>Multi-file merge into one catalog</li>
+            <li>Custom match-key rules and output columns</li>
+            <li>Up to 50 categories</li>
+            <li>Walkthrough call</li>
+            <li>One re-run on a follow-up export within 30 days</li>
+            <li>3 revision rounds</li>
+          </ul>
+          <a class="btn ghost" href="https://buy.stripe.com/cNi6oI1IZ97n39a1RC3ZM26">Pay $700 now — Multi-store</a><br><a class="deposit-link" href="https://buy.stripe.com/6oUdRa4Vbabr9xydAk3ZM27" style="display:inline-block;margin-top:8px;font-size:13px;opacity:.9;text-decoration:underline">or pay 50% deposit — $350</a>
+        </div>
+      </div>
+      <div class="note-box">Larger catalogs, extra source files or unusual formats are quoted individually — you always get a written quote before paying anything. Rush delivery (24–48 hours) may be available when capacity allows at +25%, confirmed in writing first. Prices are in US dollars and exclude payment-processor fees. See the full <a href="offer.md">offer terms</a>, <a href="sample-deliverable/README.md">sample deliverable</a> and <a href="delivery-checklist.md">delivery checklist</a> in this folder.</div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>Is this a fit for your catalog?</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Good fit</h3>
+          <ul class="check-list">
+            <li>Stores with 50 to 5,000 product rows whose titles, categories and attributes have drifted across exports and re-listings.</li>
+            <li>Stores moving platforms that need a clean CSV matching a target schema before migration.</li>
+            <li>Brands preparing a marketplace or wholesale feed that requires consistent categories, attributes, weights and barcodes.</li>
+            <li>Catalog managers who want a one-off cleanup with an audit trail and a reusable pipeline — not another subscription.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Not a fit</h3>
+          <ul class="check-list">
+            <li>Ongoing catalog management, PIM or ERP implementation, or software subscriptions.</li>
+            <li>Writing new product descriptions, SEO copy or photography — descriptions are only trimmed of stray whitespace.</li>
+            <li>Scraping, enrichment or looking up values on the web; missing fields are flagged for you to fill.</li>
+            <li>Platform-side import, store migration or marketplace submission — you receive the clean CSV and reports.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <details class="faq">
+        <summary>What do you need from me to start?</summary>
+        <p>The completed intake form, a 20-row preview (or the full CSV) and your approved category taxonomy and attribute lists — or a starter taxonomy we draft for your confirmation. We confirm the scope, price and timeline in a written proposal before any work begins.</p>
+      </details>
+      <details class="faq">
+        <summary>What happens to rows with missing or unmappable fields?</summary>
+        <p>Nothing is guessed or invented. A row missing a required field or carrying an unmapped category is kept in the clean CSV with <code>review_status = needs_review</code> and a specific flag such as <code>missing-price</code> or <code>unmapped-category</code>, and it is listed with its source row and SKU in the missing-field report so you can fill it in and re-run the pipeline.</p>
+      </details>
+      <details class="faq">
+        <summary>How do you decide which duplicate row survives?</summary>
+        <p>Rows are grouped by normalized SKU, then normalized handle, then standardized title plus size, color and material. The most complete row (most populated fields, tie-break lowest source row) becomes primary. Blank fields are filled from duplicates; when values differ, the primary value is kept and the conflict is flagged for you to confirm. Near-duplicates that do not share a match key are flagged and left unmerged.</p>
+      </details>
+      <details class="faq">
+        <summary>Can you reuse the same rules on next month's export?</summary>
+        <p>Yes. Standard and Multi-store include the reusable pipeline script and schema, so the same taxonomy and rules can be re-run on a new export. Multi-store also includes one follow-up re-run within 30 days.</p>
+      </details>
+      <details class="faq">
+        <summary>How do I pay and when do I get the files?</summary>
+        <p>A 50% deposit is invoiced through <span class="btn ghost"><a href="https://buy.stripe.com/4gMfZigDT0AR39a8g03ZM23">Pay 50% deposit — Audit Lite $100</a> · <a href="https://buy.stripe.com/cNi4gA73j6Zf5hi0Ny3ZM25">Pay 50% deposit — Standard $200</a> · <a href="https://buy.stripe.com/6oUdRa4Vbabr9xydAk3ZM27">Pay 50% deposit — Multi-store $350</a></span> once the proposal is accepted; the balance is due before the final files are released. Revisions included in your tier are covered for 14 days after first delivery.</p>
+      </details>
+      <details class="faq">
+        <summary>Is my catalog kept private?</summary>
+        <p>Yes. Client files are kept private, are never published as portfolio pieces without written permission, and are deleted on request after the revision window. The public sample uses fictional data only.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <h2>Request a fixed quote</h2>
+          <p>Email a 20-row preview of your export and the row and column counts. You get an audit note, any clarifying questions and a fixed written quote — no obligation, and no work starts until you accept.</p>
+          <div class="cta-row">
+            <a class="btn" href="mailto:user.taken.371@gmail.com?subject=Catalog%20cleanup%20quote">Email user.taken.371@gmail.com</a>
+            <span class="btn ghost"><a href="https://buy.stripe.com/fZu5kEbjzerHeRS8g03ZM22">Pay $200 — Audit Lite</a> · <a href="https://buy.stripe.com/bJe6oIdrHcjz11267S3ZM24">Pay $400 — Standard</a> · <a href="https://buy.stripe.com/cNi6oI1IZ97n39a1RC3ZM26">Pay $700 — Multi-store</a></span>
+          </div>
+        </div>
+        <div class="contact-lines">
+          <p><strong>Contact:</strong> user.taken.371@gmail.com<br>
+          <strong>Payment link:</strong> use the Stripe tier buttons above<br>
+          <strong>Sample:</strong> <a href="sample-deliverable/README.md" style="color:#fff">fictional 61-row sample cleanup</a><br>
+          <strong>Full terms:</strong> <a href="offer.md" style="color:#fff">offer.md</a></p>
+        </div>
+      </div>
+      <p class="fine">All sample data on this page is fictional. This service cleans and documents the catalog you provide; it does not guarantee sales, traffic, rankings or any other business outcome, and nothing here is legal, tax or compliance advice.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><strong>Fieldnote Services</strong> — product listing data cleanup for small and mid-size online stores. Fixed price per catalog, delivered with a complete audit trail.</p>
+    <p>Ready to start? Email <a href="mailto:user.taken.371@gmail.com">user.taken.371@gmail.com</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
